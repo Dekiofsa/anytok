@@ -1,4 +1,4 @@
-"""One-pass policy rewards and exact joint training updates on a shared batch."""
+"""Paired-gap policy rewards and exact joint training updates on a shared batch."""
 
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -84,19 +84,28 @@ class JointScorer:
                 torch.as_tensor(priors, device='cuda'), metrics)
 
     def update(self, batch, optimizer, step, reward_callback=None):
-        """Train once and use that pass's continuation BPB as the policy reward.
+        """Train once and use that pass's paired transfer gap as the policy reward.
 
-        The callback runs after all four dropout-on continuation losses are
-        known and before the final microbatch backward. This keeps the reward
-        tied to the pre-update student while allowing CPU preparation for the
-        next tokenizer to overlap the remaining GPU work.
+        The gap is the training pass's dropout-on continuation BPB minus the
+        canonical BPB of the same continuations after canonical prefixes. The
+        canonical control uses the pre-update LM with no gradients, as in the
+        pool regret run. The callback runs after all four dropout-on
+        continuation losses are known and before the final microbatch
+        backward. This keeps the reward tied to the pre-update student while
+        allowing CPU preparation for the next tokenizer to overlap the
+        remaining GPU work.
         """
-        examples, _, forms, priors, metrics = batch
+        examples, controls, forms, priors, metrics = batch
         trainer = self.trainer
         self.lm.train()
         self.hn.train()
         hn_lr, lm_lr = trainer.set_learning_rates(optimizer, 20000 + step - 1)
         optimizer.zero_grad(set_to_none=True)
+        # Same targets and bytes as the training examples (paired_batch checks
+        # this). canonical_loss_nats restores the RNG it consumes, so the
+        # training pass draws the dropout masks it would draw without it.
+        canonical_nats = trainer.canonical_loss_nats(self.lm, controls, self.source,
+                                                     MICROBATCH_SIZE, trainer.make_lm_microbatch)
         with torch.autocast('cuda', dtype=torch.bfloat16):
             generated, output, _ = self.hn(forms, priors, self.source, None, deterministic=False)
         if output is not None or not torch.isfinite(generated).all():
@@ -104,7 +113,7 @@ class JointScorer:
         leaf = generated.detach().float().requires_grad_(True)
         loss_parts = []
         loss_counts = []
-        raw_bpb = None
+        raw_bpb = canonical_bpb = gap_bpb = None
         for start in range(0, BATCH_SIZE, MICROBATCH_SIZE):
             micro = examples[start:start + MICROBATCH_SIZE]
             embeds, mask, labels, positions = trainer.make_lm_microbatch(micro, leaf, self.source, 'cuda')
@@ -121,11 +130,12 @@ class JointScorer:
                 # Python sum retains the previous per-microbatch BPB formula.
                 values = torch.stack(loss_parts).float().cpu().tolist()
                 loss_nats = sum(value * part_count for value, part_count in zip(values, loss_counts, strict=True))
-                raw_bpb = loss_nats / (metrics['scored_bytes'] * math.log(2))
-                if not math.isfinite(raw_bpb):
-                    raise ValueError('Nonfinite one-pass policy reward')
+                raw_bpb, canonical_bpb, gap_bpb = trainer.paired_gap_bpb(
+                    loss_nats, canonical_nats, metrics['scored_bytes'])
+                if not math.isfinite(gap_bpb):
+                    raise ValueError('Nonfinite paired-gap policy reward')
                 if reward_callback is not None:
-                    reward_callback(raw_bpb)
+                    reward_callback(gap_bpb)
             (loss * count / metrics['scored_tokens']).backward()
             del embeds, mask, labels, positions, loss
         if leaf.grad is None or not torch.isfinite(leaf.grad).all():
@@ -139,7 +149,8 @@ class JointScorer:
             raise ValueError('Nonfinite student gradient norm')
         optimizer.step()
         optimizer.zero_grad(set_to_none=True)
-        return dict(raw_bpb=raw_bpb, transferred_nats=loss_nats, training_loss_nats=loss_nats,
+        return dict(raw_bpb=raw_bpb, canonical_bpb=canonical_bpb, gap_bpb=gap_bpb,
+                    transferred_nats=loss_nats, canonical_nats=canonical_nats, training_loss_nats=loss_nats,
                     lexical_loss=float(lexical.detach()),
                     gradient_norm=float(grad_norm), hn_lr=hn_lr, lm_lr=lm_lr)
 

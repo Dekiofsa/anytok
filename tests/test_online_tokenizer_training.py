@@ -1,5 +1,6 @@
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import nullcontext
+import importlib.util
 import io
 import math
 from pathlib import Path
@@ -108,7 +109,17 @@ def test_full_run_and_checkpoint_schedule_are_explicit():
     assert checkpoint_kind(1733, restart=True) == 'full'
 
 
-def test_update_uses_training_continuation_bpb_as_reward(monkeypatch):
+def load_paired_reward():
+    """The regret run's helpers, which prepare_code stages as hf_hypernet/paired_reward.py."""
+    spec = importlib.util.spec_from_file_location(
+        'paired_reward_under_test', ROOT / 'runtime/anytok_pool_regret_rl_20k/hf_hypernet/paired_reward.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_update_uses_paired_training_gap_as_reward(monkeypatch):
+    paired = load_paired_reward()
     scorer = JointScorer.__new__(JointScorer)
     scorer.source, generated = torch.zeros(5, 2), torch.ones(3, 2)
     scorer.params = [generated.requires_grad_()]
@@ -127,14 +138,15 @@ def test_update_uses_training_continuation_bpb_as_reward(monkeypatch):
     monkeypatch.setattr(torch.nn.utils, 'clip_grad_norm_', lambda *_, **kw: torch.tensor(1.))
     examples = [([1], [2, 3], 10)] * 128
     controls = [([4], [2, 3], 10)] * 128
-    losses = iter((.5, .6, .7, .8))
-    seen, rewards = [], []
+    # The canonical control runs first and takes the first four losses.
+    losses = iter((.3, .3, .4, .4, .5, .6, .7, .8))
+    seen, tables, rewards = [], [], []
 
     def make(micro, prefix_table, source, device):
         assert source is scorer.source
         seen.extend(micro)
-        leaf = prefix_table
-        return leaf.sum().reshape(1, 1, 1), None, None, None
+        tables.append(prefix_table)
+        return prefix_table.sum().reshape(1, 1, 1), None, None, None
 
     class LM:
         def train(self):
@@ -154,14 +166,24 @@ def test_update_uses_training_continuation_bpb_as_reward(monkeypatch):
     scorer.lm = LM()
     scorer.trainer = SimpleNamespace(
         set_learning_rates=lambda *_: (1e-4, 2e-5), make_lm_microbatch=make,
+        canonical_loss_nats=paired.canonical_loss_nats, paired_gap_bpb=paired.paired_gap_bpb,
         input_lexical_loss=lambda *_: generated.sum() * 0,
         backward_hypernetwork=lambda generated_, gradient, lexical, optimized: generated_.sum().backward())
     metrics = dict(scored_bytes=1280, scored_tokens=256)
     row = scorer.update((examples, controls, range(3), None, metrics), Optimizer(), 1, rewards.append)
-    expected_nats = sum(value * 64 for value in (.5, .6, .7, .8))
-    assert seen == examples and row['transferred_nats'] == pytest.approx(expected_nats)
-    assert row['raw_bpb'] == pytest.approx(expected_nats / (1280 * math.log(2)))
-    assert rewards == [row['raw_bpb']]
+    canonical_nats = sum(value * 64 for value in (.3, .3, .4, .4))
+    transferred_nats = sum(value * 64 for value in (.5, .6, .7, .8))
+    bits = 1280 * math.log(2)
+    # The control scores the canonical-prefix rows through the canonical table, before the training pass.
+    assert seen == controls + examples
+    assert all(table is scorer.source for table in tables[:4])
+    assert all(table is not scorer.source for table in tables[4:])
+    assert row['canonical_nats'] == pytest.approx(canonical_nats)
+    assert row['transferred_nats'] == pytest.approx(transferred_nats)
+    assert row['raw_bpb'] == pytest.approx(transferred_nats / bits)
+    assert row['canonical_bpb'] == pytest.approx(canonical_nats / bits)
+    assert row['gap_bpb'] == pytest.approx((transferred_nats - canonical_nats) / bits)
+    assert rewards == [row['gap_bpb']]
 
 
 def test_recover_uncommitted_checkpoints_and_events(tmp_path):

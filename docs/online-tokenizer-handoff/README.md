@@ -18,9 +18,12 @@ There is no fixed tokenizer pool and no menu of candidate settings.
    The continuation remains canonically tokenized, and the fixed canonical LM
    output head scores it. BOS, prefix and continuation together use at most 128
    positions.
-4. The LM and hypernetwork run once with dropout enabled. Continuation BPB from
-   this training pass is the policy reward. There is no separate scoring pass.
-5. REINFORCE updates the tokenizer policy to favor higher BPB. The LM and
+4. The same 128 continuations are first scored after canonical prefixes, with
+   the current LM and no gradients. Then the LM and hypernetwork run once with
+   dropout enabled. The policy reward is the paired transfer gap: continuation
+   BPB from this training pass minus that canonical BPB. There is no separate
+   scoring pass for the generated tokenizer.
+5. REINFORCE updates the tokenizer policy to favor a higher gap. The LM and
    hypernetwork update in the opposite direction, lowering continuation loss.
 
 The student also uses the existing lexical alignment loss with weight 0.5.
@@ -29,6 +32,25 @@ embeddings and the canonical output head stay frozen.
 
 After the policy receives its reward, CPU preparation for the next tokenizer
 overlaps the remaining backward and optimizer work. This overlap is always on.
+
+## Reward variant in this copy
+
+This copy differs from commit 384350b in one respect. The policy is rewarded by
+the paired transfer gap instead of raw BPB, and the "highest training reward
+seen so far" is the highest gap. The change is in
+`scripts/online_tokenizer_training.py` and
+`scripts/run_online_tokenizer_training.py`. It reuses `canonical_loss_nats` and
+`paired_gap_bpb` from the pool regret run. Every training row records
+`raw_bpb`, `canonical_bpb` and `gap_bpb`.
+
+The reason is a 410-update rehearsal of 384350b on Tillicum. This run reads the
+training text from the start of the stream, so its update `u` reads the batch
+that the earlier raw-BPB and regret runs read at update `u - 16`. Against the
+canonical BPB those runs logged for the same batches, the raw-BPB reward had a
+correlation of 0.90: 81% of its variance was the difficulty of the text batch.
+
+The canonical control adds one no-gradient LM forward per update. The H200
+timing below was measured without it.
 
 ## What the policy can choose
 
@@ -50,7 +72,9 @@ over these settings rather than one probability per saved tokenizer.
 
 ## Clean reporting
 
-Training rewards use dropout because they come from the training pass. At
+The transferred half of each training reward uses dropout because it comes
+from the training pass. The canonical half comes from a no-gradient pass over
+canonical prefixes. At
 updates 100, 250, 500, and every 1,000 updates afterward, the run evaluates the
 highest training reward seen so far with dropout disabled. This clean check uses
 the same fixed 156-passage panel as the frozen direct-policy experiment: 4,992
@@ -98,11 +122,14 @@ independent dropout-on scores on identical text and model weights.
 | Top-eight overlap | 8/8 in every draw |
 
 The extra dropout-off pass was therefore removed from training. It remains only
-in the clean milestone evaluation.
+in the clean milestone evaluation. The canonical control in this copy scores
+canonical prefixes, not the generated tokenizer, so this check still applies to
+the transferred half of the gap.
 
 ### H200 timing
 
-The exact one-pass update was measured on a Tillicum H200.
+The 384350b update, without the canonical control, was measured on a Tillicum
+H200.
 
 | Vocabulary size | Settled seconds per update | Peak reserved GPU memory |
 |---:|---:|---:|
@@ -114,11 +141,14 @@ For an initially uniform 32k–128k size distribution, the fitted mean is 4.302
 seconds per update. The 20k update loop is 23.9 hours. Allow roughly 24–26
 hours after startup, checkpoints, resumes and clean evaluations. At the
 Tillicum rate of $0.90 per H200-hour, that is about $22–$24. A policy that
-strongly favors 128k vocabularies will take longer.
+strongly favors 128k vocabularies will take longer. The canonical control adds
+time to every update and is not in these figures, so treat them as lower
+bounds.
 
 The full joint 20k experiment has not been run yet. The preliminary checks show
 that the generator works, the direct policy can discover hard regions, the
-one-pass reward is stable, and the largest vocabulary fits. They do not show
+one-pass raw-BPB reward is stable under dropout, and the largest vocabulary
+fits. They do not show
 that this curriculum beats Uniform training.
 
 The same numbers are saved in `preliminary-results.json`.

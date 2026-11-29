@@ -75,15 +75,15 @@ class PolicyState:
         self.baseline = None
         self.seed_rng = random.Random(45)
 
-    def observe(self, log_prob, raw_bpb):
-        advantage = 0. if self.baseline is None else raw_bpb - self.baseline
+    def observe(self, log_prob, reward_bpb):
+        advantage = 0. if self.baseline is None else reward_bpb - self.baseline
         loss = -advantage * log_prob
         self.optimizer.zero_grad(set_to_none=True)
         loss.backward()
         if not loss.isfinite() or any(p.grad is not None and not p.grad.isfinite().all() for p in self.model.parameters()):
             raise ValueError('Nonfinite direct policy update')
         self.optimizer.step()
-        self.baseline = raw_bpb if self.baseline is None else .99 * self.baseline + .01 * raw_bpb
+        self.baseline = reward_bpb if self.baseline is None else .99 * self.baseline + .01 * reward_bpb
         return advantage
 
     def weights_dict(self):
@@ -193,9 +193,10 @@ def train(args, code, panel):
                     sources={name: sha256(Path(__file__).with_name(name)) for name in files},
                     generator=[sha256(anytok_online.__file__), sha256(anytok_online.anytok_online_native.__file__)],
                     seed=42, action_seed=43, generation_seed=45,
-                    reward='dropout-on pre-update raw BPB from the student training pass',
+                    reward='paired gap: dropout-on training-pass transferred BPB minus '
+                           'pre-update no-gradient canonical BPB on the same batch',
                     entropy=0, policy='direct REINFORCE', smoke=args.smoke,
-                    preparation='overlap after one-pass reward', weights_every=WEIGHT_SAVE_EVERY,
+                    preparation='overlap after the paired-gap reward', weights_every=WEIGHT_SAVE_EVERY,
                     full_restart_every=FULL_SAVE_EVERY, milestones=list(MILESTONES))
     config = output / 'run-config.json'
     if args.resume:
@@ -262,10 +263,10 @@ def train(args, code, panel):
             advantage = None
             policy_seconds = None
 
-            def reward_ready(raw_bpb):
+            def reward_ready(gap_bpb):
                 nonlocal advantage, pending, policy_seconds
                 policy_started = time.perf_counter()
-                advantage = None if args.smoke else policy.observe(log_prob, raw_bpb)
+                advantage = None if args.smoke else policy.observe(log_prob, gap_bpb)
                 policy_seconds = time.perf_counter() - policy_started
                 # The draw depends on the reward, but CPU preparation can
                 # overlap the final LM backward, hypernetwork backward and
@@ -285,10 +286,10 @@ def train(args, code, panel):
                           policy_seconds=policy_seconds, training_seconds=train_seconds,
                           step_seconds=elapsed, **batch[-1], **trained)
             del batch, prepared
-            if best is None or result['raw_bpb'] > best['raw_bpb']:
+            if best is None or result['gap_bpb'] > best['gap_bpb']:
                 best = result
             durations.append(elapsed)
-            report(output, 'train', step, result=result, best_step=best['step'], best_bpb=best['raw_bpb'],
+            report(output, 'train', step, result=result, best_step=best['step'], best_gap_bpb=best['gap_bpb'],
                    eta_seconds=(TOTAL_UPDATES - step) * float(np.mean(durations[-40:])))
             if step in MILESTONES or (args.smoke and step == args.stop_after):
                 confirmed.append(confirm_milestone(scorer, panel, step, best))
