@@ -1,0 +1,200 @@
+{
+  "hyakusage": {
+    "billable_gpu_hours": 24.93,
+    "cost_usd": 22.44,
+    "excess_cpu_hours": 0.0,
+    "jobs": 7,
+    "period": [
+      "2026-11-26",
+      "2026-11-28"
+    ]
+  },
+  "jobs": [
+    {
+      "allocation": {
+        "cpu": "4",
+        "gres/gpu:h200": "1",
+        "mem": "120G"
+      },
+      "batch": {
+        "end": "2026-11-27T19:46:09",
+        "exit": "0:0",
+        "state": "COMPLETED"
+      },
+      "cost_usd": 0.04025,
+      "elapsed": "00:02:41",
+      "elapsed_seconds": 161,
+      "end": "2026-11-27T19:46:09",
+      "exit": "0:0",
+      "gpu_hours": 0.04472222222222222,
+      "gpus": 1,
+      "job": "535394",
+      "name": "anytok-online-smoke",
+      "node": "g011",
+      "part": "Smoke test of 384350b (one update)",
+      "start": "2026-11-27T19:43:28",
+      "state": "COMPLETED"
+    },
+    {
+      "allocation": {
+        "cpu": "4",
+        "gres/gpu:h200": "1",
+        "mem": "120G"
+      },
+      "batch": {
+        "end": "2026-11-27T19:57:11",
+        "exit": "0:0",
+        "state": "COMPLETED"
+      },
+      "cost_usd": 0.154,
+      "elapsed": "00:10:16",
+      "elapsed_seconds": 616,
+      "end": "2026-11-27T19:57:11",
+      "exit": "0:0",
+      "gpu_hours": 0.1711111111111111,
+      "gpus": 1,
+      "job": "535395",
+      "name": "anytok-online-rehearsal1",
+      "node": "g001",
+      "part": "Rehearsal of 384350b, part 1 (to update 101)",
+      "start": "2026-11-27T19:46:55",
+      "state": "COMPLETED"
+    },
+    {
+      "allocation": {
+        "cpu": "4",
+        "gres/gpu:h200": "1",
+        "mem": "120G"
+      },
+      "batch": {
+        "end": "2026-11-27T20:23:04",
+        "exit": "0:0",
+        "state": "COMPLETED"
+      },
+      "cost_usd": 0.379,
+      "elapsed": "00:25:16",
+      "elapsed_seconds": 1516,
+      "end": "2026-11-27T20:23:04",
+      "exit": "0:0",
+      "gpu_hours": 0.4211111111111111,
+      "gpus": 1,
+      "job": "535396",
+      "name": "anytok-online-rehearsal2",
+      "node": "g016",
+      "part": "Rehearsal of 384350b, part 2 (to update 410)",
+      "start": "2026-11-27T19:57:48",
+      "state": "COMPLETED"
+    },
+    {
+      "allocation": {
+        "cpu": "4",
+        "gres/gpu:h200": "1",
+        "mem": "120G"
+      },
+      "batch": {
+        "end": "2026-11-27T21:20:51",
+        "exit": "0:0",
+        "state": "COMPLETED"
+      },
+      "cost_usd": 0.04025,
+      "elapsed": "00:02:41",
+      "elapsed_seconds": 161,
+      "end": "2026-11-27T21:20:51",
+      "exit": "0:0",
+      "gpu_hours": 0.04472222222222222,
+      "gpus": 1,
+      "job": "535993",
+      "name": "anytok-regret-smoke",
+      "node": "g011",
+      "part": "Smoke test with the gap reward (one update)",
+      "start": "2026-11-27T21:18:10",
+      "state": "COMPLETED"
+    },
+    {
+      "allocation": {
+        "cpu": "4",
+        "gres/gpu:h200": "1",
+        "mem": "120G"
+      },
+      "batch": {
+        "end": "2026-11-27T21:28:10",
+        "exit": "0:0",
+        "state": "COMPLETED"
+      },
+      "cost_usd": 0.10475,
+      "elapsed": "00:06:59",
+      "elapsed_seconds": 419,
+      "end": "2026-11-27T21:28:10",
+      "exit": "0:0",
+      "gpu_hours": 0.11638888888888889,
+      "gpus": 1,
+      "job": "535994",
+      "name": "anytok-regret-reh1",
+      "node": "g011",
+      "part": "Rehearsal with the gap reward, part 1 (to update 60)",
+      "start": "2026-11-27T21:21:11",
+      "state": "COMPLETED"
+    },
+    {
+      "allocation": {
+        "cpu": "4",
+        "gres/gpu:h200": "1",
+        "mem": "120G"
+      },
+      "batch": {
+        "end": "2026-11-27T21:36:54",
+        "exit": "0:0",
+        "state": "COMPLETED"
+      },
+      "cost_usd": 0.11549999999999999,
+      "elapsed": "00:07:42",
+      "elapsed_seconds": 462,
+      "end": "2026-11-27T21:36:54",
+      "exit": "0:0",
+      "gpu_hours": 0.12833333333333333,
+      "gpus": 1,
+      "job": "535995",
+      "name": "anytok-regret-reh2",
+      "node": "g008",
+      "part": "Rehearsal with the gap reward, part 2 (to update 120)",
+      "start": "2026-11-27T21:29:12",
+      "state": "COMPLETED"
+    },
+    {
+      "allocation": {
+        "cpu": "4",
+        "gres/gpu:h200": "1",
+        "mem": "120G"
+      },
+      "batch": {
+        "end": "2026-11-28T22:01:48",
+        "exit": "0:9",
+        "state": "CANCELLED"
+      },
+      "cost_usd": 21.60725,
+      "elapsed": "1-00:00:29",
+      "elapsed_seconds": 86429,
+      "end": "2026-11-28T22:01:17",
+      "exit": "0:0",
+      "gpu_hours": 24.008055555555554,
+      "gpus": 1,
+      "job": "536061",
+      "name": "anytok-online-regret",
+      "node": "g001",
+      "part": "The run (updates 1-19,187 of 20,000)",
+      "partition": "gpu-h200",
+      "qos": "normal",
+      "start": "2026-11-27T22:00:48",
+      "state": "TIMEOUT",
+      "submit": "2026-11-27T21:47:25",
+      "timelimit": "1-00:00:00"
+    }
+  ],
+  "source": "sacct -P (job rows; batch step for the end state)",
+  "total": {
+    "cost_usd": 22.441,
+    "gpu_hours": 24.93444444444444
+  },
+  "usd_per_gpu_hour": 0.9,
+  "utc_offset_hours": -8
+}

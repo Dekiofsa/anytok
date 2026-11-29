@@ -213,6 +213,27 @@
       "description": "Continues the entropy-zero regret RL run from its verified step-8,000 full restart to update 20,000 on one Tillicum H200 (a one-hour resume check, then up to two 24-hour allocations). Checkpoints are backed up to Hugging Face as they are written."
     },
     {
+      "id": "online-tokenizer-regret-20k",
+      "name": "Online tokenizer · gap reward · stopped at 19,187 of 20k (time limit)",
+      "adapter": "progress_json",
+      "platform": "Tillicum · H200",
+      "status": "modal_results/online_tokenizer_regret_20k/status.json",
+      "completed_field": "step",
+      "completion_stage": "complete",
+      "total": 20000,
+      "unit": "updates",
+      "profiles": [
+        "stf"
+      ],
+      "app_names": [],
+      "logs": [
+        "modal_results/online_tokenizer_regret_20k/observer.log",
+        "modal_results/online_tokenizer_regret_20k/events.jsonl"
+      ],
+      "category": "Training",
+      "description": "Ended, not complete: job 536061 reached its 24-hour limit (Slurm state TIMEOUT) on 2026-11-28 at 22:01 PST after update 19,187 of 20,000, without reacting to its stop signal; the final save was killed unfinished, and status.json still says stage train. Saved and published to Hugging Face (Dekiofsa/RLtokenizers, online-regret-20k/): weights every 500 updates to 19,000, full restarts every 2,000 to 18,000, and the run records. The resume of the last 813 updates is on hold. Planned as 20,000 updates from Uniform 20k (LM, hypernetwork, AdamW) on one Tillicum H200; a direct REINFORCE policy proposes tokenizer settings and a new Unigram tokenizer is generated every update. The policy reward is the paired transfer gap (training-pass BPB minus canonical BPB on the same batch), a change from the raw-BPB reward of commit 384350b. Report: reports/online-tokenizer-regret-20k/."
+    },
+    {
       "id": "rl-ood-20k",
       "name": "RL vs uniform · held-out tokenizer weaknesses",
       "adapter": "progress_json",

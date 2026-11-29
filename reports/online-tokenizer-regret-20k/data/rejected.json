@@ -1,0 +1,1556 @@
+[
+  {
+    "reason": "wiki-hi needs 131,286,328 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ar": 0.1076762832514103,
+          "en": 0.05042031862540998,
+          "es": 0.07095106287132769,
+          "fr": 0.06668046315504698,
+          "hi": 0.6564316385146242,
+          "ja": 0.03822572837986578,
+          "ru": 0.0033163448177650585,
+          "zh": 0.006298160384550012
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "line256",
+      "vocab_size": 32930
+    },
+    "step": 224
+  },
+  {
+    "reason": "wiki-zh needs 172,614,377 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ar": 0.01464217560078243,
+          "en": 0.11391304487037807,
+          "zh": 0.8714447795288396
+        }
+      },
+      "mixture": {
+        "books": 0.00960805872505071,
+        "wikipedia": 0.9903919412749493
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 32851
+    },
+    "step": 1596
+  },
+  {
+    "reason": "wiki-hi needs 126,049,397 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ar": 0.06557334688351354,
+          "en": 0.12020606654452586,
+          "es": 0.020729362350773665,
+          "fr": 0.06448496166990722,
+          "hi": 0.6302469871911307,
+          "ja": 0.026343363494965195,
+          "ru": 0.013262037605632491,
+          "zh": 0.05915387425955127
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "line256",
+      "vocab_size": 101511
+    },
+    "step": 1611
+  },
+  {
+    "reason": "wiki-ar needs 200,000,000 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ar": 1.0
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 62288
+    },
+    "step": 1883
+  },
+  {
+    "reason": "wiki-en needs 126,810,285 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "en": 0.634051424355624,
+          "es": 0.02128399956865589,
+          "ru": 0.3446645760757201
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 119098
+    },
+    "step": 1922
+  },
+  {
+    "reason": "wiki-hi needs 126,802,568 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "fr": 0.11164417730098708,
+          "hi": 0.6340128373173178,
+          "ja": 0.08892075703091992,
+          "ru": 0.07037201370142945,
+          "zh": 0.09505021464934574
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 40078
+    },
+    "step": 1963
+  },
+  {
+    "reason": "wiki-es needs 187,324,359 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ar": 0.06337820495952995,
+          "es": 0.9366217950404699
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 92480
+    },
+    "step": 2027
+  },
+  {
+    "reason": "wiki-ar needs 200,000,000 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ar": 1.0
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "line256",
+      "vocab_size": 125410
+    },
+    "step": 2579
+  },
+  {
+    "reason": "wiki-ja needs 200,000,000 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ja": 1.0
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "regex",
+      "vocab_size": 101124
+    },
+    "step": 2661
+  },
+  {
+    "reason": "wiki-es needs 200,000,000 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "es": 1.0
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 96390
+    },
+    "step": 3403
+  },
+  {
+    "reason": "wiki-ja needs 200,000,000 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ja": 1.0
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "line256",
+      "vocab_size": 74336
+    },
+    "step": 3952
+  },
+  {
+    "reason": "wiki-zh needs 200,000,000 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "zh": 1.0
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 100350
+    },
+    "step": 4111
+  },
+  {
+    "reason": "wiki-zh needs 145,097,035 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ar": 0.16998554659004123,
+          "zh": 0.8300144534099587
+        }
+      },
+      "mixture": {
+        "math": 0.1259366963622672,
+        "wikipedia": 0.8740633036377329
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 37572
+    },
+    "step": 4242
+  },
+  {
+    "reason": "wiki-zh needs 187,678,935 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ru": 0.061605323272671104,
+          "zh": 0.9383946767273289
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "line256",
+      "vocab_size": 99382
+    },
+    "step": 4419
+  },
+  {
+    "reason": "wiki-hi needs 200,000,000 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "hi": 1.0
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "line256",
+      "vocab_size": 123266
+    },
+    "step": 4453
+  },
+  {
+    "reason": "wiki-en needs 125,785,381 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ar": 0.007608901237543896,
+          "en": 0.6289269051916182,
+          "es": 0.054310862520074575,
+          "fr": 0.04100896246662104,
+          "hi": 0.1059149748598836,
+          "ja": 0.05994549890745301,
+          "ru": 0.05878159006287858,
+          "zh": 0.043502304753927204
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 110244
+    },
+    "step": 4531
+  },
+  {
+    "reason": "wiki-ja needs 129,343,301 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ja": 0.6467165038053073,
+          "ru": 0.3532834961946927
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "line256",
+      "vocab_size": 53978
+    },
+    "step": 5145
+  },
+  {
+    "reason": "wiki-hi needs 139,668,730 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "hi": 0.9785792300416568,
+          "ja": 0.021420769958343074
+        }
+      },
+      "mixture": {
+        "papers": 0.28636984315250735,
+        "wikipedia": 0.7136301568474926
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 57517
+    },
+    "step": 5323
+  },
+  {
+    "reason": "wiki-ru needs 128,871,004 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ar": 0.03377948107428367,
+          "en": 0.0040655857472588625,
+          "es": 0.005748240940641774,
+          "fr": 0.14941629260947417,
+          "hi": 0.09008416078179039,
+          "ja": 0.011293636543423084,
+          "ru": 0.660204190725478,
+          "zh": 0.04540841157765007
+        }
+      },
+      "mixture": {
+        "qa": 0.02400646880129017,
+        "wikipedia": 0.9759935311987098
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 76471
+    },
+    "step": 5331
+  },
+  {
+    "reason": "wiki-en needs 142,874,572 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "web": {
+          "ar": 0.028310177152264467,
+          "en": 0.18711109608207882,
+          "es": 0.32338366302387594,
+          "fr": 0.2334314207427566,
+          "hi": 0.13708234282633003,
+          "ja": 0.07670674196326385,
+          "ru": 0.012528496047512983,
+          "zh": 0.0014460621619173328
+        },
+        "wikipedia": {
+          "en": 1.0
+        }
+      },
+      "mixture": {
+        "web": 0.2856271397166169,
+        "wikipedia": 0.7143728602833831
+      },
+      "pretokenizer": "line256",
+      "vocab_size": 55510
+    },
+    "step": 5516
+  },
+  {
+    "reason": "wiki-zh needs 200,000,000 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "zh": 1.0
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 70930
+    },
+    "step": 5569
+  },
+  {
+    "reason": "wiki-ru needs 159,627,357 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ru": 1.0
+        }
+      },
+      "mixture": {
+        "medical": 0.20186321509456648,
+        "wikipedia": 0.7981367849054335
+      },
+      "pretokenizer": "line256",
+      "vocab_size": 108983
+    },
+    "step": 5657
+  },
+  {
+    "reason": "wiki-fr needs 128,974,941 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ar": 0.07001993334705692,
+          "en": 0.15048756157447918,
+          "es": 0.04384234695438994,
+          "fr": 0.6448747041545564,
+          "hi": 0.006136623322566512,
+          "ja": 0.04799043095848799,
+          "ru": 0.03351271778799369,
+          "zh": 0.0031356819004695097
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 83032
+    },
+    "step": 5722
+  },
+  {
+    "reason": "wiki-zh needs 200,000,000 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "zh": 1.0
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 117721
+    },
+    "step": 5782
+  },
+  {
+    "reason": "wiki-es needs 150,976,934 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ar": 0.07424631068800323,
+          "es": 0.7548846683321198,
+          "hi": 0.17086902097987702
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 88517
+    },
+    "step": 6123
+  },
+  {
+    "reason": "wiki-en needs 152,722,360 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "en": 0.7636117988527212,
+          "fr": 0.2273613355116826,
+          "hi": 0.009026865635596076
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 119179
+    },
+    "step": 6344
+  },
+  {
+    "reason": "wiki-fr needs 192,240,902 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "fr": 0.9612045096535995,
+          "ru": 0.03879549034640055
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 98092
+    },
+    "step": 6402
+  },
+  {
+    "reason": "wiki-ja needs 200,000,000 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ja": 1.0
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "line256",
+      "vocab_size": 98177
+    },
+    "step": 6486
+  },
+  {
+    "reason": "wiki-ja needs 197,384,157 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ja": 0.9869207871856296,
+          "ru": 0.013079212814370458
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "regex",
+      "vocab_size": 101238
+    },
+    "step": 6610
+  },
+  {
+    "reason": "wiki-hi needs 176,080,609 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "hi": 0.8804030451826966,
+          "ja": 0.11959695481730351
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 53953
+    },
+    "step": 6677
+  },
+  {
+    "reason": "wiki-es needs 157,704,836 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "es": 1.0
+        }
+      },
+      "mixture": {
+        "math": 0.10809543482414591,
+        "medical": 0.006215918083143103,
+        "qa": 0.09716446461010744,
+        "wikipedia": 0.7885241824826035
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 44356
+    },
+    "step": 6776
+  },
+  {
+    "reason": "wiki-ru needs 129,379,974 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "en": 0.06162429479116727,
+          "fr": 0.1276807562705466,
+          "hi": 0.0469748435599909,
+          "ja": 0.11682023501669264,
+          "ru": 0.6468998703616027
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 56559
+    },
+    "step": 6793
+  },
+  {
+    "reason": "wiki-ru needs 200,000,000 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ru": 1.0
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 111221
+    },
+    "step": 7037
+  },
+  {
+    "reason": "wiki-ja needs 150,383,127 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "en": 0.08033903898992806,
+          "ja": 0.7519156376323508,
+          "zh": 0.16774532337772108
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 92889
+    },
+    "step": 7268
+  },
+  {
+    "reason": "wiki-ru needs 131,071,949 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ar": 0.20864436994479282,
+          "ja": 0.13599588493437761,
+          "ru": 0.6553597451208294
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "line256",
+      "vocab_size": 38417
+    },
+    "step": 7468
+  },
+  {
+    "reason": "wiki-ar needs 152,260,351 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ar": 0.761301753519997,
+          "en": 0.04390115127149696,
+          "ja": 0.19479709520850594
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 115176
+    },
+    "step": 7696
+  },
+  {
+    "reason": "wiki-ar needs 200,000,000 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ar": 1.0
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "line256",
+      "vocab_size": 67345
+    },
+    "step": 7850
+  },
+  {
+    "reason": "wiki-ar needs 200,000,000 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ar": 1.0
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "line256",
+      "vocab_size": 73244
+    },
+    "step": 7891
+  },
+  {
+    "reason": "wiki-ja needs 200,000,000 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ja": 1.0
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "line256",
+      "vocab_size": 62291
+    },
+    "step": 7899
+  },
+  {
+    "reason": "wiki-zh needs 135,785,206 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "en": 0.06255352173720752,
+          "fr": 0.1997658330882035,
+          "ru": 0.05875461373694186,
+          "zh": 0.6789260314376471
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 118776
+    },
+    "step": 8102
+  },
+  {
+    "reason": "wiki-ru needs 178,204,468 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ar": 0.1089776623534487,
+          "ru": 0.8910223376465514
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 37820
+    },
+    "step": 8108
+  },
+  {
+    "reason": "wiki-fr needs 200,000,000 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "fr": 1.0
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 74259
+    },
+    "step": 8180
+  },
+  {
+    "reason": "wiki-ru needs 142,142,006 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "fr": 0.20365394239098844,
+          "ru": 0.7107100297862213,
+          "zh": 0.08563602782279012
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 82594
+    },
+    "step": 8261
+  },
+  {
+    "reason": "wiki-zh needs 200,000,000 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "zh": 1.0
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 79077
+    },
+    "step": 8315
+  },
+  {
+    "reason": "wiki-ja needs 200,000,000 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ja": 1.0
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 71534
+    },
+    "step": 8383
+  },
+  {
+    "reason": "wiki-es needs 135,689,804 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "en": 0.07631931995194106,
+          "es": 0.6784490177427461,
+          "hi": 0.026555320114089377,
+          "ja": 0.06256458601575203,
+          "ru": 0.1561117561754712
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "line256",
+      "vocab_size": 73231
+    },
+    "step": 8521
+  },
+  {
+    "reason": "wiki-fr needs 200,000,000 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "fr": 1.0
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 56157
+    },
+    "step": 9423
+  },
+  {
+    "reason": "wiki-ru needs 135,364,040 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ar": 0.01610794446056005,
+          "en": 0.0043604353873207225,
+          "es": 0.128538502155045,
+          "fr": 0.09185659441636862,
+          "hi": 0.03018183340393178,
+          "ja": 0.008411447661318707,
+          "ru": 0.6768202013178362,
+          "zh": 0.04372304119761897
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 126381
+    },
+    "step": 9455
+  },
+  {
+    "reason": "wiki-ar needs 200,000,000 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ar": 1.0
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "line256",
+      "vocab_size": 103192
+    },
+    "step": 9770
+  },
+  {
+    "reason": "wiki-fr needs 149,535,099 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "web": {
+          "ar": 0.3972124991906329,
+          "en": 0.10061480741870794,
+          "fr": 0.3481323683904796,
+          "zh": 0.15404032500017933
+        },
+        "wikipedia": {
+          "ar": 0.19816683735904247,
+          "fr": 0.8018331626409575
+        }
+      },
+      "mixture": {
+        "web": 0.06754231496949004,
+        "wikipedia": 0.9324576850305099
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 41326
+    },
+    "step": 9784
+  },
+  {
+    "reason": "wiki-fr needs 145,314,470 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "en": 0.2734276477110746,
+          "fr": 0.7265723522889256
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 81679
+    },
+    "step": 9786
+  },
+  {
+    "reason": "wiki-ar needs 158,730,771 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ar": 0.7936538533350038,
+          "fr": 0.007961711120958863,
+          "ja": 0.17018864698604863,
+          "ru": 0.02819578855798867
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "line256",
+      "vocab_size": 84223
+    },
+    "step": 10051
+  },
+  {
+    "reason": "wiki-ru needs 172,560,182 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ru": 0.8628009118553546,
+          "zh": 0.13719908814464557
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "line256",
+      "vocab_size": 118031
+    },
+    "step": 10213
+  },
+  {
+    "reason": "wiki-ar needs 152,151,510 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ar": 0.7607575501968831,
+          "en": 0.013182253853903541,
+          "es": 0.03922120049598461,
+          "fr": 0.12786742162700612,
+          "hi": 0.026086630444851676,
+          "ru": 0.03288494338137089
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 104339
+    },
+    "step": 10394
+  },
+  {
+    "reason": "wiki-en needs 200,000,000 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "en": 1.0
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 32066
+    },
+    "step": 10405
+  },
+  {
+    "reason": "wiki-zh needs 161,919,801 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "fr": 0.17314439482601207,
+          "hi": 0.017256598088051515,
+          "zh": 0.8095990070859365
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 87785
+    },
+    "step": 10407
+  },
+  {
+    "reason": "wiki-ja needs 200,000,000 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ja": 1.0
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "line256",
+      "vocab_size": 63045
+    },
+    "step": 10494
+  },
+  {
+    "reason": "wiki-ru needs 200,000,000 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ru": 1.0
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 93158
+    },
+    "step": 10624
+  },
+  {
+    "reason": "wiki-fr needs 187,206,641 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "fr": 0.9360332059609104,
+          "ja": 0.0639667940390894
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "line256",
+      "vocab_size": 119963
+    },
+    "step": 10641
+  },
+  {
+    "reason": "wiki-es needs 200,000,000 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "es": 1.0
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 116370
+    },
+    "step": 10705
+  },
+  {
+    "reason": "wiki-es needs 128,242,593 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ar": 0.02155949432013052,
+          "en": 0.0015014125266331524,
+          "es": 0.6412129630541443,
+          "fr": 0.088130941250148,
+          "hi": 0.03444905676953306,
+          "ja": 0.10344483732938112,
+          "ru": 0.01456877987627096,
+          "zh": 0.0951325148737587
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 93411
+    },
+    "step": 10734
+  },
+  {
+    "reason": "wiki-es needs 125,318,870 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ar": 0.07476107284227312,
+          "es": 0.626594347913706,
+          "hi": 0.12972386837818053,
+          "ja": 0.07151363328218445,
+          "zh": 0.09740707758365573
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 58202
+    },
+    "step": 10799
+  },
+  {
+    "reason": "wiki-fr needs 155,866,191 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "en": 0.2206690462340112,
+          "fr": 0.7793309537659887
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 71880
+    },
+    "step": 10830
+  },
+  {
+    "reason": "wiki-zh needs 200,000,000 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "zh": 1.0
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 65424
+    },
+    "step": 10878
+  },
+  {
+    "reason": "wiki-hi needs 138,438,480 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ar": 0.11116812863098506,
+          "es": 0.19663947201593404,
+          "hi": 0.692192399353081
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 91374
+    },
+    "step": 10904
+  },
+  {
+    "reason": "wiki-es needs 141,590,367 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "es": 0.7079518362471744,
+          "ja": 0.2769441713157952,
+          "zh": 0.015103992437030474
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 117459
+    },
+    "step": 10911
+  },
+  {
+    "reason": "wiki-ar needs 132,824,881 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ar": 0.664124404201023,
+          "en": 0.11566012237701276,
+          "es": 0.04427579975756494,
+          "fr": 0.1161996340578056,
+          "hi": 0.03490385554401677,
+          "ja": 0.016431328040001334,
+          "zh": 0.008404856022575591
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "line256",
+      "vocab_size": 126907
+    },
+    "step": 11012
+  },
+  {
+    "reason": "wiki-en needs 127,083,394 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "web": {
+          "ar": 1.0
+        },
+        "wikipedia": {
+          "ar": 0.09931722903165517,
+          "en": 0.7612137972979818,
+          "es": 0.08442991340887945,
+          "hi": 0.038659681603962444,
+          "ja": 0.016379378657521152
+        }
+      },
+      "mixture": {
+        "books": 0.032774325902090284,
+        "qa": 0.07098439073578337,
+        "web": 0.061499494170643494,
+        "wikipedia": 0.8347417891914828
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 101956
+    },
+    "step": 11322
+  },
+  {
+    "reason": "wiki-ar needs 168,925,269 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ar": 0.8446263467051077,
+          "zh": 0.15537365329489228
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "line256",
+      "vocab_size": 58623
+    },
+    "step": 11536
+  },
+  {
+    "reason": "Only 62599 distinct eligible pieces for this request",
+    "settings": {
+      "language_mix": {
+        "web": {
+          "hi": 1.0
+        }
+      },
+      "mixture": {
+        "web": 1.0
+      },
+      "pretokenizer": "regex",
+      "vocab_size": 127334
+    },
+    "step": 11889
+  },
+  {
+    "reason": "wiki-fr needs 193,970,021 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "fr": 1.0
+        }
+      },
+      "mixture": {
+        "code": 0.030149896398051847,
+        "wikipedia": 0.9698501036019481
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 113574
+    },
+    "step": 11935
+  },
+  {
+    "reason": "wiki-en needs 129,422,428 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "en": 0.6471121396260314,
+          "es": 0.3528878603739685
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 33521
+    },
+    "step": 12087
+  },
+  {
+    "reason": "wiki-en needs 200,000,000 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "en": 1.0
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 124932
+    },
+    "step": 12093
+  },
+  {
+    "reason": "wiki-ja needs 172,121,889 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ja": 0.8606094443707071,
+          "ru": 0.13939055562929276
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 74437
+    },
+    "step": 12095
+  },
+  {
+    "reason": "wiki-ja needs 129,974,039 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ar": 0.05952728080596895,
+          "ja": 0.6498701942273891,
+          "zh": 0.29060252496664185
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 36031
+    },
+    "step": 12418
+  },
+  {
+    "reason": "wiki-zh needs 129,321,967 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ja": 0.11191405491893118,
+          "ru": 0.24147611070504166,
+          "zh": 0.6466098343760274
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 48550
+    },
+    "step": 12443
+  },
+  {
+    "reason": "wiki-fr needs 150,465,519 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "es": 0.24767240531488996,
+          "fr": 0.75232759468511
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "line256",
+      "vocab_size": 100337
+    },
+    "step": 12512
+  },
+  {
+    "reason": "wiki-es needs 155,396,801 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "es": 0.7769840054631152,
+          "ru": 0.0965722863188527,
+          "zh": 0.1264437082180321
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 52412
+    },
+    "step": 12651
+  },
+  {
+    "reason": "wiki-fr needs 169,188,480 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "es": 0.15405759820746948,
+          "fr": 0.8459424017925306
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 45889
+    },
+    "step": 13335
+  },
+  {
+    "reason": "wiki-ja needs 138,220,273 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "web": {
+          "en": 0.21949597547857905,
+          "es": 0.22166331635051434,
+          "hi": 0.17912217871404265,
+          "ja": 0.37971852945686396
+        },
+        "wikipedia": {
+          "ar": 0.07343303243149868,
+          "fr": 0.12856656001957326,
+          "ja": 0.7980004075489281
+        }
+      },
+      "mixture": {
+        "web": 0.13395862820524726,
+        "wikipedia": 0.8660413717947527
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 76888
+    },
+    "step": 13373
+  },
+  {
+    "reason": "Only 62176 distinct eligible pieces for this request",
+    "settings": {
+      "language_mix": {
+        "web": {
+          "hi": 1.0
+        }
+      },
+      "mixture": {
+        "web": 1.0
+      },
+      "pretokenizer": "regex",
+      "vocab_size": 91179
+    },
+    "step": 14966
+  },
+  {
+    "reason": "Only 62318 distinct eligible pieces for this request",
+    "settings": {
+      "language_mix": {
+        "web": {
+          "hi": 1.0
+        }
+      },
+      "mixture": {
+        "web": 1.0
+      },
+      "pretokenizer": "regex",
+      "vocab_size": 65272
+    },
+    "step": 16239
+  },
+  {
+    "reason": "Only 62033 distinct eligible pieces for this request",
+    "settings": {
+      "language_mix": {
+        "web": {
+          "hi": 1.0
+        }
+      },
+      "mixture": {
+        "web": 1.0
+      },
+      "pretokenizer": "regex",
+      "vocab_size": 62854
+    },
+    "step": 16418
+  },
+  {
+    "reason": "wiki-zh needs 143,776,772 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "en": 0.010140957466493235,
+          "ru": 0.2709751810276142,
+          "zh": 0.7188838615058926
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 40317
+    },
+    "step": 17353
+  },
+  {
+    "reason": "wiki-ja needs 133,915,686 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ar": 0.33042156853309207,
+          "ja": 0.669578431466908
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "line256",
+      "vocab_size": 54348
+    },
+    "step": 17681
+  },
+  {
+    "reason": "wiki-ru needs 200,000,000 bytes; this corpus provides 125,000,000",
+    "settings": {
+      "language_mix": {
+        "wikipedia": {
+          "ru": 1.0
+        }
+      },
+      "mixture": {
+        "wikipedia": 1.0
+      },
+      "pretokenizer": "no-regex",
+      "vocab_size": 60292
+    },
+    "step": 17862
+  }
+]

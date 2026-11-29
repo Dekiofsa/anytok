@@ -1,0 +1,37 @@
+{
+  "dropout_check": {
+    "between_tokenizer_std_bpb": 0.04085439,
+    "dropout_draws_per_tokenizer": 8,
+    "hardest_tokenizer_agreement": "8/8",
+    "mean_rank_correlation": 0.99853372,
+    "mean_signed_shift_bpb": 0.00235463,
+    "median_within_tokenizer_std_bpb": 0.00086617,
+    "tokenizers": 32,
+    "top_eight_overlap": "8/8 in every draw"
+  },
+  "frozen_direct_policy": {
+    "domain_share_above_0_8": {
+      "steps_1501_to_2000": 0.292,
+      "steps_1_to_500": 0.048
+    },
+    "milestones": [
+      {
+        "heldout_gap_bpb": 0.15450582,
+        "prefix": 100,
+        "winner_step": 42
+      },
+      {
+        "heldout_gap_bpb": 0.21095449,
+        "prefix": 1000,
+        "winner_step": 934
+      },
+      {
+        "heldout_gap_bpb": 0.25525365,
+        "prefix": 2000,
+        "winner_step": 1912
+      }
+    ],
+    "student": "Uniform 20k LM and hypernetwork, frozen",
+    "unique_tokenizers": 2000
+  }
+}

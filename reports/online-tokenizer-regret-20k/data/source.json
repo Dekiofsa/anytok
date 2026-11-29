@@ -1,0 +1,781 @@
+{
+  "ending": {
+    "batch": {
+      "end": "2026-11-28T22:01:48",
+      "exit": "0:9",
+      "state": "CANCELLED"
+    },
+    "first_update_logged": "2026-11-27T22:03:07",
+    "job_end": "2026-11-28T22:01:17",
+    "job_state": "TIMEOUT",
+    "last_update": 19187,
+    "last_updates": [
+      {
+        "logged": "2026-11-28T22:00:58",
+        "step": 19180
+      },
+      {
+        "logged": "2026-11-28T22:01:01",
+        "step": 19181
+      },
+      {
+        "logged": "2026-11-28T22:01:06",
+        "step": 19182
+      },
+      {
+        "logged": "2026-11-28T22:01:08",
+        "step": 19183
+      },
+      {
+        "logged": "2026-11-28T22:01:12",
+        "step": 19184
+      },
+      {
+        "logged": "2026-11-28T22:01:15",
+        "step": 19185
+      },
+      {
+        "logged": "2026-11-28T22:01:19",
+        "step": 19186
+      },
+      {
+        "logged": "2026-11-28T22:01:22",
+        "step": 19187
+      }
+    ],
+    "limit": "2026-11-28T22:00:48",
+    "resume": {
+      "all_before_job_end": true,
+      "check_runs": 8,
+      "first": "2026-11-28T14:50:44",
+      "last": "2026-11-28T20:46:59",
+      "modes": [
+        "check"
+      ],
+      "refused": 8,
+      "submitted": []
+    },
+    "seconds_past_limit": 29,
+    "signal_due": "2026-11-28T21:55:48",
+    "signal_lead_seconds": 300,
+    "signal_sent_by_hand": "2026-11-28T21:58:09",
+    "start_up_logged": "2026-11-27T22:01:20",
+    "status_stage": "train",
+    "status_step": 19187,
+    "stop_signal": "SIGUSR1",
+    "stopped_or_complete_row": false,
+    "submissions": [
+      {
+        "clone": "anytok-online-regret (384350b + online-regret.patch)",
+        "job": "536061",
+        "qos": "normal",
+        "resume": false,
+        "submitted_utc": "2026-11-28T05:47:25Z",
+        "time_limit": "24:00:00"
+      }
+    ],
+    "unfinished_save": {
+      "compared_with": 18000,
+      "different_size": [
+        "state.pt"
+      ],
+      "files": {
+        "hypernet/config.json": 2382,
+        "hypernet/model.safetensors": 1376918848,
+        "lm.pt": 7248239832,
+        "optimizer.pt": 14834411782,
+        "policy.pt": 4593,
+        "state.pt": 1033201
+      },
+      "manifest": false,
+      "missing": [],
+      "same_size": [
+        "hypernet/config.json",
+        "hypernet/model.safetensors",
+        "lm.pt",
+        "optimizer.pt",
+        "policy.pt"
+      ]
+    },
+    "updates_logged_after_job_end": 2
+  },
+  "events": {
+    "bytes": 42284595,
+    "other_stages": [
+      "Loading Uniform student and optimizer"
+    ],
+    "rows": 19188,
+    "sha256": "02a4323f893c2a921ac3c3b9f5498fbf92693ce7da187a31080cb53df4637cc2",
+    "train_rows": 19187
+  },
+  "inputs": [
+    {
+      "bytes": 42284595,
+      "name": "tillicum-final/run/events.jsonl",
+      "sha256": "02a4323f893c2a921ac3c3b9f5498fbf92693ce7da187a31080cb53df4637cc2"
+    },
+    {
+      "bytes": 4898,
+      "name": "tillicum-final/run/listing.txt",
+      "sha256": "90d21a86b184b78b1f96fcd76088632bfa13ee446d08aabf76af0895e5c7b30f"
+    },
+    {
+      "bytes": 177571,
+      "name": "tillicum-final/run/milestones.json",
+      "sha256": "ca0e60bf7953282e388e00bee4206ebd2db6066e25ce0978658b09ed4c4806db"
+    },
+    {
+      "bytes": 91300,
+      "name": "tillicum-final/run/policy-snapshots.json",
+      "sha256": "d05329205a439fdb6e5f145e0dae3705ae658b90b22b5c8bfb9f4127bbc5284f"
+    },
+    {
+      "bytes": 1804,
+      "name": "tillicum-final/run/run-config.json",
+      "sha256": "735c0a17321d2de9d093cfd40e5959155f3f93839611d4e80f1a0c8b6ba1e6b8"
+    },
+    {
+      "bytes": 2509,
+      "name": "tillicum-final/run/status.json",
+      "sha256": "485e5ac02e958e00464d8166e9d7acc9cf93beb4b81a52b8be30dab89084500a"
+    },
+    {
+      "bytes": 628,
+      "name": "tillicum-final/manifests/step-000500/manifest.json",
+      "sha256": "4e28f26ad3b183c84e975378eea7c29280c601614882823ffa7073180f441354"
+    },
+    {
+      "bytes": 629,
+      "name": "tillicum-final/manifests/step-001000/manifest.json",
+      "sha256": "4d3dfef0e31bf643cf572d0cbed6cbe581e2cfa6d35679a4b5d81ecb0a4b2561"
+    },
+    {
+      "bytes": 629,
+      "name": "tillicum-final/manifests/step-001500/manifest.json",
+      "sha256": "c8cd99a7a95a9d097585a0b00defe55ddcd143b2d826ac0c21dc0bb4bf8b447d"
+    },
+    {
+      "bytes": 900,
+      "name": "tillicum-final/manifests/step-002000/manifest.json",
+      "sha256": "30d2da23c7110b14b0ad92fd1c7e502684add9e87d294896a93e0e34d4f6184b"
+    },
+    {
+      "bytes": 629,
+      "name": "tillicum-final/manifests/step-002500/manifest.json",
+      "sha256": "dc42310f222398132ada6896093ad787e932b3979f70e904183320056edd95d9"
+    },
+    {
+      "bytes": 629,
+      "name": "tillicum-final/manifests/step-003000/manifest.json",
+      "sha256": "bb7324ec5224ddfa8a5c7097c6d1efa54b61392501a98b3c5cac8f1c79f80bca"
+    },
+    {
+      "bytes": 629,
+      "name": "tillicum-final/manifests/step-003500/manifest.json",
+      "sha256": "c2945ff2d2154efeb0782917716206965d6f310857527c26bff7b4b765044ae6"
+    },
+    {
+      "bytes": 901,
+      "name": "tillicum-final/manifests/step-004000/manifest.json",
+      "sha256": "7539ae14e4f4ef8b3c547e473714a588ae1f38fcd111cb26c8131ca49063eb0e"
+    },
+    {
+      "bytes": 629,
+      "name": "tillicum-final/manifests/step-004500/manifest.json",
+      "sha256": "dc18ee988f1807d314cdb0b29f529fca5d0b5011bf527762e32715d4fbcd423e"
+    },
+    {
+      "bytes": 629,
+      "name": "tillicum-final/manifests/step-005000/manifest.json",
+      "sha256": "e85df52541b0db62c12608eb01c57e78743faf715598a25703a2c6f9cbc74f53"
+    },
+    {
+      "bytes": 629,
+      "name": "tillicum-final/manifests/step-005500/manifest.json",
+      "sha256": "830a8a5b64ba6f333841762d887316aca9486ac38c807f121685a478fd614312"
+    },
+    {
+      "bytes": 900,
+      "name": "tillicum-final/manifests/step-006000/manifest.json",
+      "sha256": "16b6ea4341c5daa3904a9fd7c8c962ee1fff6112a1b6d7f9a5a0d501354e8777"
+    },
+    {
+      "bytes": 629,
+      "name": "tillicum-final/manifests/step-006500/manifest.json",
+      "sha256": "e68204f36e4316c38976d734ce129caba79b4884c763b5f56141e995dbfefae1"
+    },
+    {
+      "bytes": 629,
+      "name": "tillicum-final/manifests/step-007000/manifest.json",
+      "sha256": "3b526d902103f87b9ce64e4b9cf1b93a78ddec416db51c9c8d5c59f8a2ec877b"
+    },
+    {
+      "bytes": 629,
+      "name": "tillicum-final/manifests/step-007500/manifest.json",
+      "sha256": "c215f8fe7e6dd64c3d4460beb87c032d777fe2a04a611bc1a4ca79acded33d71"
+    },
+    {
+      "bytes": 900,
+      "name": "tillicum-final/manifests/step-008000/manifest.json",
+      "sha256": "50387785eb41fc0b409dba4798ae1cc5af536f0c31ca6862bd36682cd3cd0b48"
+    },
+    {
+      "bytes": 629,
+      "name": "tillicum-final/manifests/step-008500/manifest.json",
+      "sha256": "0b9038d7431b8b17eb440a49becf63d7f806ed7d2c5f4aa8be03f215d73d4f04"
+    },
+    {
+      "bytes": 629,
+      "name": "tillicum-final/manifests/step-009000/manifest.json",
+      "sha256": "f63cfb8d3606e924bef8def714a51c3eddd3135e477fcec7d7402748e7b31e99"
+    },
+    {
+      "bytes": 629,
+      "name": "tillicum-final/manifests/step-009500/manifest.json",
+      "sha256": "1aca35d4d08df844dbbba694d08c72cfed349401a919b8f80cde610a6ae7c140"
+    },
+    {
+      "bytes": 902,
+      "name": "tillicum-final/manifests/step-010000/manifest.json",
+      "sha256": "af5e42ea2751464232c13037eb2e71f933bceb4314668ce720675ff534e87f21"
+    },
+    {
+      "bytes": 630,
+      "name": "tillicum-final/manifests/step-010500/manifest.json",
+      "sha256": "227f314af30f63106ecd4980b8fe00cc0af8c3f96166a2bcbc109c1e3e9562f6"
+    },
+    {
+      "bytes": 630,
+      "name": "tillicum-final/manifests/step-011000/manifest.json",
+      "sha256": "110441d005e8268437e4a9db87bfc483e2f1779078456abf32a0dbdd0de50464"
+    },
+    {
+      "bytes": 630,
+      "name": "tillicum-final/manifests/step-011500/manifest.json",
+      "sha256": "78d15fefa4c8f32ee7ad803b50433be06a814bf9562092cc0b7872db68b546bb"
+    },
+    {
+      "bytes": 901,
+      "name": "tillicum-final/manifests/step-012000/manifest.json",
+      "sha256": "9756648b4a1b67d39bcf945e4f4671e0ace7f1871d162f75c0c6c8d173ccbfb3"
+    },
+    {
+      "bytes": 630,
+      "name": "tillicum-final/manifests/step-012500/manifest.json",
+      "sha256": "1dd0384326de38884351d6f543c02c2e4ec46b05d7cb067168c7502dd1e644a5"
+    },
+    {
+      "bytes": 630,
+      "name": "tillicum-final/manifests/step-013000/manifest.json",
+      "sha256": "3ed009e517355782de5ff8a43c9c93edc920b13c135a63923add1912a740f410"
+    },
+    {
+      "bytes": 630,
+      "name": "tillicum-final/manifests/step-013500/manifest.json",
+      "sha256": "c97db39fe7628f1f564aac14feb12437caa01ffe1b77777d99c9c098736c33f7"
+    },
+    {
+      "bytes": 902,
+      "name": "tillicum-final/manifests/step-014000/manifest.json",
+      "sha256": "6fd5ea6a551509e2df19c92687a25f5e697ea8e62acf50b07c2bd60238c48181"
+    },
+    {
+      "bytes": 630,
+      "name": "tillicum-final/manifests/step-014500/manifest.json",
+      "sha256": "aa035b8af1dd36be0621097b1867d1862f503fc308b5d1aaaf1066f1652e64fd"
+    },
+    {
+      "bytes": 630,
+      "name": "tillicum-final/manifests/step-015000/manifest.json",
+      "sha256": "98ab5ab1f31f7bb9df75b2e6728ea3a85958af663980a9d8f5e24a082c8ec1cf"
+    },
+    {
+      "bytes": 630,
+      "name": "tillicum-final/manifests/step-015500/manifest.json",
+      "sha256": "756bd94d47736c4d764f2feaf8334d293312961a8ae715bd2f587e75a0574d3f"
+    },
+    {
+      "bytes": 901,
+      "name": "tillicum-final/manifests/step-016000/manifest.json",
+      "sha256": "ff189e8e105c30a6a442e0001aef5d9fd5fc5842b14993ab7e7d05e0b92926b0"
+    },
+    {
+      "bytes": 630,
+      "name": "tillicum-final/manifests/step-016500/manifest.json",
+      "sha256": "185317ef9ba354e403185efdb548c108671c1884983ff2f236881eeeb05189db"
+    },
+    {
+      "bytes": 630,
+      "name": "tillicum-final/manifests/step-017000/manifest.json",
+      "sha256": "1bfd17f4cfac6ac20771d376ba7518b15cca0b44e3704153ddd8fe086c14dc24"
+    },
+    {
+      "bytes": 630,
+      "name": "tillicum-final/manifests/step-017500/manifest.json",
+      "sha256": "865c401ec8e1d6d7c74e1f0047d6b58cebc1d995dd65bbc638710d0d3f25c8a2"
+    },
+    {
+      "bytes": 902,
+      "name": "tillicum-final/manifests/step-018000/manifest.json",
+      "sha256": "f4f33c230b23c536187bb6d3a686dfcda2a03c76656bb2e0104e135e79042313"
+    },
+    {
+      "bytes": 630,
+      "name": "tillicum-final/manifests/step-018500/manifest.json",
+      "sha256": "b46f1cacd3ce5c2ec29b262161e351e869af6efe2bb486013512ac2690ebbba0"
+    },
+    {
+      "bytes": 630,
+      "name": "tillicum-final/manifests/step-019000/manifest.json",
+      "sha256": "df5264dc97fccb41718b8d26fa87922849150001e5f7008b0c5fe965dbef59a8"
+    },
+    {
+      "bytes": 3699,
+      "name": "tillicum-final/receipts/extra-5f7acb1e54fd.json",
+      "sha256": "88e191cd7a09668ba4b1b1f349363ba9c9351ea5ae0b8fbe5f03ad24c831e862"
+    },
+    {
+      "bytes": 929,
+      "name": "tillicum-final/receipts/records-ended-019187.json",
+      "sha256": "bbb0e26135115b15016515071c87287102a1065bd9bb60aa66a4cd214dff3704"
+    },
+    {
+      "bytes": 1054,
+      "name": "tillicum-final/receipts/step-000500.json",
+      "sha256": "32cbedb1576146db10e4df3ab14139dd7800ab89e7fb9d66a89dec2a4332f863"
+    },
+    {
+      "bytes": 1055,
+      "name": "tillicum-final/receipts/step-001000.json",
+      "sha256": "624c52951d405f0c29d4272d9646d7273baab7e8e88339224dc3fc173149e6f7"
+    },
+    {
+      "bytes": 1055,
+      "name": "tillicum-final/receipts/step-001500.json",
+      "sha256": "fa47c9d30eaf72e5135404af818172df6da374b715da02a922c97e2f44d31376"
+    },
+    {
+      "bytes": 1386,
+      "name": "tillicum-final/receipts/step-002000.json",
+      "sha256": "17e31d622314f61a720b4b59df431b6dd19511dc557564a7e860821ade87c78f"
+    },
+    {
+      "bytes": 1055,
+      "name": "tillicum-final/receipts/step-002500.json",
+      "sha256": "9e6fba61fd32d2e8700d53642022453a210003db0f6862ee7e7e54021ca17dc4"
+    },
+    {
+      "bytes": 1055,
+      "name": "tillicum-final/receipts/step-003000.json",
+      "sha256": "ce75b35b5ae50f982b937ecf882604cc21506cc813b31f0810f020e15ff63af2"
+    },
+    {
+      "bytes": 1055,
+      "name": "tillicum-final/receipts/step-003500.json",
+      "sha256": "8cd71cc60a134d53f2dcd12a0418d5b96e843a1a6720429a98868e9ea9edbb49"
+    },
+    {
+      "bytes": 1387,
+      "name": "tillicum-final/receipts/step-004000.json",
+      "sha256": "7aef02ad4483e297de75d4cf253f9ae9b243d71bcbf5e756eff04ed780984e6a"
+    },
+    {
+      "bytes": 1055,
+      "name": "tillicum-final/receipts/step-004500.json",
+      "sha256": "b38ec41aa7e7ffbac7187d98141f0730314fd9377b644313de85c46255aba826"
+    },
+    {
+      "bytes": 1055,
+      "name": "tillicum-final/receipts/step-005000.json",
+      "sha256": "4e660b979106f6a0dfdbbf40822d66e6708399b54f2b7255926be4fcee468958"
+    },
+    {
+      "bytes": 1055,
+      "name": "tillicum-final/receipts/step-005500.json",
+      "sha256": "92d189497d23c82ec57ce713a90a36e24570f070dd271aa3be9501a7eea1255b"
+    },
+    {
+      "bytes": 1386,
+      "name": "tillicum-final/receipts/step-006000.json",
+      "sha256": "9b5e51f1d6804c2473dd85714254e7c9a4ab43a520fff2397afc8346d157d3a0"
+    },
+    {
+      "bytes": 1055,
+      "name": "tillicum-final/receipts/step-006500.json",
+      "sha256": "9fc0d2fd59df51fb159ac1a78eba4f3edcd1b0ec58365302b65f575d757a527e"
+    },
+    {
+      "bytes": 1055,
+      "name": "tillicum-final/receipts/step-007000.json",
+      "sha256": "7de8285093bc116a08bd67b1b1a37fdc72c24a99475abf6d5c6302284e9f1616"
+    },
+    {
+      "bytes": 1055,
+      "name": "tillicum-final/receipts/step-007500.json",
+      "sha256": "47c237036dae6a48d595db4025effe2e50a286fdcdfc29dd30c02225a528e389"
+    },
+    {
+      "bytes": 1386,
+      "name": "tillicum-final/receipts/step-008000.json",
+      "sha256": "c27ecd6561ed6ea66bc4e7c53f3920c4d58cfecede84a2eb8ece6499bd25ca93"
+    },
+    {
+      "bytes": 1055,
+      "name": "tillicum-final/receipts/step-008500.json",
+      "sha256": "e9435fa25326175ddea0bb652c0cbe827717f708084cafb73aa579834b017ef4"
+    },
+    {
+      "bytes": 1055,
+      "name": "tillicum-final/receipts/step-009000.json",
+      "sha256": "e4f2f869ab014d01999212132599fdf4eb1908a987e25edb68f12adbe94ababa"
+    },
+    {
+      "bytes": 1055,
+      "name": "tillicum-final/receipts/step-009500.json",
+      "sha256": "6e875ee17276027012bf0cfda2b4c49d6af0412cb4df14f8d887239cc305e641"
+    },
+    {
+      "bytes": 1388,
+      "name": "tillicum-final/receipts/step-010000.json",
+      "sha256": "a0cacb57266138c335f0e6aee8f9295b0cfa2b1309a0147afacf5fd0b11d8d06"
+    },
+    {
+      "bytes": 1056,
+      "name": "tillicum-final/receipts/step-010500.json",
+      "sha256": "419d002f36ae0444bd2b3ef170bb491574f2808283287352c434b20f7b079498"
+    },
+    {
+      "bytes": 1056,
+      "name": "tillicum-final/receipts/step-011000.json",
+      "sha256": "4145849208f6bc8fa00c8769f46b9c0b424a98c016d4d2769685bc60560eb6a4"
+    },
+    {
+      "bytes": 1056,
+      "name": "tillicum-final/receipts/step-011500.json",
+      "sha256": "510282421eba631ceb3df48aaff12b1c425d667fa6dd3d0308205c8d4f0b0e01"
+    },
+    {
+      "bytes": 1387,
+      "name": "tillicum-final/receipts/step-012000.json",
+      "sha256": "5d394d54aacd994fbe88d215785ffc29e39d0875a1ad081d64f1440bd611f49d"
+    },
+    {
+      "bytes": 1056,
+      "name": "tillicum-final/receipts/step-012500.json",
+      "sha256": "2059cdba30e4567caa495dbadeb2b2bddd21de3d3c6c3dcbe5ebf343722858c5"
+    },
+    {
+      "bytes": 1056,
+      "name": "tillicum-final/receipts/step-013000.json",
+      "sha256": "a517e93e47848c5eebaddab1e40206e28db4b4b958ea3b6c0e5e3d86d6222b56"
+    },
+    {
+      "bytes": 1056,
+      "name": "tillicum-final/receipts/step-013500.json",
+      "sha256": "de69636f93a36cf1c07b3298059d0edf9d4a424cfa9111194c7f4289d1db7857"
+    },
+    {
+      "bytes": 1388,
+      "name": "tillicum-final/receipts/step-014000.json",
+      "sha256": "b4f212f09286f262576e73c873120cfaa81332e4696134bdd19117b344b06001"
+    },
+    {
+      "bytes": 1056,
+      "name": "tillicum-final/receipts/step-014500.json",
+      "sha256": "9cb37323b67c92eed6914a998b0cf6957163cd2a36a0fa17ef9864e60c8751af"
+    },
+    {
+      "bytes": 1056,
+      "name": "tillicum-final/receipts/step-015000.json",
+      "sha256": "31130b7198451c7f138f75d657a02e68d2933e4dac17963937305c1693f28472"
+    },
+    {
+      "bytes": 1056,
+      "name": "tillicum-final/receipts/step-015500.json",
+      "sha256": "7a8eb2ea56515f9a42ef589e47a3c26a91a0aa34b9fc5b19ca8f26701d83a42e"
+    },
+    {
+      "bytes": 1387,
+      "name": "tillicum-final/receipts/step-016000.json",
+      "sha256": "b1b725528404f410feffc89762ff76c5ba5ba36513f2f18186958aed80c7a990"
+    },
+    {
+      "bytes": 1056,
+      "name": "tillicum-final/receipts/step-016500.json",
+      "sha256": "9339e1b61d42a61e5043c5a59eee2ecb62b8066d0aaaf951fa22b3822141a53f"
+    },
+    {
+      "bytes": 1056,
+      "name": "tillicum-final/receipts/step-017000.json",
+      "sha256": "98c8a900893f991e4ba462ebdf389d24bd84c38088dc55d0b4f5f0c321a7517c"
+    },
+    {
+      "bytes": 1056,
+      "name": "tillicum-final/receipts/step-017500.json",
+      "sha256": "1a757aaceb2a878789a2af361d4944de8ad3d53bd5f8872fea7ec522478a299a"
+    },
+    {
+      "bytes": 1388,
+      "name": "tillicum-final/receipts/step-018000.json",
+      "sha256": "20604a29e39c3ec26b70f78e45e32b2d7d406073143c67dc2bdd93c44edd9437"
+    },
+    {
+      "bytes": 1135,
+      "name": "tillicum-final/receipts/step-018500.json",
+      "sha256": "46d5f0999e3fb770c1fdbed9b8342f21e07cc258eefb0d8ae5acb92e85e31ea8"
+    },
+    {
+      "bytes": 1135,
+      "name": "tillicum-final/receipts/step-019000.json",
+      "sha256": "9ce497643be237283c6eaa8025a5a88834d9532ed32d99c82063e3da581ea89e"
+    },
+    {
+      "bytes": 17574,
+      "name": "tillicum-final/setup/online-regret.patch",
+      "sha256": "fbf6ec2a8c3d026b358327659a7e8532ce97a8dcc09685ca2c0f7f8f3202306a"
+    },
+    {
+      "bytes": 422,
+      "name": "tillicum-final/setup/online-regret.sha256",
+      "sha256": "07a819cffff2130be838508c35fddfb6c9ca7e270d85cc5b2bc97c458cd56869"
+    },
+    {
+      "bytes": 1645,
+      "name": "tillicum-final/setup/pip-freeze-regret-run.txt",
+      "sha256": "ca90e8c7b322547d02bf7ef46b332674635e37f81c6dce5c244ec33628007f5e"
+    },
+    {
+      "bytes": 211,
+      "name": "tillicum-final/setup/privacy-scan.txt",
+      "sha256": "61b18a7442b32b8ee520b01e3408d12558801a7c854fd29c9fe86e58feb01350"
+    },
+    {
+      "bytes": 473,
+      "name": "tillicum-final/setup/privacy_scan.sh",
+      "sha256": "027b80a8a8f143e50d6d60ac3f1dafccd6cc309a0a90a124910a56fb50fbcb04"
+    },
+    {
+      "bytes": 1376,
+      "name": "tillicum-final/setup/resume-regret-run.jsonl",
+      "sha256": "d8d6cd68ee39ce0e8be6c25b68cbce1934a8cad84e9c5d82d4b53445e8d5e062"
+    },
+    {
+      "bytes": 1420,
+      "name": "tillicum-final/setup/start_upload_regret_run.sh",
+      "sha256": "676b31b4bc09b2c9fcad768b4e26646766a2502f5b23e6cd1e699c4570668791"
+    },
+    {
+      "bytes": 263,
+      "name": "tillicum-final/setup/submissions-regret-run.jsonl",
+      "sha256": "4451129435b2986b9fd6f18f55e3438d7f3a40f680fdc8ca34891e9f81e55ad0"
+    },
+    {
+      "bytes": 15712,
+      "name": "tillicum-final/setup/upload-regret-run.log",
+      "sha256": "a200829982285b9ba81357ab0ee191f2e35eecb1f496bc25dd5c03b644cf5ab6"
+    },
+    {
+      "bytes": 80,
+      "name": "tillicum-final/setup/upload-regret-run.state",
+      "sha256": "428b4e1f2bd8ebb15d1bcbe70b3fdde9ac1da2795a4b6d589d89e9c9cc8341db"
+    },
+    {
+      "bytes": 1624,
+      "name": "tillicum-rehearsal/sacct.txt",
+      "sha256": "d5f83af0c7c981b16d3f5cb1adc672c08eac0410ebeafbc5f4018280ebabd709"
+    },
+    {
+      "bytes": 1101,
+      "name": "tillicum-regret-rehearsal/sacct.txt",
+      "sha256": "d09fdb5ada893e2330cb05f569ebbc161dcb06f564f5a71c3f4cc58d53015841"
+    },
+    {
+      "bytes": 887,
+      "name": "tillicum-final/slurm/sacct-536061.txt",
+      "sha256": "582fafa554b6e0125cf1d9cb46cc6848d99fb7864519649c724d494ec9248386"
+    },
+    {
+      "bytes": 5510,
+      "name": "tillicum-final/slurm/hyakusage.txt",
+      "sha256": "62ac0c3cbce7dd9910734ec001729e5cd51071860c3025a4007ac3455cbb0a03"
+    },
+    {
+      "bytes": 1411,
+      "name": "docs/online-tokenizer-handoff/preliminary-results.json",
+      "sha256": "31f41f80c33ea90544fd0634013d448e8954a9973ed8279b8114e6f3728e7600"
+    }
+  ],
+  "milestones": {
+    "count": 22,
+    "planned": [
+      100,
+      250,
+      500,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000,
+      6000,
+      7000,
+      8000,
+      9000,
+      10000,
+      11000,
+      12000,
+      13000,
+      14000,
+      15000,
+      16000,
+      17000,
+      18000,
+      19000,
+      20000
+    ],
+    "steps": [
+      100,
+      250,
+      500,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000,
+      6000,
+      7000,
+      8000,
+      9000,
+      10000,
+      11000,
+      12000,
+      13000,
+      14000,
+      15000,
+      16000,
+      17000,
+      18000,
+      19000
+    ]
+  },
+  "packages": {
+    "accelerate": "1.14.0",
+    "anytok-online-unigram": {
+      "sha256": "32bc5007bd40a23ef33594f9dfcb56913dc1b0ff3b1980039490898759cd47ab",
+      "wheel": "anytok_online_unigram-0.1.0-cp312-cp312-manylinux_2_34_x86_64.whl"
+    },
+    "huggingface_hub": "1.33.0",
+    "numpy": "2.3.5",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.22.2",
+    "torch": "2.15.0",
+    "transformers": "5.15.1"
+  },
+  "patch": {
+    "files": [
+      "docs/online-tokenizer-handoff/README.md",
+      "scripts/online_tokenizer_training.py",
+      "scripts/run_online_tokenizer_training.py",
+      "tests/test_online_tokenizer_training.py"
+    ],
+    "patched_file_sha256": {
+      "docs/online-tokenizer-handoff/README.md": "e7bd477232005b579fadf1e4d674de7cb2c46369c84a4250db02190def132d16",
+      "scripts/online_tokenizer_training.py": "3e2df6949cce29b1775222cd194b2264aa5badd7f22058644e0939220ee21654",
+      "scripts/run_online_tokenizer_training.py": "bec4c5926daf66d8d6de297004fc375de4c927c009e7196246363bb1ddfe129e",
+      "tests/test_online_tokenizer_training.py": "ec6ea484d9b7a6bbf150b4409ba5bab89b1307c530f9773ad34633f09639e4f1"
+    },
+    "rehearsal": {
+      "commit": "384350b",
+      "raw_bpb_canonical_correlation": 0.9,
+      "updates": 410,
+      "variance_share_percent": 81
+    },
+    "sha256": "fbf6ec2a8c3d026b358327659a7e8532ce97a8dcc09685ca2c0f7f8f3202306a"
+  },
+  "provenance": {
+    "code": {
+      "branch": "online-tokenizer-training-20k",
+      "commit": "384350b",
+      "patch_sha256": "fbf6ec2a8c3d026b358327659a7e8532ce97a8dcc09685ca2c0f7f8f3202306a",
+      "patched_files": 4,
+      "repository": "qingy1337/anytok"
+    },
+    "inputs": {
+      "repository": "cminst/anytok-training-inputs",
+      "revision": "c2421b0c046967a7eb05fa628546c5058f69d035"
+    },
+    "start": {
+      "folder": "checkpoints/step-020000",
+      "repository": "qingy2024/anytok-pool-smollm2-20k",
+      "revision": "6043d83785fd40293bef0a94d588f525f153ec2f",
+      "run": "Uniform 20k"
+    }
+  },
+  "run_config": {
+    "action_seed": 43,
+    "entropy": 0,
+    "final_student_step": 40000,
+    "full_restart_every": 2000,
+    "generation_seed": 45,
+    "generator": [
+      "aa367bae9cf3b95d76956329306c8ab6103756ded81dcf7641d45133ad49b251",
+      "9838634578e241a16dfc82d6147dab47a4dc36fb7eef467dd2b2138bcd2b4fa4"
+    ],
+    "initial_checkpoint": "badfeb74959db03947ade9023c94bd6b8e5565a22086f20a17b7f7aba4f0e35e",
+    "initial_student_step": 20000,
+    "launcher": "bec4c5926daf66d8d6de297004fc375de4c927c009e7196246363bb1ddfe129e",
+    "milestones": [
+      100,
+      250,
+      500,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000,
+      6000,
+      7000,
+      8000,
+      9000,
+      10000,
+      11000,
+      12000,
+      13000,
+      14000,
+      15000,
+      16000,
+      17000,
+      18000,
+      19000,
+      20000
+    ],
+    "panel": "c09a49746a69f40dcf04f3cf66fe7af27631da0b3941010821085bd5a14806e5",
+    "policy": "direct REINFORCE",
+    "preparation": "overlap after the paired-gap reward",
+    "reward": "paired gap: dropout-on training-pass transferred BPB minus pre-update no-gradient canonical BPB on the same batch",
+    "seed": 42,
+    "smoke": false,
+    "sources": {
+      "direct_tokenizer_policy.py": "b62cb9e5ad81af99f54112faa37439d7436c97577aeeea6f2368672427aab02c",
+      "natural_transfer.py": "3d9da090f5deca5b4086873d4ae6a92486409603011e6aca5c1f13647a246190",
+      "online_reward_scoring.py": "21b2cd6ab365d0a82903a87af74e2e6bd736611147fc4d51954cc7b8851a91a8",
+      "online_tokenizer_training.py": "3e2df6949cce29b1775222cd194b2264aa5badd7f22058644e0939220ee21654",
+      "pool_generalization.py": "4f57152243a761f828cdbffee8fa6cf73f8872b2fff41f0f00d2e2102f5d5914",
+      "rift_eval_memory.py": "011c3c82caf7848391296aa38756590a23590f324ab844fe23c6fc4e86f432d6"
+    },
+    "trainer": "c4714e6e32dd9b8c8823f92717b3c25abea71fec9c9bcb14c390303b6cf597db",
+    "weights_every": 500
+  },
+  "train_checks": {
+    "advantage": {
+      "final_baseline": 0.06637423004917843,
+      "max_abs_difference": 0.0
+    },
+    "bpb_equals_nats_over_scored_bytes": true,
+    "first": 1,
+    "last": 19187,
+    "maximum_positions": 128,
+    "rejected_draws": 86,
+    "updates": 19187,
+    "valid_examples": 128
+  }
+}
