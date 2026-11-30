@@ -2,7 +2,7 @@
 
 The upstream author's on-the-fly tokenizer training ([qingy1337/anytok](https://github.com/qingy1337/anytok), branch [`online-tokenizer-training-20k`](https://github.com/qingy1337/anytok/tree/online-tokenizer-training-20k), commit [`384350b`](https://github.com/qingy1337/anytok/commit/384350b)) was run from the Uniform 20k checkpoint on one Tillicum H200 (job 536061), with one change: the tokenizer policy is rewarded with the paired transfer gap ("regret") instead of raw BPB (bits per byte). It was planned for 20,000 updates and **stopped at update 19,187 when the job reached its 24-hour time limit**; the last 813 updates did not run, and the run is incomplete. What it shows:
 
-- **The policy narrowed in steps.** It dropped the regex splitting rule, then moved to one-domain tokenizers, then to web text only, then to one language inside web. In updates 18,001–19,000, 83.5% of proposals were built from web text alone that was at least 90% Arabic, Hindi or Russian, against 14.4% in 10,001–11,000.
+- **The policy's proposals narrowed in steps.** It dropped the regex splitting rule, then moved to one-domain tokenizers, then to web text only, then to one language inside web. In updates 18,001–19,000, 83.5% of proposals were built from web text alone that was at least 90% Arabic, Hindi or Russian, against 14.4% in 10,001–11,000.
 - **Regret per byte rose because of what the policy picked.** The average went from 0.043–0.046 (blocks of 1,000 updates to 9,000) to 0.0681 in 18,001–19,000. Per example it did not rise (between 4.88 and 5.17 nats in every block of 1,000 updates from 6,001 to 19,000), while the text scored per example fell from 183 bytes (updates 1–500) to 104 (18,501–19,000). From 8,001–10,000 (0.0446) to 18,001–19,000 (0.0681) the average rose by 0.0235; with shares and means weighted symmetrically, the change in which kinds of tokenizer were proposed accounts for +0.0262 and changes within kinds for -0.0027.
 - **The model kept learning the narrow tokenizers; tokenizers not built from web text alone stopped improving.** At matched settings the narrow kinds' regret per byte fell by 0.0018–0.0023 per 1,000 updates after update 9,000. For tokenizers built from one other domain, or from two or more domains, it stayed at 0.041–0.042 in every block of 2,000 updates from 6,001 to 16,000 and rose slightly after that, on few proposals (148); the hypernetwork's lexical alignment loss (a side loss, not part of the reward) on one-other tokenizers has risen since about update 12,000. Whether this means transfer to tokenizers in general got worse is not established: the held-out evaluation over the 1,000 pool tokenizers was not run on these checkpoints, and there is no matched Uniform 20k continuation.
 - **The held-out checks cannot show progress on tokenizers in general.** Since update 6,000 they score one fixed Hindi-only tokenizer (gap +0.109 at 6,000, +0.091 at 19,000); the model's own held-out BPB has stayed at 0.991–0.994 since update 4,000.
@@ -17,8 +17,8 @@ One update proposes a tokenizer, builds it, and trains the model once on text re
 | Start | LM, hypernetwork and AdamW state of Uniform 20k: qingy2024/anytok-pool-smollm2-20k, revision `6043d83785fd…`, `checkpoints/step-020000`. The tokenizer policy starts from zero. |
 | Inputs | cminst/anytok-training-inputs, revision `c2421b0c0469…` |
 | Proposal | Vocabulary size 32,000–128,000; splitting rule regex, line256 or no-regex; a non-empty subset of 9 domains with shares; language subsets and shares for web and for Wikipedia (8 languages). A byte-level Unigram tokenizer is built from a 200 MB sample with those shares. |
-| Batch | 128 windows of up to 512 characters, drawn with a fixed seed before the policy proposes, so the text does not depend on the policy. Each is cut near its midpoint into a prefix, read through the new tokenizer, and a continuation in the model's own tokens, which is scored. |
-| Fit rule | BOS, prefix and continuation must fit in 128 positions: 1 + max(new-tokenizer prefix tokens, own-tokenizer prefix tokens) + continuation tokens. A window that does not fit is cut to 85% and retried. |
+| Batch | 128 windows of up to 512 characters, drawn with a fixed seed before the policy proposes, so the policy does not choose them. How much of each window is used depends on the proposed tokenizer, and so can which windows are replaced (see the fit rule). Each is cut near its midpoint into a prefix, read through the new tokenizer, and a continuation in the model's own tokens, which is scored. |
+| Fit rule | BOS, prefix and continuation must fit in 128 positions: 1 + max(new-tokenizer prefix tokens, own-tokenizer prefix tokens) + continuation tokens. A window that does not fit, or has no usable cut, is cut to 85% and retried until it is shorter than 32 characters. A window that cannot be turned into an example is replaced by the next text from the same source (the same domain, or the same language of web or Wikipedia), which moves that source's later windows one place along. |
 | Reward | Continuation BPB of the training pass minus the own-tokenizer BPB of a no-gradient pass on the same continuations (both divided by the bytes of the scored continuations). |
 | Policy | Context-free REINFORCE over 80 parameters: advantage = reward minus an EMA baseline (decay 0.99), one Adam step at learning rate 0.001, entropy weight 0, no floor. |
 | Seeds | seed 42, action seed 43, generation seed 45 |
@@ -118,7 +118,7 @@ The reward of every update, with a 200-update moving average:
 | 18,001–19,000 | 0.0681 | 4.879 | 105.6 | 0.9509 |
 | 19,001–19,187 | 0.0674 | 4.806 | 105.0 | 0.9729 |
 
-Regret per byte stayed between 0.0428 and 0.0456 in every block of 1,000 updates up to update 9,000, then rose to 0.0661 in 16,001–17,000 and 0.0681 in 18,001–19,000. The highest single reward was +0.1428 at update 5,335; 25 of 19,187 rewards were below zero. The own-tokenizer BPB of the batches rose too, although the text does not depend on the policy: the scored part of each window depends on the tokenizer (see below). In every update all 128 examples were valid; in 19,127 updates the longest example filled all 128 positions.
+Regret per byte stayed between 0.0428 and 0.0456 in every block of 1,000 updates up to update 9,000, then rose to 0.0661 in 16,001–17,000 and 0.0681 in 18,001–19,000. The highest single reward was +0.1428 at update 5,335; 25 of 19,187 rewards were below zero. The own-tokenizer BPB of the batches rose too, although the policy does not choose the text: the scored part of each window depends on the tokenizer (see below). Every update scored 128 examples. 16 windows in 16 updates (the first at update 319) could not be turned into an example and were replaced by the next text from the same source (see the fit rule); the log does not record whether the proposed tokenizer or the text was the reason. In 19,127 updates the longest example filled all 128 positions.
 
 ## What the policy proposed
 
@@ -141,7 +141,7 @@ What each proposed tokenizer was built from, per 500 updates (the table gives bl
 | 16,001–18,000 | 0.9% | 75.9% | 98.9% | 94.5% | 72.8% | 49.9% | 64,277 |
 | 18,001–19,187 | 1.2% | 77.3% | 99.2% | 96.8% | 83.7% | 63.7% | 57,225 |
 
-First the regex splitting rule went: 26.4% of proposals in updates 1–500, 0.9%–2.9% in every block of 1,000 updates from 5,001. Then one-domain tokenizers: the policy's probability of one domain was 0.028 at the start, 0.22 at 2,000, 0.55 at 4,000, 0.88 at 10,000 and 0.994 at 19,000. Then web among the single domains: web only was 10% of proposals in 5,001–6,000, 62% in 11,001–12,000 and 96.5% in 18,001–19,000. Then one language inside web: narrow proposals were 14% in 10,001–11,000, 70% in 16,001–17,000 and 83.5% in 18,001–19,000; web-ar was 63.6% in 18,501–19,000. Mean vocabulary was 78,463–86,711 in every block of 1,000 updates until 10,000 and 57,615 in 18,001–19,000; no-regex was 77.6% there. The policy narrowed by choosing smaller subsets, not by making shares more peaked: at its last save the Dirichlet concentrations were 0.89–1.08 for domains and 0.77–1.13 for web languages (at 1, every split of the shares among the chosen members is equally likely).
+First the regex splitting rule went: 26.4% of proposals in updates 1–500, 0.9%–2.9% in every block of 1,000 updates from 5,001. Then one-domain tokenizers: the policy's probability of one domain was 0.028 at the start, 0.22 at 2,000, 0.55 at 4,000, 0.88 at 10,000 and 0.994 at 19,000. Then web among the single domains: web only was 10% of proposals in 5,001–6,000, 62% in 11,001–12,000 and 96.5% in 18,001–19,000. Then one language inside web: narrow proposals were 14% in 10,001–11,000, 70% in 16,001–17,000 and 83.5% in 18,001–19,000; web-ar was 63.6% in 18,501–19,000. (That step shows late in proposals because a one-language web proposal also needs web alone; the policy's probability of one web language rose alongside that of web only: 0.083 and 0.086 at the 5,000 save, 0.279 and 0.279 at 9,000.) Mean vocabulary was 78,463–86,711 in every block of 1,000 updates until 10,000 and 57,615 in 18,001–19,000; no-regex was 77.6% there. The policy narrowed by choosing smaller subsets, not by making shares more peaked: at its last save the Dirichlet concentrations were 0.89–1.08 for domains and 0.77–1.13 for web languages (at 1, every split of the shares among the chosen members is equally likely).
 
 **Its own probabilities.** Computed exactly from the saved parameters (every subset enumerated), with a port of `scripts/direct_tokenizer_policy.py`:
 
@@ -196,7 +196,7 @@ With shares and means weighted symmetrically, the shift in kinds accounts for sl
 
 ## Why the narrowing shows late
 
-The narrow corner paid from its first draws, but the policy's probability of it started very small and had to rise through four nested choices. From the saved parameters:
+The narrow corner paid from its first draws, but the policy's probability of it started very small, and it is the product of four choices. From the saved parameters:
 
 | Update | One domain | Web in the subset | Web only | Web only, Arabic only (exact subset) | ln of that |
 | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -208,7 +208,37 @@ The narrow corner paid from its first draws, but the policy's probability of it 
 | 17,000 | 0.9906 | 0.9559 | 0.9466 | 0.493 | -0.71 |
 | 19,000 | 0.9939 | 0.9703 | 0.9643 | 0.641 | -0.44 |
 
-Before update 8,000 the policy drew 36 narrow proposals, with a mean advantage of +0.048 (update 934 alone +0.079). But P(web only, Arabic only) started at 1.21e-05 = (0.25/81) × (0.25/64): the starting policy gives a subset of one domain 0.25/81 of the domain draws and a subset of one language 0.25/64 of the language draws. Four choices are nested (few domains, then web, then one language, then which language), and each gets a learning signal only once the one before it is common. The language parameters change only in updates that draw web (in 862 of the first 1,000 updates and 235 of 5,001–6,000), and P(web in the subset) fell to 0.25 at the 5,000 save before recovering. The log-probability rose steadily from the start and passed 1% at the 9,000 save and 10% at the 12,500 save.
+Before update 8,000 the policy drew 36 narrow proposals, with a mean advantage of +0.048 (update 934 alone +0.079). But P(web only, Arabic only) started at 1.21e-05 = (0.25/81) × (0.25/64): the starting policy gives a subset of one domain 0.25/81 of the domain draws and a subset of one language 0.25/64 of the language draws.
+
+That probability is the product of four: the probability of one domain, web's share of the single-domain draws, the probability of one web language, and Arabic's share of the single-language draws.
+
+| Update | One domain | Web, among single domains | One web language | Arabic, among single web languages |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 0.0278 | 0.1111 | 0.0313 | 0.1250 |
+| 2,000 | 0.2242 | 0.1079 | 0.0460 | 0.1246 |
+| 5,000 | 0.6179 | 0.1398 | 0.0831 | 0.1291 |
+| 9,000 | 0.8372 | 0.3333 | 0.2791 | 0.1371 |
+| 12,000 | 0.9500 | 0.7366 | 0.6547 | 0.2141 |
+| 17,000 | 0.9906 | 0.9556 | 0.8822 | 0.5906 |
+| 19,000 | 0.9939 | 0.9702 | 0.9217 | 0.7218 |
+
+The four did not rise together, and their rises overlapped. Dated by the save at which each had doubled: one domain came first (by the 1,000 save; 0.224 at 2,000, from 0.028), then one web language (by 4,000; 0.046 at 2,000, from 0.031, 0.083 at 5,000 and 0.279 at 9,000), then web's share of the single-domain draws (by 8,000; it stayed at or just below its starting 0.111 through the 2,500 save, 0.108 at 2,000, and was 0.140 at 5,000 and 0.333 at 9,000), and Arabic's share of the single-language draws last (by 13,000; 0.137 at the 9,000 save, from 0.125, and 0.214 at 12,000).
+
+The log shows which draws paid more for each choice. The mean advantage of one group of draws minus another's, ± its standard error, with the number of proposals in the two groups:
+
+| Comparison | Updates | Draws | Difference |
+| --- | --- | --- | ---: |
+| Web in the draw, against web not in it | 1–4,000 | of one domain | +0.0096 ± 0.0015 (109, 936) |
+|  |  | of two to four domains | 0.0000 ± 0.0009 (297, 693) |
+|  |  | of five to eight domains | -0.0032 ± 0.0012 (303, 137) |
+| One web language, against several | 1–9,000 | from web alone | +0.0174 ± 0.0025 (120, 694) |
+|  |  | from web and other domains | -0.0003 ± 0.0010 (190, 2,626) |
+| Arabic, Hindi or Russian alone, against another single web language | 1–9,000 | from web alone | +0.0425 ± 0.0032 (48, 72) |
+|  |  | from web and other domains | +0.0012 ± 0.0020 (72, 118) |
+| Arabic alone, against Hindi or Russian alone | 1–9,000 | from web alone | +0.0061 ± 0.0055 (17, 31) |
+| All eight web languages, against fewer | 1–2,000 | from web and other domains | -0.0029 ± 0.0009 (1,101, 401) |
+
+Web paid more than the other domains only in single-domain draws; in draws of five to eight domains it paid slightly less. A single web language, and a single Arabic, Hindi or Russian, paid more only in proposals built from web alone, where Arabic did not pay clearly more than Hindi or Russian. Such draws were rare at first: single-domain proposals were 46 of the first 1,000 updates and 516 of 3,001–4,000; proposals from web alone with a single language were 10 of the first 5,000 updates, 110 of 5,001–9,000 and 122 of 9,001–10,000. That fits web's share first dipping and then rising late, and Arabic's share rising last: Arabic's, Hindi's and Russian's shares of the single-language draws were 0.137, 0.137 and 0.138 at the 9,000 save and 0.214, 0.177 and 0.150 at 12,000. One web language rose before proposals from web alone were common: in proposals mixing web with other domains, drawing all eight web languages paid slightly less than drawing fewer (last row), which lowers the probability of the full set in favour of smaller ones. These are comparisons of advantages between groups of draws; they do not test what the policy would have learned without those draws. The language parameters change only in updates that draw web (in 862 of the first 1,000 updates and 235 of 5,001–6,000, rejected draws included), and P(web in the subset) fell to 0.25 at the 5,000 save before recovering. P(web only, Arabic only) rose at every save and passed 1% at the 9,000 save and 10% at the 12,500 save.
 
 Replaying the policy's Adam updates from zero, from the logged draws (including the 86 rejected draws) and the logged advantages, reproduces all 38 saved parameter sets to within 1e-14 (largest 3e-15 here, and 2e-15 for the unfinished save; this is floating-point rounding), and every logged advantage equals that update's reward minus the EMA (decay 0.99) of the earlier rewards, exactly. So nothing was scheduled, there was no restart, and the reward did not change. The policy is converging: P(web only) was 0.961 at the 18,500 save and 0.964 at 19,000, and it was still moving toward Arabic (web only, Arabic only: 0.618 to 0.641) and smaller vocabularies (mean 57,447 to 55,207). The narrow kind's mean advantage fell from +0.042 (8,001–9,000) to +0.0029 (18,001–19,000) as it became the baseline. If the shorter span is what pays: had a narrow proposal the same regret per example as a one-other proposal, its shorter text alone would give about 0.074 per byte, against the one-other tokenizers' 0.045 (17,001–19,000), so the policy has no reason to leave; this is an extrapolation.
 
@@ -222,7 +252,7 @@ The write-up's frozen direct-policy search froze Uniform 20k, let the same polic
 | 1,000 | 934 | +0.211 | 1 of 1,000 | +0.141 |
 | 2,000 | 1,912 | +0.255 | 6 of 2,000 | +0.128 |
 
-With raw BPB as the yardstick, 92% of its variation in updates 1–2,000 here is the batch (own-tokenizer BPB and bytes per example). So the pilot's winners look like hard text batches; this is an inference, since the pilot's script and log are not in the repository. On the pilot's own narrowing statistic (share of proposals with more than 80% on one domain) the two runs kept pace: 4.2% then 25.2% here (updates 1–500, 1,501–2,000) against 4.8% then 29.2%. The held-out numbers are not like for like: the winner is chosen differently, the model trains here, and each number is one draw. This run's reward rates math-only proposals as average (611 proposals, mean +0.042, highest +0.079), so none was ever sent to the held-out check; whether this model would also show a gap as large as the pilot's on one is not known.
+With raw BPB as the yardstick, 92% of its variation in updates 1–2,000 here is the batch (own-tokenizer BPB and bytes per example). So the pilot's winners look like hard text batches; this is an inference, since the pilot's script and log are not in the repository. Within those 2,000 updates this run replaced one window (at update 319), so from that update on its batches can differ from the pilot's in the windows of one source, and the pilot may have replaced others. On the pilot's own narrowing statistic (share of proposals with more than 80% on one domain) the two runs kept pace: 4.2% then 25.2% here (updates 1–500, 1,501–2,000) against 4.8% then 29.2%. The held-out numbers are not like for like: the winner is chosen differently, the model trains here, and each number is one draw. This run's reward rates math-only proposals as average (611 proposals, mean +0.042, highest +0.079), so none was ever sent to the held-out check; whether this model would also show a gap as large as the pilot's on one is not known.
 
 ## Noise
 

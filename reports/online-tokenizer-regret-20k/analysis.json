@@ -120,6 +120,18 @@
     "moving_average": 200,
     "normal_least_expected": 5,
     "one_domain_share": 0.8,
+    "signal_domain_updates": [
+      1,
+      4000
+    ],
+    "signal_full_set_updates": [
+      1,
+      2000
+    ],
+    "signal_language_updates": [
+      1,
+      9000
+    ],
     "vocab_band": 10000
   },
   "decomposition": [
@@ -178,6 +190,7 @@
     "positions": 128,
     "sample_mb": 200,
     "shorten_to": 0.85,
+    "shortest_window": 32,
     "vocab_max": 128000,
     "vocab_min": 32000,
     "window_characters": 512
@@ -2976,6 +2989,374 @@
   },
   "planned": 20000,
   "policy": {
+    "choices": {
+      "doubled": {
+        "arabic_given_one_language": 13000,
+        "one_domain": 1000,
+        "one_language": 4000,
+        "web_given_one_domain": 8000
+      },
+      "rows": [
+        {
+          "arabic_given_one_language": 0.125,
+          "hindi_given_one_language": 0.125,
+          "one_domain": 0.02777777777777778,
+          "one_language": 0.031250000000000014,
+          "russian_given_one_language": 0.125,
+          "update": 0,
+          "web_given_one_domain": 0.11111111111111112
+        },
+        {
+          "arabic_given_one_language": 0.12666464696875523,
+          "hindi_given_one_language": 0.12614878942939678,
+          "one_domain": 0.0361347033972665,
+          "one_language": 0.03986770309127552,
+          "russian_given_one_language": 0.12573520209030792,
+          "update": 500,
+          "web_given_one_domain": 0.1102152012041179
+        },
+        {
+          "arabic_given_one_language": 0.12489878478712159,
+          "hindi_given_one_language": 0.1262027397618206,
+          "one_domain": 0.07694570626268274,
+          "one_language": 0.04026522738603758,
+          "russian_given_one_language": 0.127289328590064,
+          "update": 1000,
+          "web_given_one_domain": 0.10948180090444087
+        },
+        {
+          "arabic_given_one_language": 0.12508653918611298,
+          "hindi_given_one_language": 0.12509929643502457,
+          "one_domain": 0.1471952488993558,
+          "one_language": 0.04574827816266519,
+          "russian_given_one_language": 0.12706625549189546,
+          "update": 1500,
+          "web_given_one_domain": 0.10982920181917799
+        },
+        {
+          "arabic_given_one_language": 0.12462952698659115,
+          "hindi_given_one_language": 0.12461772277560489,
+          "one_domain": 0.22416600541013562,
+          "one_language": 0.04602759860442362,
+          "russian_given_one_language": 0.1276665666023989,
+          "update": 2000,
+          "web_given_one_domain": 0.10794368471114199
+        },
+        {
+          "arabic_given_one_language": 0.12398626535539628,
+          "hindi_given_one_language": 0.12413686840797677,
+          "one_domain": 0.33667138380619716,
+          "one_language": 0.052565882798459744,
+          "russian_given_one_language": 0.1285713625791655,
+          "update": 2500,
+          "web_given_one_domain": 0.11025991204637142
+        },
+        {
+          "arabic_given_one_language": 0.12443740582451729,
+          "hindi_given_one_language": 0.12256389408663128,
+          "one_domain": 0.4423897451511809,
+          "one_language": 0.06089683955742366,
+          "russian_given_one_language": 0.13121787495129508,
+          "update": 3000,
+          "web_given_one_domain": 0.11231326016552738
+        },
+        {
+          "arabic_given_one_language": 0.12530296307306124,
+          "hindi_given_one_language": 0.12198037401006576,
+          "one_domain": 0.48763681012519183,
+          "one_language": 0.06226380580565809,
+          "russian_given_one_language": 0.13180013032199128,
+          "update": 3500,
+          "web_given_one_domain": 0.11446878219357057
+        },
+        {
+          "arabic_given_one_language": 0.12537924391367927,
+          "hindi_given_one_language": 0.12289796843021472,
+          "one_domain": 0.5482350123858989,
+          "one_language": 0.07305508112643291,
+          "russian_given_one_language": 0.13055363685618732,
+          "update": 4000,
+          "web_given_one_domain": 0.1233979710554513
+        },
+        {
+          "arabic_given_one_language": 0.12770817515795774,
+          "hindi_given_one_language": 0.12336177309253138,
+          "one_domain": 0.5909084983914777,
+          "one_language": 0.07808173044041314,
+          "russian_given_one_language": 0.13088846432039525,
+          "update": 4500,
+          "web_given_one_domain": 0.1314274968252671
+        },
+        {
+          "arabic_given_one_language": 0.12905672816881014,
+          "hindi_given_one_language": 0.12412875446663378,
+          "one_domain": 0.6178919218233965,
+          "one_language": 0.0830981360933841,
+          "russian_given_one_language": 0.13247328329119185,
+          "update": 5000,
+          "web_given_one_domain": 0.13982261112367045
+        },
+        {
+          "arabic_given_one_language": 0.12714964866314288,
+          "hindi_given_one_language": 0.1275018363311929,
+          "one_domain": 0.6578854873617688,
+          "one_language": 0.0991817659841184,
+          "russian_given_one_language": 0.13306181627033398,
+          "update": 5500,
+          "web_given_one_domain": 0.15341016648008307
+        },
+        {
+          "arabic_given_one_language": 0.12951484169237598,
+          "hindi_given_one_language": 0.1278177286835463,
+          "one_domain": 0.6808169246602972,
+          "one_language": 0.11563059739063075,
+          "russian_given_one_language": 0.1321551378422951,
+          "update": 6000,
+          "web_given_one_domain": 0.16373940363649062
+        },
+        {
+          "arabic_given_one_language": 0.12829449877313753,
+          "hindi_given_one_language": 0.1295874645633195,
+          "one_domain": 0.7101115038005404,
+          "one_language": 0.12694530929680897,
+          "russian_given_one_language": 0.13205227477802525,
+          "update": 6500,
+          "web_given_one_domain": 0.1766193958303468
+        },
+        {
+          "arabic_given_one_language": 0.128028389814556,
+          "hindi_given_one_language": 0.1327418675532519,
+          "one_domain": 0.7360395045478401,
+          "one_language": 0.15439985616052698,
+          "russian_given_one_language": 0.13242553987039232,
+          "update": 7000,
+          "web_given_one_domain": 0.19990471308510885
+        },
+        {
+          "arabic_given_one_language": 0.12964223213487766,
+          "hindi_given_one_language": 0.13051780705366067,
+          "one_domain": 0.7549034450807973,
+          "one_language": 0.17729707439767034,
+          "russian_given_one_language": 0.13406854241757254,
+          "update": 7500,
+          "web_given_one_domain": 0.21842823198224448
+        },
+        {
+          "arabic_given_one_language": 0.1309710917509736,
+          "hindi_given_one_language": 0.1300502021886744,
+          "one_domain": 0.797171964415178,
+          "one_language": 0.21127601836214321,
+          "russian_given_one_language": 0.13396895878515974,
+          "update": 8000,
+          "web_given_one_domain": 0.2510361149226746
+        },
+        {
+          "arabic_given_one_language": 0.1360878744051448,
+          "hindi_given_one_language": 0.13243390720367587,
+          "one_domain": 0.8153013003685463,
+          "one_language": 0.253879941449982,
+          "russian_given_one_language": 0.13618386462977453,
+          "update": 8500,
+          "web_given_one_domain": 0.29431153172063174
+        },
+        {
+          "arabic_given_one_language": 0.1370505946368086,
+          "hindi_given_one_language": 0.13720964460914978,
+          "one_domain": 0.8372395491976216,
+          "one_language": 0.27912641444013475,
+          "russian_given_one_language": 0.13772473198048094,
+          "update": 9000,
+          "web_given_one_domain": 0.33330300620466025
+        },
+        {
+          "arabic_given_one_language": 0.14104625067962248,
+          "hindi_given_one_language": 0.14245859895483662,
+          "one_domain": 0.8633177074021822,
+          "one_language": 0.3236483251927436,
+          "russian_given_one_language": 0.1365453798957213,
+          "update": 9500,
+          "web_given_one_domain": 0.37668412105696275
+        },
+        {
+          "arabic_given_one_language": 0.15351497688792184,
+          "hindi_given_one_language": 0.1430915267333851,
+          "one_domain": 0.8836590560625059,
+          "one_language": 0.3950899698819227,
+          "russian_given_one_language": 0.13805458421706135,
+          "update": 10000,
+          "web_given_one_domain": 0.44036528931552726
+        },
+        {
+          "arabic_given_one_language": 0.16447117477973905,
+          "hindi_given_one_language": 0.15072111755193038,
+          "one_domain": 0.9051510598043369,
+          "one_language": 0.47654032923744816,
+          "russian_given_one_language": 0.1413356040995856,
+          "update": 10500,
+          "web_given_one_domain": 0.5245913810527882
+        },
+        {
+          "arabic_given_one_language": 0.18222836970937922,
+          "hindi_given_one_language": 0.1556306121576212,
+          "one_domain": 0.9242354395748605,
+          "one_language": 0.5465241296021554,
+          "russian_given_one_language": 0.14611059832879847,
+          "update": 11000,
+          "web_given_one_domain": 0.6080093364384567
+        },
+        {
+          "arabic_given_one_language": 0.1939011583874682,
+          "hindi_given_one_language": 0.1665456455472247,
+          "one_domain": 0.9376579599416299,
+          "one_language": 0.5962164083581161,
+          "russian_given_one_language": 0.14970080039073244,
+          "update": 11500,
+          "web_given_one_domain": 0.6724496546310208
+        },
+        {
+          "arabic_given_one_language": 0.21407593748989412,
+          "hindi_given_one_language": 0.17745643416334442,
+          "one_domain": 0.9499671722541405,
+          "one_language": 0.6547440378384854,
+          "russian_given_one_language": 0.1499345244153331,
+          "update": 12000,
+          "web_given_one_domain": 0.7366480536088705
+        },
+        {
+          "arabic_given_one_language": 0.23840693766878626,
+          "hindi_given_one_language": 0.1856936949912735,
+          "one_domain": 0.9611410767917848,
+          "one_language": 0.6815399387363876,
+          "russian_given_one_language": 0.15305859694744942,
+          "update": 12500,
+          "web_given_one_domain": 0.7909177218069751
+        },
+        {
+          "arabic_given_one_language": 0.26893222910525133,
+          "hindi_given_one_language": 0.19713374358495003,
+          "one_domain": 0.9671805916843352,
+          "one_language": 0.7200464910037128,
+          "russian_given_one_language": 0.1520018636394586,
+          "update": 13000,
+          "web_given_one_domain": 0.8320227906194173
+        },
+        {
+          "arabic_given_one_language": 0.31030566912380453,
+          "hindi_given_one_language": 0.19684895903820102,
+          "one_domain": 0.9728851121003379,
+          "one_language": 0.7606313997224035,
+          "russian_given_one_language": 0.1499168544839563,
+          "update": 13500,
+          "web_given_one_domain": 0.8609447584562554
+        },
+        {
+          "arabic_given_one_language": 0.3456098986434847,
+          "hindi_given_one_language": 0.1985994088989299,
+          "one_domain": 0.9767679347094811,
+          "one_language": 0.7977220145318367,
+          "russian_given_one_language": 0.15029780946391846,
+          "update": 14000,
+          "web_given_one_domain": 0.882739172443298
+        },
+        {
+          "arabic_given_one_language": 0.3854340004890717,
+          "hindi_given_one_language": 0.2034220089780807,
+          "one_domain": 0.9803617788491434,
+          "one_language": 0.8144722831206775,
+          "russian_given_one_language": 0.1458203730482877,
+          "update": 14500,
+          "web_given_one_domain": 0.9037203028149438
+        },
+        {
+          "arabic_given_one_language": 0.4268833647261751,
+          "hindi_given_one_language": 0.19701429286878896,
+          "one_domain": 0.9833946801114731,
+          "one_language": 0.8365089859654822,
+          "russian_given_one_language": 0.14470683531738082,
+          "update": 15000,
+          "web_given_one_domain": 0.9216546338599871
+        },
+        {
+          "arabic_given_one_language": 0.46510706997256035,
+          "hindi_given_one_language": 0.19434466677846876,
+          "one_domain": 0.9858141604557417,
+          "one_language": 0.8546760905814397,
+          "russian_given_one_language": 0.1389257786653562,
+          "update": 15500,
+          "web_given_one_domain": 0.9330576761724164
+        },
+        {
+          "arabic_given_one_language": 0.5049065921803924,
+          "hindi_given_one_language": 0.1869218690866643,
+          "one_domain": 0.9876404498027292,
+          "one_language": 0.8663407658046256,
+          "russian_given_one_language": 0.1309965187189001,
+          "update": 16000,
+          "web_given_one_domain": 0.9424619896572523
+        },
+        {
+          "arabic_given_one_language": 0.5532831624893083,
+          "hindi_given_one_language": 0.1727760942424149,
+          "one_domain": 0.9895893152204078,
+          "one_language": 0.8778495594271822,
+          "russian_given_one_language": 0.12042822689933795,
+          "update": 16500,
+          "web_given_one_domain": 0.9493931880442819
+        },
+        {
+          "arabic_given_one_language": 0.5905619066112335,
+          "hindi_given_one_language": 0.16511539725670563,
+          "one_domain": 0.9905921268751141,
+          "one_language": 0.8822333903928689,
+          "russian_given_one_language": 0.11038575057807964,
+          "update": 17000,
+          "web_given_one_domain": 0.9556069799059707
+        },
+        {
+          "arabic_given_one_language": 0.6368614211106619,
+          "hindi_given_one_language": 0.15143425757519094,
+          "one_domain": 0.9917628479286835,
+          "one_language": 0.8923590284269175,
+          "russian_given_one_language": 0.09688060284178864,
+          "update": 17500,
+          "web_given_one_domain": 0.9606549016207132
+        },
+        {
+          "arabic_given_one_language": 0.6758027907636547,
+          "hindi_given_one_language": 0.1368301876671975,
+          "one_domain": 0.9924434368232354,
+          "one_language": 0.9058450661464122,
+          "russian_given_one_language": 0.08679414073150934,
+          "update": 18000,
+          "web_given_one_domain": 0.9644632957984051
+        },
+        {
+          "arabic_given_one_language": 0.7009681585174676,
+          "hindi_given_one_language": 0.12824499576412007,
+          "one_domain": 0.9929086834691314,
+          "one_language": 0.9182268218606465,
+          "russian_given_one_language": 0.0806192498131282,
+          "update": 18500,
+          "web_given_one_domain": 0.9675461611954895
+        },
+        {
+          "arabic_given_one_language": 0.7218079087657525,
+          "hindi_given_one_language": 0.1205292076277455,
+          "one_domain": 0.9939200795958956,
+          "one_language": 0.9216536395608527,
+          "russian_given_one_language": 0.0750908512850878,
+          "update": 19000,
+          "web_given_one_domain": 0.9701801475064135
+        }
+      ],
+      "start": {
+        "arabic_given_one_language": 0.125,
+        "one_domain": 0.02777777777777778,
+        "one_language": 0.031250000000000014,
+        "web_given_one_domain": 0.11111111111111112
+      },
+      "web_share_not_above_start_until": 2500
+    },
     "concentrations": {
       "domains": [
         0.8939732466455611,
@@ -3375,6 +3756,132 @@
       ],
       "snapshots": 38,
       "unfinished_difference": 1.6653345369377348e-15
+    },
+    "signal": {
+      "domain": {
+        "first": 1,
+        "last": 4000,
+        "rows": [
+          {
+            "difference": 0.009552618915863299,
+            "draws": "one domain",
+            "proposals": [
+              109,
+              936
+            ],
+            "standard_error": 0.0015246426071647222
+          },
+          {
+            "difference": -7.510828887241031e-06,
+            "draws": "two to four domains",
+            "proposals": [
+              297,
+              693
+            ],
+            "standard_error": 0.0008692356872370294
+          },
+          {
+            "difference": -0.0031755370384855277,
+            "draws": "five to eight domains",
+            "proposals": [
+              303,
+              137
+            ],
+            "standard_error": 0.0012063645333109656
+          }
+        ]
+      },
+      "full_set": {
+        "difference": -0.002856326313281166,
+        "first": 1,
+        "last": 2000,
+        "proposals": [
+          1101,
+          401
+        ],
+        "standard_error": 0.0008772715378173907
+      },
+      "language": {
+        "arabic_against_two": {
+          "difference": 0.006120619288477756,
+          "proposals": [
+            17,
+            31
+          ],
+          "standard_error": 0.005493872062075839
+        },
+        "first": 1,
+        "last": 9000,
+        "rows": [
+          {
+            "narrow_three": {
+              "difference": 0.04246672847513168,
+              "proposals": [
+                48,
+                72
+              ],
+              "standard_error": 0.0031895405155395883
+            },
+            "one_language": {
+              "difference": 0.01735328047351136,
+              "proposals": [
+                120,
+                694
+              ],
+              "standard_error": 0.002464718120427687
+            },
+            "proposals_from": "web alone"
+          },
+          {
+            "narrow_three": {
+              "difference": 0.001215423225664034,
+              "proposals": [
+                72,
+                118
+              ],
+              "standard_error": 0.002024041955330632
+            },
+            "one_language": {
+              "difference": -0.00031354937813034126,
+              "proposals": [
+                190,
+                2626
+              ],
+              "standard_error": 0.0009877528989012674
+            },
+            "proposals_from": "web and other domains"
+          }
+        ]
+      },
+      "single_domain_proposals": [
+        {
+          "first": 1,
+          "last": 1000,
+          "proposals": 46
+        },
+        {
+          "first": 3001,
+          "last": 4000,
+          "proposals": 516
+        }
+      ],
+      "web_alone_one_language_proposals": [
+        {
+          "first": 1,
+          "last": 5000,
+          "proposals": 10
+        },
+        {
+          "first": 5001,
+          "last": 9000,
+          "proposals": 110
+        },
+        {
+          "first": 9001,
+          "last": 10000,
+          "proposals": 122
+        }
+      ]
     },
     "singles": {
       "peaks": {
@@ -8176,9 +8683,28 @@
   },
   "run": {
     "at_128_positions": 19127,
+    "first_rejected_example": 319,
     "mean_logged_seconds": 4.462134466044718,
     "missing": 813,
     "rejected_draws": 86,
+    "rejected_example_updates": [
+      319,
+      2399,
+      2882,
+      3235,
+      3328,
+      4560,
+      4586,
+      6832,
+      8194,
+      11922,
+      11956,
+      12949,
+      13666,
+      14201,
+      14748,
+      16846
+    ],
     "rejected_examples": 16,
     "seconds_per_update": 4.504560379423568,
     "updates": 19187,

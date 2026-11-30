@@ -52,11 +52,12 @@ FIGURES = dict(updates='regret_every_update', per_byte='regret_per_byte_and_per_
                policy='policy_probabilities', heldout='heldout_checks')
 # Fixed thresholds of the analysis, quoted in the README.
 CONSTANTS = dict(moving_average=WINDOW, kind_share=.9, vocab_band=10000, large_vocab=90000, one_domain_share=.8,
-                 normal_least_expected=5)
+                 normal_least_expected=5, signal_domain_updates=(1, 4000), signal_language_updates=(1, 9000),
+                 signal_full_set_updates=(1, 2000))
 # How one update works, from the code as run (384350b: scripts/online_reward_scoring.py,
 # runtime/anytok_pool_regret_rl_20k/hf_hypernet/paired_reward.py, scripts/run_online_tokenizer_training.py).
-DESIGN = dict(examples=EXAMPLES, window_characters=512, positions=128, shorten_to=0.85, sample_mb=200,
-              vocab_min=32000, vocab_max=128000, domains=len(DOMAINS), languages=len(LANGUAGES),
+DESIGN = dict(examples=EXAMPLES, window_characters=512, positions=128, shorten_to=0.85, shortest_window=32,
+              sample_mb=200, vocab_min=32000, vocab_max=128000, domains=len(DOMAINS), languages=len(LANGUAGES),
               policy_parameters=80, learning_rate=0.001, baseline_decay=0.99, panel_passages=156, panel_domains=9)
 
 # Palette and conventions of reports/regret-rl-20k-continuation and the run's chart scripts.
@@ -577,6 +578,113 @@ def milestone_analysis(milestones):
                 others_change=others, narrow_winners=narrow_winners, last=last['update'])
 
 
+CHOICES = ('one_domain', 'web_given_one_domain', 'one_language', 'arabic_given_one_language')
+
+
+NARROW_SHARES = ('arabic_given_one_language', 'hindi_given_one_language', 'russian_given_one_language')
+
+
+def choice_factors(row):
+    """P(web only, Arabic only) as the product of four choices, from one row of the policy timeline. Hindi's and
+    Russian's shares of the single-language draws are kept beside Arabic's."""
+    single = row['p_web_only'] * row['p_web_one_language']
+    return dict(update=row['update'], one_domain=row['p_one_domain'],
+                web_given_one_domain=row['p_web_only'] / row['p_one_domain'], one_language=row['p_web_one_language'],
+                arabic_given_one_language=row['p_web_only_ar'] / single,
+                hindi_given_one_language=row['p_web_only_hi'] / single,
+                russian_given_one_language=row['p_web_only_ru'] / single)
+
+
+def choice_analysis(timeline):
+    """The four choices at every save, the save by which each had doubled, and the last save through which web's share
+    of the single-domain draws had not risen above its start."""
+    rows = [choice_factors(row) for row in timeline]
+    start = rows[0]
+    doubled = {name: next((row['update'] for row in rows if row[name] >= 2 * start[name]), None) for name in CHOICES}
+    above = next((i for i, row in enumerate(rows)
+                  if row['web_given_one_domain'] > start['web_given_one_domain'] * (1 + 1e-9)), None)
+    not_above_until = rows[above - 1]['update'] if above else None
+    order = [doubled[name] for name in ('one_domain', 'one_language', 'web_given_one_domain', 'arabic_given_one_language')]
+    # The README says: they doubled in this order, and web's share first stayed at or below its start.
+    if None in order or any(earlier >= later for earlier, later in zip(order, order[1:])) or not not_above_until:
+        raise ValueError('The four choices no longer rise in the order the README says')
+    at = {row['update']: row for row in rows}
+    # The README says: at the 9,000 save the three narrow languages' shares were level, and Arabic's led at 12,000.
+    if 9000 in at and 12000 in at and not (
+            max(at[9000][name] for name in NARROW_SHARES) - min(at[9000][name] for name in NARROW_SHARES) < .01
+            and at[12000][NARROW_SHARES[0]] > max(at[12000][name] for name in NARROW_SHARES[1:])):
+        raise ValueError('Arabic, Hindi and Russian no longer part ways as the README says')
+    return dict(rows=rows, start={name: start[name] for name in CHOICES}, doubled=doubled,
+                web_share_not_above_start_until=not_above_until)
+
+
+def advantage_difference(first, second):
+    """Mean advantage of the first group of updates minus the second's, its standard error, and the group sizes."""
+    if min(len(first), len(second)) < 2:
+        raise ValueError('A group of the signal table has fewer than two draws')
+    a, b = (np.array([r['policy_advantage_bpb'] for r in group], float) for group in (first, second))
+    return dict(difference=float(a.mean() - b.mean()),
+                standard_error=float(math.sqrt(a.var(ddof=1) / len(a) + b.var(ddof=1) / len(b))), proposals=[len(a), len(b)])
+
+
+def signal_analysis(updates):
+    """Which draws paid more for each choice, in the windows the README names: draws with web against draws without
+    it, by number of domains; one web language against several, and a single Arabic, Hindi or Russian against another
+    single language, in proposals from web alone and in proposals with other domains too; Arabic alone against Hindi
+    or Russian alone; and all eight web languages against fewer in proposals with other domains."""
+    drawn = lambda shares: [i for i in members(shares) if shares[i] > 0]
+    web = DOMAINS.index('web')
+    arabic, hindi, russian = (LANGUAGES.index(name) for name in ('ar', 'hi', 'ru'))
+    first, last = CONSTANTS['signal_domain_updates']
+    early = [dict(r, chosen=drawn(r['domains'])) for r in updates if first <= r['step'] <= last]
+    domain_rows = []
+    for label, low, high in (('one domain', 1, 1), ('two to four domains', 2, 4), ('five to eight domains', 5, 8)):
+        group = [r for r in early if low <= len(r['chosen']) <= high]
+        domain_rows.append(dict(draws=label, **advantage_difference([r for r in group if web in r['chosen']],
+                                                                    [r for r in group if web not in r['chosen']])))
+    has_web = lambda r: r['domains'][web] is not None and r['domains'][web] > 0
+    first_l, last_l = CONSTANTS['signal_language_updates']
+    with_web = [dict(r, chosen=drawn(r['domains']), languages=drawn(r['web'])) for r in updates
+                if first_l <= r['step'] <= last_l and has_web(r)]
+    language_rows = []
+    for label, alone in (('web alone', True), ('web and other domains', False)):
+        group = [r for r in with_web if (r['chosen'] == [web]) == alone]
+        single = [r for r in group if len(r['languages']) == 1]
+        language_rows.append(dict(
+            proposals_from=label,
+            one_language=advantage_difference(single, [r for r in group if len(r['languages']) > 1]),
+            narrow_three=advantage_difference([r for r in single if r['languages'][0] in (arabic, hindi, russian)],
+                                              [r for r in single if r['languages'][0] not in (arabic, hindi, russian)])))
+    alone_single = [r for r in with_web if r['chosen'] == [web] and len(r['languages']) == 1]
+    arabic_against_two = advantage_difference([r for r in alone_single if r['languages'] == [arabic]],
+                                              [r for r in alone_single if r['languages'][0] in (hindi, russian)])
+    first_f, last_f = CONSTANTS['signal_full_set_updates']
+    mixed = [dict(r, languages=drawn(r['web'])) for r in updates
+             if first_f <= r['step'] <= last_f and has_web(r) and len(drawn(r['domains'])) > 1]
+    full_set = advantage_difference([r for r in mixed if len(r['languages']) == len(LANGUAGES)],
+                                    [r for r in mixed if len(r['languages']) < len(LANGUAGES)])
+    more = lambda d: d['difference'] > 2 * d['standard_error']
+    less = lambda d: d['difference'] < -2 * d['standard_error']
+    # The README says: web paid more only in single-domain draws and slightly less in draws of five to eight domains;
+    # the language choices paid more only in web-alone proposals; Arabic did not pay clearly more or less than Hindi
+    # or Russian; and all eight web languages paid less than fewer in proposals with other domains.
+    if not (more(domain_rows[0]) and not more(domain_rows[1]) and less(domain_rows[2])
+            and more(language_rows[0]['one_language']) and more(language_rows[0]['narrow_three'])
+            and not more(language_rows[1]['one_language']) and not more(language_rows[1]['narrow_three'])
+            and not more(arabic_against_two) and not less(arabic_against_two) and less(full_set)):
+        raise ValueError('The reward signal no longer comes from where the README says')
+    single_domain = lambda r: len(drawn(r['domains'])) == 1
+    narrow_draw = lambda r: drawn(r['domains']) == [web] and len(drawn(r['web'])) == 1
+    spans = lambda test, bounds: [dict(first=low, last=high,
+                                       proposals=sum(1 for r in updates if low <= r['step'] <= high and test(r)))
+                                  for low, high in bounds]
+    return dict(domain=dict(first=first, last=last, rows=domain_rows),
+                language=dict(first=first_l, last=last_l, rows=language_rows, arabic_against_two=arabic_against_two),
+                full_set=dict(first=first_f, last=last_f, **full_set),
+                single_domain_proposals=spans(single_domain, [(1, 1000), (last - 999, last)]),
+                web_alone_one_language_proposals=spans(narrow_draw, [(1, 5000), (5001, last_l), (last_l + 1, last_l + 1000)]))
+
+
 def policy_analysis(policy, updates, rejected):
     steps = sorted(int(step) for step in policy['snapshots'])
     timeline = [dict(update=0, **describe(zero_parameters()))]
@@ -584,6 +692,8 @@ def policy_analysis(policy, updates, rejected):
                  for step in steps]
     for row in timeline:
         row['ln_p_web_only_ar'] = math.log(row['p_web_only_ar'])
+    if any(later['p_web_only_ar'] <= earlier['p_web_only_ar'] for earlier, later in zip(timeline, timeline[1:])):
+        raise ValueError('P(web only, Arabic only) no longer rises at every save, as the README says')
     unfinished = describe({k: np.array(v) for k, v in policy['unfinished_save'].items()}) if policy['unfinished_save'] else None
     first_at = lambda key, level: next((row['update'] for row in timeline if row[key] >= level), None)
     low = min(timeline[1:], key=lambda row: row['p_web_in'])
@@ -600,7 +710,8 @@ def policy_analysis(policy, updates, rejected):
         if max(row[key] for key in singles) >= 1.1 * min(row[key] for key in singles):
             break
         together_until = row['update']
-    return dict(timeline=timeline, unfinished=unfinished, start=timeline[0],
+    return dict(timeline=timeline, unfinished=unfinished, start=timeline[0], choices=choice_analysis(timeline),
+                signal=signal_analysis(updates),
                 singles=dict(together_until=together_until,
                              peaks={key[-2:]: dict(update=peak(key)['update'], value=peak(key)[key]) for key in singles}),
                 crossings=dict(ar_1=first_at('p_web_only_ar', .01), ar_10=first_at('p_web_only_ar', .1),
@@ -769,6 +880,8 @@ def analyze(d):
                  seconds_per_update=run['elapsed_seconds'] / last, mean_logged_seconds=mean(r['step_seconds'] for r in updates),
                  rejected_examples=sum(r['rejected_examples'] for r in updates),
                  updates_with_rejected_examples=sum(1 for r in updates if r['rejected_examples']),
+                 first_rejected_example=next((r['step'] for r in updates if r['rejected_examples']), None),
+                 rejected_example_updates=[r['step'] for r in updates if r['rejected_examples']],
                  at_128_positions=sum(1 for r in updates if r['maximum_positions'] == 128)),
         checkpoints=dict(folders=len(checkpoints), full_restarts=full, latest_full=max(full), published=len(published),
                          published_steps=[row['step'] for row in published],
@@ -1271,7 +1384,7 @@ def readme(a, source, jobs, receipts, checkpoints):
         f'{run["updates"]:,} when '
         f"the job reached its {limit_hours:.0f}-hour time limit**; the last {run['missing']:,} updates did not run, and the run is "
         'incomplete. What it shows:', '',
-        f'- **The policy narrowed in steps.** It dropped the regex splitting rule, then moved to one-domain tokenizers, '
+        f'- **The policy\'s proposals narrowed in steps.** It dropped the regex splitting rule, then moved to one-domain tokenizers, '
         f'then to web text only, then to one language inside web. In updates {L}, {late["share_narrow"]:.1%} of proposals '
         f'were built from web text alone that was at least {a["constants"]["kind_share"]:.0%} Arabic, Hindi or Russian, '
         f'against {b(10001, 11000)["share_narrow"]:.1%} in 10,001–11,000.',
@@ -1311,11 +1424,14 @@ def readme(a, source, jobs, receipts, checkpoints):
         f'for Wikipedia ({design["languages"]} languages). A byte-level Unigram tokenizer is built from a '
         f'{design["sample_mb"]} MB sample with those shares. |',
         f'| Batch | {design["examples"]} windows of up to {design["window_characters"]} characters, drawn with a fixed seed '
-        'before the policy proposes, so the text does not depend on the policy. Each is cut near its midpoint into a '
+        'before the policy proposes, so the policy does not choose them. How much of each window is used depends on the '
+        'proposed tokenizer, and so can which windows are replaced (see the fit rule). Each is cut near its midpoint into a '
         "prefix, read through the new tokenizer, and a continuation in the model's own tokens, which is scored. |",
         f'| Fit rule | BOS, prefix and continuation must fit in {design["positions"]} positions: 1 + max(new-tokenizer prefix '
-        f'tokens, own-tokenizer prefix tokens) + continuation tokens. A window that does not fit is cut to '
-        f'{design["shorten_to"]:.0%} and retried. |',
+        f'tokens, own-tokenizer prefix tokens) + continuation tokens. A window that does not fit, or has no usable cut, is '
+        f'cut to {design["shorten_to"]:.0%} and retried until it is shorter than {design["shortest_window"]} characters. A '
+        'window that cannot be turned into an example is replaced by the next text from the same source (the same domain, '
+        "or the same language of web or Wikipedia), which moves that source's later windows one place along. |",
         "| Reward | Continuation BPB of the training pass minus the own-tokenizer BPB of a no-gradient pass on the same "
         'continuations (both divided by the bytes of the scored continuations). |',
         f'| Policy | Context-free REINFORCE over {design["policy_parameters"]} parameters: advantage = reward minus an EMA '
@@ -1421,9 +1537,13 @@ def readme(a, source, jobs, receipts, checkpoints):
               f'{lw(a["windows"]["brief_late"])} and '
               f'{late["regret_per_byte"]:.4f} in {L}. The highest single reward was {r["highest"]["gap"]:+.4f} at update '
               f'{r["highest"]["update"]:,}; {r["negative"]} of {run["updates"]:,} rewards were below zero. The own-tokenizer BPB '
-              'of the batches rose too, although the text does not depend on the policy: the scored part of each window '
-              f'depends on the tokenizer (see below). In every update all {source["train_checks"]["valid_examples"]} examples were valid; '
-              f'in {run["at_128_positions"]:,} updates the longest example filled all {design["positions"]} positions.', '',
+              'of the batches rose too, although the policy does not choose the text: the scored part of each window '
+              f'depends on the tokenizer (see below). Every update scored {source["train_checks"]["valid_examples"]} examples. '
+              f'{run["rejected_examples"]} windows in {run["updates_with_rejected_examples"]} updates (the first at update '
+              f'{run["first_rejected_example"]:,}) could not be turned into an example and were replaced by the next '
+              'text from the same source (see the fit rule); the log does not record whether the proposed tokenizer or the '
+              f'text was the reason. In {run["at_128_positions"]:,} updates the longest example '
+              f'filled all {design["positions"]} positions.', '',
               '## What the policy proposed', '',
               '**Definitions.** The kind of a proposal: if web is the only domain with a share above zero and its largest '
               f'language share is at least {a["constants"]["kind_share"]:.0%}, the kind is web-<language> (web-ar for Arabic, '
@@ -1449,7 +1569,11 @@ def readme(a, source, jobs, receipts, checkpoints):
               f'{b(11001, 12000)["share_web_only"]:.0%} in 11,001–12,000 and {late["share_web_only"]:.1%} in {L}. Then one '
               f'language inside web: narrow proposals were {b(10001, 11000)["share_narrow"]:.0%} in 10,001–11,000, '
               f'{brief["share_narrow"]:.0%} in {lw(a["windows"]["brief_late"])} and {late["share_narrow"]:.1%} in {L}; web-ar '
-              f'was {last500["share_web-ar"]:.1%} in {span_text(last500["first"], last500["last"])}. Mean vocabulary was '
+              f'was {last500["share_web-ar"]:.1%} in {span_text(last500["first"], last500["last"])}. (That step shows late '
+              'in proposals because a one-language web proposal also needs web alone; the policy\'s probability of one web '
+              f'language rose alongside that of web only: {timeline[5000]["p_web_one_language"]:.3f} and '
+              f'{timeline[5000]["p_web_only"]:.3f} at the 5,000 save, {timeline[9000]["p_web_one_language"]:.3f} and '
+              f'{timeline[9000]["p_web_only"]:.3f} at 9,000.) Mean vocabulary was '
               f'{p["vocab_until_10000"][0]:,.0f}–{p["vocab_until_10000"][1]:,.0f} in every block of 1,000 updates until '
               '10,000 and '
               f'{late["mean_vocab"]:,.0f} in {L}; no-regex was {late["share_no_regex"]:.1%} there. The policy narrowed by '
@@ -1554,8 +1678,8 @@ def readme(a, source, jobs, receipts, checkpoints):
               f'{math.floor(100 * min(min(row["mix"], row["reverse_mix"], row["symmetric_mix"]) / row["change"] for row in decomp)):.0f}% '
               'of the rise.', '',
               '## Why the narrowing shows late', '',
-              "The narrow corner paid from its first draws, but the policy's probability of it started very small and had to "
-              'rise through four nested choices. From the saved parameters:', '',
+              "The narrow corner paid from its first draws, but the policy's probability of it started very small, and it is "
+              'the product of four choices. From the saved parameters:', '',
               '| Update | One domain | Web in the subset | Web only | Web only, Arabic only (exact subset) | ln of that |',
               '| ---: | ---: | ---: | ---: | ---: | ---: |']
     shown = [0, 2000, 5000, 9000, 12000, 17000] + [final['update']]
@@ -1565,13 +1689,67 @@ def readme(a, source, jobs, receipts, checkpoints):
               f'advantage of {pol["narrow_early"]["advantage"]:+.3f} (update 934 alone {pol["update_934"]["advantage"]:+.3f}). '
               f'But P(web only, Arabic only) started at {pol["start"]["p_web_only_ar"]:.3g} = (0.25/{design["domains"] ** 2}) × '
               f'(0.25/{design["languages"] ** 2}): the starting policy gives a subset of one domain 0.25/{design["domains"] ** 2} '
-              f'of the domain draws and a subset of one language 0.25/{design["languages"] ** 2} of the language draws. Four '
-              'choices are nested (few '
-              'domains, then web, then one language, then which language), and each gets a learning signal only once '
-              'the one before it is common. The language parameters change only in updates that draw web (in '
+              f'of the domain draws and a subset of one language 0.25/{design["languages"] ** 2} of the language draws.', '',
+              'That probability is the product of four: the probability of one domain, web\'s share of the single-domain '
+              'draws, the probability of one web language, and Arabic\'s share of the single-language draws.', '',
+              '| Update | One domain | Web, among single domains | One web language | Arabic, among single web languages |',
+              '| ---: | ---: | ---: | ---: | ---: |']
+    choices = pol['choices']
+    choice = {row['update']: row for row in choices['rows']}
+    lines += [f'| {u:,} | {choice[u]["one_domain"]:.4f} | {choice[u]["web_given_one_domain"]:.4f} | '
+              f'{choice[u]["one_language"]:.4f} | {choice[u]["arabic_given_one_language"]:.4f} |' for u in shown if u in choice]
+    c2, c5, c9, c12 = (choice[u] for u in (2000, 5000, 9000, 12000))
+    begin, doubled, signal = choices['start'], choices['doubled'], pol['signal']
+    cell = lambda d: (f'{d["difference"]:+.4f}'.replace('-0.0000', '0.0000').replace('+0.0000', '0.0000')
+                      + f' ± {d["standard_error"]:.4f} ({d["proposals"][0]:,}, {d["proposals"][1]:,})')
+    domain_span = span_text(signal['domain']['first'], signal['domain']['last'])
+    language_span = span_text(signal['language']['first'], signal['language']['last'])
+    until = choices['web_share_not_above_start_until']
+    lines += ['', 'The four did not rise together, and their rises overlapped. Dated by the save at which each had '
+              f'doubled: one domain came first (by the {doubled["one_domain"]:,} save; {c2["one_domain"]:.3f} at 2,000, from '
+              f'{begin["one_domain"]:.3f}), then one web language (by {doubled["one_language"]:,}; {c2["one_language"]:.3f} at '
+              f'2,000, from {begin["one_language"]:.3f}, {c5["one_language"]:.3f} at 5,000 and {c9["one_language"]:.3f} at '
+              f'9,000), then web\'s share of the single-domain draws (by {doubled["web_given_one_domain"]:,}; it stayed at or '
+              f'just below its starting {begin["web_given_one_domain"]:.3f} through the {until:,} save, '
+              f'{c2["web_given_one_domain"]:.3f} at 2,000, and was {c5["web_given_one_domain"]:.3f} at 5,000 and '
+              f'{c9["web_given_one_domain"]:.3f} at 9,000), and Arabic\'s share of the single-language draws last (by '
+              f'{doubled["arabic_given_one_language"]:,}; {c9["arabic_given_one_language"]:.3f} at the 9,000 save, from '
+              f'{begin["arabic_given_one_language"]:.3f}, and {c12["arabic_given_one_language"]:.3f} at 12,000).', '',
+              'The log shows which draws paid more for each choice. The mean advantage of one group of draws minus '
+              'another\'s, ± its standard error, with the number of proposals in the two groups:', '',
+              '| Comparison | Updates | Draws | Difference |', '| --- | --- | --- | ---: |']
+    lines += [f'| {"Web in the draw, against web not in it" if i == 0 else ""} | {domain_span if i == 0 else ""} | '
+              f'of {row["draws"]} | {cell(row)} |' for i, row in enumerate(signal['domain']['rows'])]
+    for key, label in (('one_language', 'One web language, against several'),
+                       ('narrow_three', 'Arabic, Hindi or Russian alone, against another single web language')):
+        lines += [f'| {label if i == 0 else ""} | {language_span if i == 0 else ""} | from {row["proposals_from"]} | '
+                  f'{cell(row[key])} |' for i, row in enumerate(signal['language']['rows'])]
+    full = signal['full_set']
+    lines += [f'| Arabic alone, against Hindi or Russian alone | {language_span} | from web alone | '
+              f'{cell(signal["language"]["arabic_against_two"])} |',
+              f'| All eight web languages, against fewer | {span_text(full["first"], full["last"])} | from web and other '
+              f'domains | {cell(full)} |']
+    ones, narrows = signal['single_domain_proposals'], signal['web_alone_one_language_proposals']
+    trio = lambda row: ', '.join(f'{row[name]:.3f}' for name in NARROW_SHARES[:-1]) + f' and {row[NARROW_SHARES[-1]]:.3f}'
+    lines += ['', 'Web paid more than the other domains only in single-domain draws; in draws of five to eight domains it '
+              'paid slightly less. A single web language, and a single Arabic, Hindi or Russian, paid more only in '
+              'proposals built from web alone, where Arabic did not pay clearly more than Hindi or Russian. Such draws '
+              f'were rare at first: single-domain proposals were {ones[0]["proposals"]:,} of the '
+              f'first 1,000 updates and {ones[1]["proposals"]:,} of {span_text(ones[1]["first"], ones[1]["last"])}; proposals '
+              f'from web alone with a single language were {narrows[0]["proposals"]:,} of the first 5,000 updates, '
+              f'{narrows[1]["proposals"]:,} of {span_text(narrows[1]["first"], narrows[1]["last"])} and '
+              f'{narrows[2]["proposals"]:,} of {span_text(narrows[2]["first"], narrows[2]["last"])}. That fits web\'s share '
+              'first dipping and then rising late, and Arabic\'s share rising last: Arabic\'s, Hindi\'s and Russian\'s '
+              f'shares of the single-language draws were {trio(c9)} at the 9,000 save and {trio(c12)} at 12,000. One web '
+              'language rose before proposals from web alone were common: in proposals mixing web with other domains, '
+              'drawing all eight web languages paid slightly less than drawing fewer (last row), which lowers the '
+              'probability of the full set in favour of smaller ones. These are comparisons of advantages between groups of '
+              'draws; they do not test what the policy would have learned without those draws. '
+              'The language parameters change only in updates that draw web (in '
               f'{pol["updates_drawing_web"]["1-1000"]} of the first 1,000 updates and {pol["updates_drawing_web"]["5001-6000"]} '
-              f'of 5,001–6,000), and P(web in the subset) fell to {pol["web_in_low"]["value"]:.2f} at the '
-              f'{pol["web_in_low"]["update"]:,} save before recovering. The log-probability rose steadily from the start and '
+              f'of 5,001–6,000, rejected draws included), and P(web in the subset) fell to '
+              f'{pol["web_in_low"]["value"]:.2f} at the '
+              f'{pol["web_in_low"]["update"]:,} save before recovering. P(web only, Arabic only) rose at every save and '
               f'passed 1% at the {pol["crossings"]["ar_1"]:,} save and 10% at the {pol["crossings"]["ar_10"]:,} save.', '',
               f'Replaying the policy\'s Adam updates from zero, from the logged draws (including the {run["rejected_draws"]} '
               f'rejected draws) and the logged advantages, reproduces all {replay["snapshots"]} saved parameter sets to within '
@@ -1603,9 +1781,16 @@ def readme(a, source, jobs, receipts, checkpoints):
               'This run\'s held-out gap at that check |', '| ---: | ---: | ---: | ---: | ---: |']
     lines += [f'| {row["prefix"]:,} | {row["pilot_update"]:,} | {row["pilot_gap"]:+.3f} | {row["rank"]} of {row["prefix"]:,} | '
               f'{row["run_gap"]:+.3f} |' for row in pilot['rows']]
+    swaps = [u for u in run['rejected_example_updates'] if u <= pilot['unique_tokenizers']]
+    swap_note = (f' Within those {pilot["unique_tokenizers"]:,} updates this run replaced '
+                 + (f'one window (at update {swaps[0]:,})' if len(swaps) == 1
+                    else f'{len(swaps)} windows (the first at update {swaps[0]:,})')
+                 + ', so from that update on its batches can differ from the pilot\'s in the windows of one source, and the '
+                 'pilot may have replaced others.' if swaps else '')
     lines += ['', f'With raw BPB as the yardstick, {n["early"]["raw_bpb_batch_r2"]:.0%} of its variation in updates 1–2,000 '
               'here is the batch (own-tokenizer BPB and bytes per example). So the pilot\'s winners look like hard text '
-              'batches; this is an inference, since the pilot\'s script and log are not in the repository. On the pilot\'s own '
+              f'batches; this is an inference, since the pilot\'s script and log are not in the repository.{swap_note} On the '
+              'pilot\'s own '
               f'narrowing statistic (share of proposals with more than {a["constants"]["one_domain_share"]:.0%} on one domain) '
               'the two runs kept pace: '
               f'{p["one_domain_above_80"]["first"]:.1%} then {p["one_domain_above_80"]["later"]:.1%} here (updates 1–500, '

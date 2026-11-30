@@ -65,6 +65,111 @@ def test_the_starting_policy_gives_the_probabilities_in_the_brief():
     assert start['domain_concentrations'] == pytest.approx([1.] * 9, abs=1e-12)
 
 
+def test_the_narrow_probability_is_the_product_of_four_choices():
+    described = report.describe(report.zero_parameters())
+    start = report.choice_factors(dict(update=0, **described))
+    assert [start[name] for name in report.CHOICES] == pytest.approx([1 / 36, 1 / 9, 1 / 32, 1 / 8], rel=1e-12)
+    assert math.prod(start[name] for name in report.CHOICES) == pytest.approx(described['p_web_only_ar'], rel=1e-12)
+
+
+def test_the_four_choices_are_dated_from_the_timeline():
+    def row(update, one, web, language, arabic):
+        narrow = one * web * language * arabic
+        return dict(update=update, p_one_domain=one, p_web_only=one * web, p_web_one_language=language,
+                    p_web_only_ar=narrow, p_web_only_hi=narrow, p_web_only_ru=narrow)
+    timeline = [row(0, .02, .1, .03, .125), row(500, .03, .09, .04, .125), row(1000, .05, .1, .05, .12),
+                row(1500, .2, .13, .07, .13), row(2000, .5, .25, .5, .2), row(2500, .8, .6, .8, .3)]
+    found = report.choice_analysis(timeline)
+    assert found['doubled'] == dict(one_domain=1000, web_given_one_domain=2000, one_language=1500,
+                                    arabic_given_one_language=2500)
+    assert found['start'] == pytest.approx(dict(one_domain=.02, web_given_one_domain=.1, one_language=.03,
+                                                arabic_given_one_language=.125))
+    assert found['web_share_not_above_start_until'] == 1000   # 0.09 at 500, back at 0.1 at 1,000, above it from 1,500
+    assert [r['update'] for r in found['rows']] == [0, 500, 1000, 1500, 2000, 2500]
+    assert found['rows'][3]['hindi_given_one_language'] == pytest.approx(.13, rel=1e-12)
+    # Arabic's share doubling before web's share contradicts the order the README gives.
+    early = [row(0, .02, .1, .03, .125), row(500, .05, .09, .04, .3), row(1000, .05, .3, .07, .3)]
+    with pytest.raises(ValueError, match='four choices'):
+        report.choice_analysis(early)
+    # So does a choice that never doubles, and web's share rising at the first save.
+    with pytest.raises(ValueError, match='four choices'):
+        report.choice_analysis(timeline[:4])
+    with pytest.raises(ValueError, match='four choices'):
+        report.choice_analysis([timeline[0], row(500, .03, .11, .04, .125)] + timeline[2:])
+
+
+def test_the_advantage_difference_is_a_difference_of_means_with_its_standard_error():
+    rows = lambda values: [dict(policy_advantage_bpb=value) for value in values]
+    found = report.advantage_difference(rows([.01, .03, .05]), rows([.0, .02]))
+    assert found['difference'] == pytest.approx(.02, abs=1e-15) and found['proposals'] == [3, 2]
+    assert found['standard_error'] == pytest.approx(math.sqrt(.0004 / 3 + .0002 / 2), rel=1e-12)
+    with pytest.raises(ValueError, match='fewer than two'):
+        report.advantage_difference(rows([.01]), rows([.0, .02]))
+
+
+def signal_updates():
+    """A small log in which web pays more only alone, the language choices only in web-alone proposals, Arabic and
+    Hindi pay the same, and all eight web languages pay less than fewer in mixed proposals."""
+    def update(step, domains, web, advantage):
+        return dict(step=step, policy_advantage_bpb=advantage, domains=[domains.get(name) for name in report.DOMAINS],
+                    web=[web.get(name) for name in report.LANGUAGES])
+    several, arabic, hindi, french = dict(en=.5, es=.5), dict(ar=1.), dict(hi=1.), dict(fr=1.)
+    eight = dict.fromkeys(report.LANGUAGES, .125)
+    alone, pair = dict(web=1.), dict(web=.5, code=.5)
+    plan = [(alone, several, [.02, .03]), (alone, arabic, [.06, .07]), (alone, hindi, [.06, .07]),
+            (alone, french, [.03, .04]), (dict(code=1.), {}, [.0, .01, .0, .01]),
+            (pair, several, [.02, .03]), (pair, eight, [.010, .012]), (pair, arabic, [.017, .019]),
+            (pair, french, [.017, .019]), (dict(code=.5, math=.5), {}, [.016, .018, .020]),
+            (dict(web=.2, code=.2, math=.2, qa=.2, books=.2), eight, [.0, .002]),
+            (dict(code=.2, math=.2, qa=.2, books=.2, legal=.2), {}, [.02, .022])]
+    updates = []
+    for domains, web, advantages in plan:
+        updates += [update(len(updates) + 1 + i, domains, web, advantage) for i, advantage in enumerate(advantages)]
+    return updates
+
+
+def test_the_signal_table_compares_the_right_groups_of_draws():
+    updates = signal_updates()
+    found = report.signal_analysis(updates)
+    by_size = found['domain']['rows']
+    assert [row['draws'] for row in by_size] == ['one domain', 'two to four domains', 'five to eight domains']
+    assert [row['proposals'] for row in by_size] == [[8, 4], [8, 3], [2, 2]]
+    assert [row['difference'] for row in by_size] == pytest.approx([.0425, 0., -.02], abs=1e-12)
+    alone, mixed = found['language']['rows']
+    assert (alone['proposals_from'], mixed['proposals_from']) == ('web alone', 'web and other domains')
+    assert alone['one_language']['proposals'] == [6, 2] and alone['one_language']['difference'] == pytest.approx(.03, abs=1e-12)
+    assert alone['narrow_three']['proposals'] == [4, 2] and alone['narrow_three']['difference'] == pytest.approx(.03, abs=1e-12)
+    assert mixed['one_language']['proposals'] == [4, 6]
+    assert mixed['one_language']['difference'] == pytest.approx(.018 - .074 / 6, abs=1e-12)
+    assert mixed['narrow_three']['proposals'] == [2, 2] and mixed['narrow_three']['difference'] == pytest.approx(0., abs=1e-12)
+    against_two = found['language']['arabic_against_two']
+    assert against_two['proposals'] == [2, 2] and against_two['difference'] == pytest.approx(0., abs=1e-12)
+    assert found['full_set']['proposals'] == [4, 6]
+    assert found['full_set']['difference'] == pytest.approx(.024 / 4 - .122 / 6, abs=1e-12)
+    assert [span['proposals'] for span in found['single_domain_proposals']] == [12, 0]
+    assert [span['proposals'] for span in found['web_alone_one_language_proposals']] == [6, 0, 0]
+
+
+def test_the_signal_guard_refuses_a_log_that_does_not_fit_the_readme():
+    updates = signal_updates()
+    # No difference between any groups.
+    with pytest.raises(ValueError, match='reward signal'):
+        report.signal_analysis([dict(row, policy_advantage_bpb=.01) for row in updates])
+    # A single web language also paying clearly more in proposals with other domains.
+    web, code = report.DOMAINS.index('web'), report.DOMAINS.index('code')
+    mixed_single = lambda row: (row['domains'][web] == .5 and row['domains'][code] == .5
+                                and sum(share is not None for share in row['web']) == 1)
+    with pytest.raises(ValueError, match='reward signal'):
+        report.signal_analysis([dict(row, policy_advantage_bpb=row['policy_advantage_bpb'] + .1) if mixed_single(row) else row
+                                for row in updates])
+    # Arabic paying clearly more than Hindi in proposals from web alone.
+    arabic = report.LANGUAGES.index('ar')
+    alone_arabic = lambda row: (row['domains'][web] == 1. and row['web'][arabic] == 1.)
+    with pytest.raises(ValueError, match='reward signal'):
+        report.signal_analysis([dict(row, policy_advantage_bpb=row['policy_advantage_bpb'] + .1) if alone_arabic(row) else row
+                                for row in updates])
+
+
 def test_digamma_and_vocab_moments():
     gamma = 0.5772156649015329
     assert report.digamma(1.) == pytest.approx(-gamma, abs=1e-14)
