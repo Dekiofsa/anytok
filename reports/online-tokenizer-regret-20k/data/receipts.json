@@ -7,6 +7,10 @@
       "item": "step-000500",
       "kind": "weights_only_checkpoint",
       "manifest_sha256": "4e28f26ad3b183c84e975378eea7c29280c601614882823ffa7073180f441354",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-000500",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 500,
       "verified_at_utc": "2026-11-28T08:40:41+00:00"
     },
@@ -17,6 +21,10 @@
       "item": "step-001000",
       "kind": "weights_only_checkpoint",
       "manifest_sha256": "4d3dfef0e31bf643cf572d0cbed6cbe581e2cfa6d35679a4b5d81ecb0a4b2561",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-001000",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 1000,
       "verified_at_utc": "2026-11-28T08:41:18+00:00"
     },
@@ -27,6 +35,10 @@
       "item": "step-001500",
       "kind": "weights_only_checkpoint",
       "manifest_sha256": "c8cd99a7a95a9d097585a0b00defe55ddcd143b2d826ac0c21dc0bb4bf8b447d",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-001500",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 1500,
       "verified_at_utc": "2026-11-28T08:42:03+00:00"
     },
@@ -37,6 +49,10 @@
       "item": "step-002000",
       "kind": "full_restart_checkpoint",
       "manifest_sha256": "30d2da23c7110b14b0ad92fd1c7e502684add9e87d294896a93e0e34d4f6184b",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-002000",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 2000,
       "verified_at_utc": "2026-11-28T08:40:04+00:00"
     },
@@ -47,6 +63,10 @@
       "item": "step-002500",
       "kind": "weights_only_checkpoint",
       "manifest_sha256": "dc42310f222398132ada6896093ad787e932b3979f70e904183320056edd95d9",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-002500",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 2500,
       "verified_at_utc": "2026-11-28T11:09:02+00:00"
     },
@@ -57,6 +77,10 @@
       "item": "step-003000",
       "kind": "weights_only_checkpoint",
       "manifest_sha256": "bb7324ec5224ddfa8a5c7097c6d1efa54b61392501a98b3c5cac8f1c79f80bca",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-003000",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 3000,
       "verified_at_utc": "2026-11-28T11:09:40+00:00"
     },
@@ -67,6 +91,10 @@
       "item": "step-003500",
       "kind": "weights_only_checkpoint",
       "manifest_sha256": "c2945ff2d2154efeb0782917716206965d6f310857527c26bff7b4b765044ae6",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-003500",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 3500,
       "verified_at_utc": "2026-11-28T11:10:17+00:00"
     },
@@ -77,6 +105,10 @@
       "item": "step-004000",
       "kind": "full_restart_checkpoint",
       "manifest_sha256": "7539ae14e4f4ef8b3c547e473714a588ae1f38fcd111cb26c8131ca49063eb0e",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-004000",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 4000,
       "verified_at_utc": "2026-11-28T11:08:25+00:00"
     },
@@ -87,6 +119,10 @@
       "item": "step-004500",
       "kind": "weights_only_checkpoint",
       "manifest_sha256": "dc18ee988f1807d314cdb0b29f529fca5d0b5011bf527762e32715d4fbcd423e",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-004500",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 4500,
       "verified_at_utc": "2026-11-28T13:47:15+00:00"
     },
@@ -97,6 +133,10 @@
       "item": "step-005000",
       "kind": "weights_only_checkpoint",
       "manifest_sha256": "e85df52541b0db62c12608eb01c57e78743faf715598a25703a2c6f9cbc74f53",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-005000",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 5000,
       "verified_at_utc": "2026-11-28T13:47:54+00:00"
     },
@@ -107,6 +147,10 @@
       "item": "step-005500",
       "kind": "weights_only_checkpoint",
       "manifest_sha256": "830a8a5b64ba6f333841762d887316aca9486ac38c807f121685a478fd614312",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-005500",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 5500,
       "verified_at_utc": "2026-11-28T13:48:31+00:00"
     },
@@ -117,6 +161,10 @@
       "item": "step-006000",
       "kind": "full_restart_checkpoint",
       "manifest_sha256": "16b6ea4341c5daa3904a9fd7c8c962ee1fff6112a1b6d7f9a5a0d501354e8777",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-006000",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 6000,
       "verified_at_utc": "2026-11-28T13:46:38+00:00"
     },
@@ -127,6 +175,10 @@
       "item": "step-006500",
       "kind": "weights_only_checkpoint",
       "manifest_sha256": "e68204f36e4316c38976d734ce129caba79b4884c763b5f56141e995dbfefae1",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-006500",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 6500,
       "verified_at_utc": "2026-11-28T16:25:30+00:00"
     },
@@ -137,6 +189,10 @@
       "item": "step-007000",
       "kind": "weights_only_checkpoint",
       "manifest_sha256": "3b526d902103f87b9ce64e4b9cf1b93a78ddec416db51c9c8d5c59f8a2ec877b",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-007000",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 7000,
       "verified_at_utc": "2026-11-28T16:26:07+00:00"
     },
@@ -147,6 +203,10 @@
       "item": "step-007500",
       "kind": "weights_only_checkpoint",
       "manifest_sha256": "c215f8fe7e6dd64c3d4460beb87c032d777fe2a04a611bc1a4ca79acded33d71",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-007500",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 7500,
       "verified_at_utc": "2026-11-28T16:26:44+00:00"
     },
@@ -157,6 +217,10 @@
       "item": "step-008000",
       "kind": "full_restart_checkpoint",
       "manifest_sha256": "50387785eb41fc0b409dba4798ae1cc5af536f0c31ca6862bd36682cd3cd0b48",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-008000",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 8000,
       "verified_at_utc": "2026-11-28T16:24:52+00:00"
     },
@@ -167,6 +231,10 @@
       "item": "step-008500",
       "kind": "weights_only_checkpoint",
       "manifest_sha256": "0b9038d7431b8b17eb440a49becf63d7f806ed7d2c5f4aa8be03f215d73d4f04",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-008500",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 8500,
       "verified_at_utc": "2026-11-28T19:08:44+00:00"
     },
@@ -177,6 +245,10 @@
       "item": "step-009000",
       "kind": "weights_only_checkpoint",
       "manifest_sha256": "f63cfb8d3606e924bef8def714a51c3eddd3135e477fcec7d7402748e7b31e99",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-009000",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 9000,
       "verified_at_utc": "2026-11-28T19:09:21+00:00"
     },
@@ -187,6 +259,10 @@
       "item": "step-009500",
       "kind": "weights_only_checkpoint",
       "manifest_sha256": "1aca35d4d08df844dbbba694d08c72cfed349401a919b8f80cde610a6ae7c140",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-009500",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 9500,
       "verified_at_utc": "2026-11-28T19:09:59+00:00"
     },
@@ -197,6 +273,10 @@
       "item": "step-010000",
       "kind": "full_restart_checkpoint",
       "manifest_sha256": "af5e42ea2751464232c13037eb2e71f933bceb4314668ce720675ff534e87f21",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-010000",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 10000,
       "verified_at_utc": "2026-11-28T19:08:08+00:00"
     },
@@ -207,6 +287,10 @@
       "item": "step-010500",
       "kind": "weights_only_checkpoint",
       "manifest_sha256": "227f314af30f63106ecd4980b8fe00cc0af8c3f96166a2bcbc109c1e3e9562f6",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-010500",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 10500,
       "verified_at_utc": "2026-11-28T21:41:59+00:00"
     },
@@ -217,6 +301,10 @@
       "item": "step-011000",
       "kind": "weights_only_checkpoint",
       "manifest_sha256": "110441d005e8268437e4a9db87bfc483e2f1779078456abf32a0dbdd0de50464",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-011000",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 11000,
       "verified_at_utc": "2026-11-28T21:42:36+00:00"
     },
@@ -227,6 +315,10 @@
       "item": "step-011500",
       "kind": "weights_only_checkpoint",
       "manifest_sha256": "78d15fefa4c8f32ee7ad803b50433be06a814bf9562092cc0b7872db68b546bb",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-011500",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 11500,
       "verified_at_utc": "2026-11-28T21:43:13+00:00"
     },
@@ -237,6 +329,10 @@
       "item": "step-012000",
       "kind": "full_restart_checkpoint",
       "manifest_sha256": "9756648b4a1b67d39bcf945e4f4671e0ace7f1871d162f75c0c6c8d173ccbfb3",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-012000",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 12000,
       "verified_at_utc": "2026-11-28T21:41:22+00:00"
     },
@@ -247,6 +343,10 @@
       "item": "step-012500",
       "kind": "weights_only_checkpoint",
       "manifest_sha256": "1dd0384326de38884351d6f543c02c2e4ec46b05d7cb067168c7502dd1e644a5",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-012500",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 12500,
       "verified_at_utc": "2026-11-29T00:20:11+00:00"
     },
@@ -257,6 +357,10 @@
       "item": "step-013000",
       "kind": "weights_only_checkpoint",
       "manifest_sha256": "3ed009e517355782de5ff8a43c9c93edc920b13c135a63923add1912a740f410",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-013000",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 13000,
       "verified_at_utc": "2026-11-29T00:20:48+00:00"
     },
@@ -267,6 +371,10 @@
       "item": "step-013500",
       "kind": "weights_only_checkpoint",
       "manifest_sha256": "c97db39fe7628f1f564aac14feb12437caa01ffe1b77777d99c9c098736c33f7",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-013500",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 13500,
       "verified_at_utc": "2026-11-29T00:21:25+00:00"
     },
@@ -277,6 +385,10 @@
       "item": "step-014000",
       "kind": "full_restart_checkpoint",
       "manifest_sha256": "6fd5ea6a551509e2df19c92687a25f5e697ea8e62acf50b07c2bd60238c48181",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-014000",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 14000,
       "verified_at_utc": "2026-11-29T00:19:33+00:00"
     },
@@ -287,6 +399,10 @@
       "item": "step-014500",
       "kind": "weights_only_checkpoint",
       "manifest_sha256": "aa035b8af1dd36be0621097b1867d1862f503fc308b5d1aaaf1066f1652e64fd",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-014500",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 14500,
       "verified_at_utc": "2026-11-29T02:43:23+00:00"
     },
@@ -297,6 +413,10 @@
       "item": "step-015000",
       "kind": "weights_only_checkpoint",
       "manifest_sha256": "98ab5ab1f31f7bb9df75b2e6728ea3a85958af663980a9d8f5e24a082c8ec1cf",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-015000",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 15000,
       "verified_at_utc": "2026-11-29T02:43:59+00:00"
     },
@@ -307,6 +427,10 @@
       "item": "step-015500",
       "kind": "weights_only_checkpoint",
       "manifest_sha256": "756bd94d47736c4d764f2feaf8334d293312961a8ae715bd2f587e75a0574d3f",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-015500",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 15500,
       "verified_at_utc": "2026-11-29T02:44:36+00:00"
     },
@@ -317,6 +441,10 @@
       "item": "step-016000",
       "kind": "full_restart_checkpoint",
       "manifest_sha256": "ff189e8e105c30a6a442e0001aef5d9fd5fc5842b14993ab7e7d05e0b92926b0",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-016000",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 16000,
       "verified_at_utc": "2026-11-29T02:42:45+00:00"
     },
@@ -327,6 +455,10 @@
       "item": "step-016500",
       "kind": "weights_only_checkpoint",
       "manifest_sha256": "185317ef9ba354e403185efdb548c108671c1884983ff2f236881eeeb05189db",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-016500",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 16500,
       "verified_at_utc": "2026-11-29T04:51:37+00:00"
     },
@@ -337,6 +469,10 @@
       "item": "step-017000",
       "kind": "weights_only_checkpoint",
       "manifest_sha256": "1bfd17f4cfac6ac20771d376ba7518b15cca0b44e3704153ddd8fe086c14dc24",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-017000",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 17000,
       "verified_at_utc": "2026-11-29T04:52:14+00:00"
     },
@@ -347,6 +483,10 @@
       "item": "step-017500",
       "kind": "weights_only_checkpoint",
       "manifest_sha256": "865c401ec8e1d6d7c74e1f0047d6b58cebc1d995dd65bbc638710d0d3f25c8a2",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-017500",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 17500,
       "verified_at_utc": "2026-11-29T04:52:51+00:00"
     },
@@ -357,9 +497,71 @@
       "item": "step-018000",
       "kind": "full_restart_checkpoint",
       "manifest_sha256": "f4f33c230b23c536187bb6d3a686dfcda2a03c76656bb2e0104e135e79042313",
+      "note": null,
+      "path_in_repo": "online-regret-20k/step-018000",
+      "replaced_by": [],
+      "replaced_files": [],
       "step": 18000,
       "verified_at_utc": "2026-11-29T04:50:59+00:00"
     },
+    {
+      "bytes": 23460285582,
+      "commit": "1f7107bc13fde38316b7aa9907c9471f1fe35a44",
+      "files": 6,
+      "item": "step-018500",
+      "kind": "full_restart_checkpoint",
+      "manifest_sha256": "3073cf1273728fe00a0ea918699a7fe42754db192ee3e5026d0a5e910eea5998",
+      "note": "published after the run ended",
+      "path_in_repo": "online-regret-20k/step-018500",
+      "replaced_by": [],
+      "replaced_files": [],
+      "step": 18500,
+      "verified_at_utc": "2026-12-01T06:08:48+00:00"
+    },
+    {
+      "bytes": 23460536462,
+      "commit": "50b15fc1cd8956850668a45c8d4b507ef78af322",
+      "files": 6,
+      "item": "step-019000",
+      "kind": "full_restart_checkpoint",
+      "manifest_sha256": "de4cdabddb0afa84f7b29832d5dd780a72b30a62f9028fa2515a1ffc2ae6fb9d",
+      "note": "published after the run ended",
+      "path_in_repo": "online-regret-20k/step-019000",
+      "replaced_by": [],
+      "replaced_files": [],
+      "step": 19000,
+      "verified_at_utc": "2026-12-01T06:10:10+00:00"
+    },
+    {
+      "bytes": 23460926542,
+      "commit": "b6d15ee6207eca1e90284c5d5bcd71ff90a226ca",
+      "files": 6,
+      "item": "step-019500",
+      "kind": "full_restart_checkpoint",
+      "manifest_sha256": "1c3c1b65cc36399074bf6c5bdf89128a4d6e3d257bf6bd5c8fa8f00e86b41afb",
+      "note": "published after the run ended",
+      "path_in_repo": "online-regret-20k/step-019500",
+      "replaced_by": [],
+      "replaced_files": [],
+      "step": 19500,
+      "verified_at_utc": "2026-12-01T06:11:33+00:00"
+    },
+    {
+      "bytes": 23460482702,
+      "commit": "fc6e0e5361756134eb2fbef42d9f79bb5dbd472f",
+      "files": 6,
+      "item": "step-020000",
+      "kind": "full_restart_checkpoint",
+      "manifest_sha256": "cfa2d04c257f61ae6c023a8209f5cdb20515dbdf85ca27875d198f73957dc300",
+      "note": "published after the run ended",
+      "path_in_repo": "online-regret-20k/step-020000",
+      "replaced_by": [],
+      "replaced_files": [],
+      "step": 20000,
+      "verified_at_utc": "2026-12-01T06:13:05+00:00"
+    }
+  ],
+  "first_pass_checkpoints": [
     {
       "bytes": 8625165655,
       "commit": "d0b3277aab56f975e23a58e86912526bdb5658f0",
@@ -367,8 +569,37 @@
       "item": "step-018500",
       "kind": "weights_only_checkpoint",
       "manifest_sha256": "b46f1cacd3ce5c2ec29b262161e351e869af6efe2bb486013512ac2690ebbba0",
+      "note": "published after the run ended; newer than the newest full restart",
+      "path_in_repo": "online-regret-20k/step-018500",
+      "replaced_by": [
+        {
+          "commit": "1f7107bc13fde38316b7aa9907c9471f1fe35a44",
+          "item": "step-018500",
+          "path_in_repo": "online-regret-20k/step-018500"
+        }
+      ],
+      "replaced_files": [
+        "online-regret-20k/step-018500/hypernet/config.json",
+        "online-regret-20k/step-018500/hypernet/model.safetensors",
+        "online-regret-20k/step-018500/lm.pt",
+        "online-regret-20k/step-018500/policy.pt"
+      ],
       "step": 18500,
       "verified_at_utc": "2026-11-29T06:38:54+00:00"
+    },
+    {
+      "bytes": 8625165655,
+      "commit": "9a7008a401481f176b59538d05c5483cddf7aa6c",
+      "files": 4,
+      "item": "step-018500",
+      "kind": "weights_only_checkpoint",
+      "manifest_sha256": "b46f1cacd3ce5c2ec29b262161e351e869af6efe2bb486013512ac2690ebbba0",
+      "note": "published after the run ended; newer than the newest full restart",
+      "path_in_repo": "online-regret-20k/first-pass-tail/step-018500",
+      "replaced_by": [],
+      "replaced_files": [],
+      "step": 18500,
+      "verified_at_utc": "2026-12-01T06:02:57+00:00"
     },
     {
       "bytes": 8625165655,
@@ -377,51 +608,67 @@
       "item": "step-019000",
       "kind": "weights_only_checkpoint",
       "manifest_sha256": "df5264dc97fccb41718b8d26fa87922849150001e5f7008b0c5fe965dbef59a8",
+      "note": "published after the run ended; newer than the newest full restart",
+      "path_in_repo": "online-regret-20k/step-019000",
+      "replaced_by": [
+        {
+          "commit": "50b15fc1cd8956850668a45c8d4b507ef78af322",
+          "item": "step-019000",
+          "path_in_repo": "online-regret-20k/step-019000"
+        }
+      ],
+      "replaced_files": [
+        "online-regret-20k/step-019000/hypernet/config.json",
+        "online-regret-20k/step-019000/hypernet/model.safetensors",
+        "online-regret-20k/step-019000/lm.pt",
+        "online-regret-20k/step-019000/policy.pt"
+      ],
       "step": 19000,
       "verified_at_utc": "2026-11-29T06:39:31+00:00"
+    },
+    {
+      "bytes": 8625165655,
+      "commit": "161a517c4b52e67be2fecc2c13481c0d20c3ff31",
+      "files": 4,
+      "item": "step-019000",
+      "kind": "weights_only_checkpoint",
+      "manifest_sha256": "df5264dc97fccb41718b8d26fa87922849150001e5f7008b0c5fe965dbef59a8",
+      "note": "published after the run ended; newer than the newest full restart",
+      "path_in_repo": "online-regret-20k/first-pass-tail/step-019000",
+      "replaced_by": [],
+      "replaced_files": [],
+      "step": 19000,
+      "verified_at_utc": "2026-12-01T06:03:17+00:00"
     }
   ],
   "folder": "online-regret-20k",
   "other_items": [
     {
-      "commit": "1834f6570ec324a7e06e1836849beb722475daa7",
-      "files": [
-        "README.md",
-        "records/code/online-regret.patch",
-        "records/code/online-regret.sha256",
-        "records/code/publish_online_run_tail.py",
-        "records/code/run_publish_tail.sh",
-        "records/code/start_upload_regret_run.sh",
-        "records/code/submit-record.jsonl",
-        "records/code/upload_online_run_checkpoints.py",
-        "records/hf-upload/publish-tail-regret-run.log",
-        "records/hf-upload/receipts.json",
-        "records/hf-upload/upload-regret-run.log",
-        "records/jobs/regret-rehearsal1-535994.log",
-        "records/jobs/regret-rehearsal2-535995.log",
-        "records/jobs/regret-smoke-535993.log",
-        "records/jobs/regret-train-536061.log",
-        "records/jobs/rehearsal1-535395.log",
-        "records/jobs/rehearsal2-535396.log",
-        "records/jobs/sacct.txt",
-        "records/jobs/smoke-535394.log",
-        "requirements-freeze.txt"
-      ],
-      "item": "extra-5f7acb1e54fd",
-      "same_as_copy": {},
-      "stage": null,
-      "step": null,
-      "verified_at_utc": "2026-11-29T06:41:58+00:00"
-    },
-    {
       "commit": "ecf3a549d5faf2a1bee857108da468792c27c7c6",
       "files": [
-        "events.jsonl",
-        "milestones.json",
-        "run-config.json",
-        "status.json"
+        "online-regret-20k/events.jsonl",
+        "online-regret-20k/milestones.json",
+        "online-regret-20k/run-config.json",
+        "online-regret-20k/status.json"
       ],
       "item": "records-ended-019187",
+      "kind": "records",
+      "note": "published after the run ended",
+      "pass": "first pass",
+      "path_in_repo": "online-regret-20k",
+      "replaced_by": [
+        {
+          "commit": "0dc7557f8a872eda837542241504ace52b3b6ac7",
+          "item": "records-ended-020000",
+          "path_in_repo": "online-regret-20k"
+        }
+      ],
+      "replaced_files": [
+        "online-regret-20k/events.jsonl",
+        "online-regret-20k/milestones.json",
+        "online-regret-20k/run-config.json",
+        "online-regret-20k/status.json"
+      ],
       "same_as_copy": {
         "events.jsonl": true,
         "milestones.json": true,
@@ -431,6 +678,178 @@
       "stage": "train",
       "step": 19187,
       "verified_at_utc": "2026-11-29T06:39:35+00:00"
+    },
+    {
+      "commit": "1834f6570ec324a7e06e1836849beb722475daa7",
+      "files": [
+        "online-regret-20k/README.md",
+        "online-regret-20k/records/code/online-regret.patch",
+        "online-regret-20k/records/code/online-regret.sha256",
+        "online-regret-20k/records/code/publish_online_run_tail.py",
+        "online-regret-20k/records/code/run_publish_tail.sh",
+        "online-regret-20k/records/code/start_upload_regret_run.sh",
+        "online-regret-20k/records/code/submit-record.jsonl",
+        "online-regret-20k/records/code/upload_online_run_checkpoints.py",
+        "online-regret-20k/records/hf-upload/publish-tail-regret-run.log",
+        "online-regret-20k/records/hf-upload/receipts.json",
+        "online-regret-20k/records/hf-upload/upload-regret-run.log",
+        "online-regret-20k/records/jobs/regret-rehearsal1-535994.log",
+        "online-regret-20k/records/jobs/regret-rehearsal2-535995.log",
+        "online-regret-20k/records/jobs/regret-smoke-535993.log",
+        "online-regret-20k/records/jobs/regret-train-536061.log",
+        "online-regret-20k/records/jobs/rehearsal1-535395.log",
+        "online-regret-20k/records/jobs/rehearsal2-535396.log",
+        "online-regret-20k/records/jobs/sacct.txt",
+        "online-regret-20k/records/jobs/smoke-535394.log",
+        "online-regret-20k/requirements-freeze.txt"
+      ],
+      "item": "extra-5f7acb1e54fd",
+      "kind": "extra",
+      "note": null,
+      "pass": null,
+      "path_in_repo": "online-regret-20k",
+      "replaced_by": [
+        {
+          "commit": "d8774ecea022eae62dfaeb28001678621c152bd2",
+          "item": "extra-d94fb052857a",
+          "path_in_repo": "online-regret-20k"
+        }
+      ],
+      "replaced_files": [
+        "online-regret-20k/README.md",
+        "online-regret-20k/records/code/submit-record.jsonl",
+        "online-regret-20k/records/hf-upload/receipts.json",
+        "online-regret-20k/records/jobs/sacct.txt"
+      ],
+      "same_as_copy": {},
+      "stage": null,
+      "step": null,
+      "verified_at_utc": "2026-11-29T06:41:58+00:00"
+    },
+    {
+      "commit": "e8e958aba4cc38c05f88819108e143576966eace",
+      "files": [
+        "README.md"
+      ],
+      "item": "root-readme-c78497265f09",
+      "kind": "root README",
+      "note": null,
+      "pass": null,
+      "path_in_repo": "README.md",
+      "replaced_by": [
+        {
+          "commit": "14de5b615c0d7aace2d517a396b068f8945ad3be",
+          "item": "root-readme-4679671e6989",
+          "path_in_repo": "README.md"
+        }
+      ],
+      "replaced_files": [
+        "README.md"
+      ],
+      "same_as_copy": {},
+      "stage": null,
+      "step": null,
+      "verified_at_utc": "2026-11-29T07:27:38+00:00"
+    },
+    {
+      "commit": "327b786e3c9821f9ae3f85079edfe9cddc77a99d",
+      "files": [
+        "online-regret-20k/first-pass-tail/events.jsonl",
+        "online-regret-20k/first-pass-tail/milestones.json",
+        "online-regret-20k/first-pass-tail/run-config.json",
+        "online-regret-20k/first-pass-tail/status.json"
+      ],
+      "item": "records-ended-019187",
+      "kind": "records",
+      "note": "published after the run ended",
+      "pass": "first pass",
+      "path_in_repo": "online-regret-20k/first-pass-tail",
+      "replaced_by": [],
+      "replaced_files": [],
+      "same_as_copy": {
+        "events.jsonl": true,
+        "milestones.json": true,
+        "run-config.json": true,
+        "status.json": true
+      },
+      "stage": "train",
+      "step": 19187,
+      "verified_at_utc": "2026-12-01T06:03:19+00:00"
+    },
+    {
+      "commit": "0dc7557f8a872eda837542241504ace52b3b6ac7",
+      "files": [
+        "online-regret-20k/events.jsonl",
+        "online-regret-20k/milestones.json",
+        "online-regret-20k/run-config.json",
+        "online-regret-20k/status.json"
+      ],
+      "item": "records-ended-020000",
+      "kind": "records",
+      "note": "published after the run ended",
+      "pass": "completed run",
+      "path_in_repo": "online-regret-20k",
+      "replaced_by": [],
+      "replaced_files": [],
+      "same_as_copy": {
+        "events.jsonl": true,
+        "milestones.json": true,
+        "run-config.json": true,
+        "status.json": true
+      },
+      "stage": "complete",
+      "step": 20000,
+      "verified_at_utc": "2026-12-01T06:13:11+00:00"
+    },
+    {
+      "commit": "d8774ecea022eae62dfaeb28001678621c152bd2",
+      "files": [
+        "online-regret-20k/README.md",
+        "online-regret-20k/first-pass-tail/README.md",
+        "online-regret-20k/records/code/publish_final_run.sh",
+        "online-regret-20k/records/code/resume-record.jsonl",
+        "online-regret-20k/records/code/resume_regret_gates.py",
+        "online-regret-20k/records/code/resume_regret_run.sh",
+        "online-regret-20k/records/code/stage_final_extras.sh",
+        "online-regret-20k/records/code/submit-record.jsonl",
+        "online-regret-20k/records/hf-upload/publish-final-final-run-records.log",
+        "online-regret-20k/records/hf-upload/publish-final-final-run-steps.log",
+        "online-regret-20k/records/hf-upload/publish-final-first-pass-tail.log",
+        "online-regret-20k/records/hf-upload/receipts.json",
+        "online-regret-20k/records/jobs/regret-train-545539.log",
+        "online-regret-20k/records/jobs/regret-train-545655.log",
+        "online-regret-20k/records/jobs/regret-train-545788.log",
+        "online-regret-20k/records/jobs/regret-train-545935.log",
+        "online-regret-20k/records/jobs/sacct.txt"
+      ],
+      "item": "extra-d94fb052857a",
+      "kind": "extra",
+      "note": null,
+      "pass": null,
+      "path_in_repo": "online-regret-20k",
+      "replaced_by": [],
+      "replaced_files": [],
+      "same_as_copy": {},
+      "stage": null,
+      "step": null,
+      "verified_at_utc": "2026-12-01T06:14:38+00:00"
+    },
+    {
+      "commit": "14de5b615c0d7aace2d517a396b068f8945ad3be",
+      "files": [
+        "README.md"
+      ],
+      "item": "root-readme-4679671e6989",
+      "kind": "root README",
+      "note": null,
+      "pass": null,
+      "path_in_repo": "README.md",
+      "replaced_by": [],
+      "replaced_files": [],
+      "same_as_copy": {},
+      "stage": null,
+      "step": null,
+      "verified_at_utc": "2026-12-01T06:14:39+00:00"
     }
   ],
   "repo": "Dekiofsa/RLtokenizers"

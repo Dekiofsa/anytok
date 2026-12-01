@@ -1,4 +1,32 @@
 {
+  "completion": {
+    "best_step": 5335,
+    "complete_row": 20000,
+    "logged": "2026-11-30T22:00:00",
+    "stage": "complete",
+    "start_rows": [
+      0,
+      18000,
+      18500,
+      19000,
+      19500
+    ],
+    "status_equals_last_row": true,
+    "step": 20000,
+    "stopped_rows": [
+      18500,
+      19000,
+      19500
+    ],
+    "total": 20000,
+    "train_rows": 20000,
+    "updates_trained": 21187,
+    "updates_trained_twice": {
+      "count": 1187,
+      "first": 18001,
+      "last": 19187
+    }
+  },
   "ending": {
     "batch": {
       "end": "2026-11-28T22:01:48",
@@ -6,6 +34,7 @@
       "state": "CANCELLED"
     },
     "first_update_logged": "2026-11-27T22:03:07",
+    "job": "536061",
     "job_end": "2026-11-28T22:01:17",
     "job_state": "TIMEOUT",
     "last_update": 19187,
@@ -53,6 +82,7 @@
         "check"
       ],
       "refused": 8,
+      "rows_after_job_end": 11,
       "submitted": []
     },
     "seconds_past_limit": 29,
@@ -68,8 +98,14 @@
       {
         "clone": "anytok-online-regret (384350b + online-regret.patch)",
         "job": "536061",
+        "last_logged_update": null,
+        "previous_job": null,
         "qos": "normal",
         "resume": false,
+        "resumed_from_update": null,
+        "segment": 1,
+        "state": null,
+        "stop_after": null,
         "submitted_utc": "2026-11-28T05:47:25Z",
         "time_limit": "24:00:00"
       }
@@ -95,49 +131,723 @@
         "lm.pt",
         "optimizer.pt",
         "policy.pt"
-      ]
+      ],
+      "still_in_run_folder": true
     },
     "updates_logged_after_job_end": 2
   },
   "events": {
-    "bytes": 42284595,
-    "other_stages": [
-      "Loading Uniform student and optimizer"
+    "bytes": 43972712,
+    "other_rows": [
+      {
+        "job": "536061",
+        "logged": "2026-11-27T22:01:20",
+        "stage": "Loading Uniform student and optimizer",
+        "step": 0
+      },
+      {
+        "job": "545539",
+        "logged": "2026-11-30T19:38:52",
+        "stage": "Loading Uniform student and optimizer",
+        "step": 18000
+      },
+      {
+        "job": null,
+        "logged": "2026-11-30T20:12:33",
+        "stage": "stopped",
+        "step": 18500
+      },
+      {
+        "job": "545655",
+        "logged": "2026-11-30T20:15:38",
+        "stage": "Loading Uniform student and optimizer",
+        "step": 18500
+      },
+      {
+        "job": null,
+        "logged": "2026-11-30T20:49:22",
+        "stage": "stopped",
+        "step": 19000
+      },
+      {
+        "job": "545788",
+        "logged": "2026-11-30T20:52:15",
+        "stage": "Loading Uniform student and optimizer",
+        "step": 19000
+      },
+      {
+        "job": null,
+        "logged": "2026-11-30T21:24:42",
+        "stage": "stopped",
+        "step": 19500
+      },
+      {
+        "job": "545935",
+        "logged": "2026-11-30T21:27:56",
+        "stage": "Loading Uniform student and optimizer",
+        "step": 19500
+      },
+      {
+        "job": null,
+        "logged": "2026-11-30T22:00:00",
+        "stage": "complete",
+        "step": 20000
+      }
     ],
-    "rows": 19188,
-    "sha256": "02a4323f893c2a921ac3c3b9f5498fbf92693ce7da187a31080cb53df4637cc2",
-    "train_rows": 19187
+    "other_stages": [
+      "Loading Uniform student and optimizer",
+      "complete",
+      "stopped"
+    ],
+    "rows": 20009,
+    "sha256": "4505716f1daf9f32e53fbca9b4d745882148b5e53c87e567503d15178a2ff061",
+    "stage_counts": {
+      "Loading Uniform student and optimizer": 5,
+      "complete": 1,
+      "stopped": 3
+    },
+    "train_rows": 20000
   },
   "inputs": [
     {
-      "bytes": 42284595,
-      "name": "tillicum-final/run/events.jsonl",
-      "sha256": "02a4323f893c2a921ac3c3b9f5498fbf92693ce7da187a31080cb53df4637cc2"
+      "bytes": 22,
+      "name": "tillicum-complete/first-pass/archive-name.txt",
+      "sha256": "011f2e2d42fd9f6893d3f9de4be8a08b80aa62c3f52dc298a56eb20955d62408"
     },
     {
-      "bytes": 4898,
-      "name": "tillicum-final/run/listing.txt",
-      "sha256": "90d21a86b184b78b1f96fcd76088632bfa13ee446d08aabf76af0895e5c7b30f"
+      "bytes": 9,
+      "name": "tillicum-complete/first-pass/events.bytes",
+      "sha256": "1e9be6ad8a14ac39cda9cb823421317e5503adcb311e6c609d4f81b801fea20d"
     },
     {
-      "bytes": 177571,
-      "name": "tillicum-final/run/milestones.json",
-      "sha256": "ca0e60bf7953282e388e00bee4206ebd2db6066e25ce0978658b09ed4c4806db"
+      "bytes": 65,
+      "name": "tillicum-complete/first-pass/events.sha256",
+      "sha256": "adaa5299fb7aa0b6236cc3a47bdc6eb61cc2d9034786de4c8c9caff425b84baf"
     },
     {
-      "bytes": 91300,
-      "name": "tillicum-final/run/policy-snapshots.json",
-      "sha256": "d05329205a439fdb6e5f145e0dae3705ae658b90b22b5c8bfb9f4127bbc5284f"
+      "bytes": 630,
+      "name": "tillicum-complete/first-pass/manifests/step-018500/manifest.json",
+      "sha256": "b46f1cacd3ce5c2ec29b262161e351e869af6efe2bb486013512ac2690ebbba0"
+    },
+    {
+      "bytes": 630,
+      "name": "tillicum-complete/first-pass/manifests/step-019000/manifest.json",
+      "sha256": "df5264dc97fccb41718b8d26fa87922849150001e5f7008b0c5fe965dbef59a8"
+    },
+    {
+      "bytes": 628,
+      "name": "tillicum-complete/manifests/step-000500/manifest.json",
+      "sha256": "4e28f26ad3b183c84e975378eea7c29280c601614882823ffa7073180f441354"
+    },
+    {
+      "bytes": 629,
+      "name": "tillicum-complete/manifests/step-001000/manifest.json",
+      "sha256": "4d3dfef0e31bf643cf572d0cbed6cbe581e2cfa6d35679a4b5d81ecb0a4b2561"
+    },
+    {
+      "bytes": 629,
+      "name": "tillicum-complete/manifests/step-001500/manifest.json",
+      "sha256": "c8cd99a7a95a9d097585a0b00defe55ddcd143b2d826ac0c21dc0bb4bf8b447d"
+    },
+    {
+      "bytes": 900,
+      "name": "tillicum-complete/manifests/step-002000/manifest.json",
+      "sha256": "30d2da23c7110b14b0ad92fd1c7e502684add9e87d294896a93e0e34d4f6184b"
+    },
+    {
+      "bytes": 629,
+      "name": "tillicum-complete/manifests/step-002500/manifest.json",
+      "sha256": "dc42310f222398132ada6896093ad787e932b3979f70e904183320056edd95d9"
+    },
+    {
+      "bytes": 629,
+      "name": "tillicum-complete/manifests/step-003000/manifest.json",
+      "sha256": "bb7324ec5224ddfa8a5c7097c6d1efa54b61392501a98b3c5cac8f1c79f80bca"
+    },
+    {
+      "bytes": 629,
+      "name": "tillicum-complete/manifests/step-003500/manifest.json",
+      "sha256": "c2945ff2d2154efeb0782917716206965d6f310857527c26bff7b4b765044ae6"
+    },
+    {
+      "bytes": 901,
+      "name": "tillicum-complete/manifests/step-004000/manifest.json",
+      "sha256": "7539ae14e4f4ef8b3c547e473714a588ae1f38fcd111cb26c8131ca49063eb0e"
+    },
+    {
+      "bytes": 629,
+      "name": "tillicum-complete/manifests/step-004500/manifest.json",
+      "sha256": "dc18ee988f1807d314cdb0b29f529fca5d0b5011bf527762e32715d4fbcd423e"
+    },
+    {
+      "bytes": 629,
+      "name": "tillicum-complete/manifests/step-005000/manifest.json",
+      "sha256": "e85df52541b0db62c12608eb01c57e78743faf715598a25703a2c6f9cbc74f53"
+    },
+    {
+      "bytes": 629,
+      "name": "tillicum-complete/manifests/step-005500/manifest.json",
+      "sha256": "830a8a5b64ba6f333841762d887316aca9486ac38c807f121685a478fd614312"
+    },
+    {
+      "bytes": 900,
+      "name": "tillicum-complete/manifests/step-006000/manifest.json",
+      "sha256": "16b6ea4341c5daa3904a9fd7c8c962ee1fff6112a1b6d7f9a5a0d501354e8777"
+    },
+    {
+      "bytes": 629,
+      "name": "tillicum-complete/manifests/step-006500/manifest.json",
+      "sha256": "e68204f36e4316c38976d734ce129caba79b4884c763b5f56141e995dbfefae1"
+    },
+    {
+      "bytes": 629,
+      "name": "tillicum-complete/manifests/step-007000/manifest.json",
+      "sha256": "3b526d902103f87b9ce64e4b9cf1b93a78ddec416db51c9c8d5c59f8a2ec877b"
+    },
+    {
+      "bytes": 629,
+      "name": "tillicum-complete/manifests/step-007500/manifest.json",
+      "sha256": "c215f8fe7e6dd64c3d4460beb87c032d777fe2a04a611bc1a4ca79acded33d71"
+    },
+    {
+      "bytes": 900,
+      "name": "tillicum-complete/manifests/step-008000/manifest.json",
+      "sha256": "50387785eb41fc0b409dba4798ae1cc5af536f0c31ca6862bd36682cd3cd0b48"
+    },
+    {
+      "bytes": 629,
+      "name": "tillicum-complete/manifests/step-008500/manifest.json",
+      "sha256": "0b9038d7431b8b17eb440a49becf63d7f806ed7d2c5f4aa8be03f215d73d4f04"
+    },
+    {
+      "bytes": 629,
+      "name": "tillicum-complete/manifests/step-009000/manifest.json",
+      "sha256": "f63cfb8d3606e924bef8def714a51c3eddd3135e477fcec7d7402748e7b31e99"
+    },
+    {
+      "bytes": 629,
+      "name": "tillicum-complete/manifests/step-009500/manifest.json",
+      "sha256": "1aca35d4d08df844dbbba694d08c72cfed349401a919b8f80cde610a6ae7c140"
+    },
+    {
+      "bytes": 902,
+      "name": "tillicum-complete/manifests/step-010000/manifest.json",
+      "sha256": "af5e42ea2751464232c13037eb2e71f933bceb4314668ce720675ff534e87f21"
+    },
+    {
+      "bytes": 630,
+      "name": "tillicum-complete/manifests/step-010500/manifest.json",
+      "sha256": "227f314af30f63106ecd4980b8fe00cc0af8c3f96166a2bcbc109c1e3e9562f6"
+    },
+    {
+      "bytes": 630,
+      "name": "tillicum-complete/manifests/step-011000/manifest.json",
+      "sha256": "110441d005e8268437e4a9db87bfc483e2f1779078456abf32a0dbdd0de50464"
+    },
+    {
+      "bytes": 630,
+      "name": "tillicum-complete/manifests/step-011500/manifest.json",
+      "sha256": "78d15fefa4c8f32ee7ad803b50433be06a814bf9562092cc0b7872db68b546bb"
+    },
+    {
+      "bytes": 901,
+      "name": "tillicum-complete/manifests/step-012000/manifest.json",
+      "sha256": "9756648b4a1b67d39bcf945e4f4671e0ace7f1871d162f75c0c6c8d173ccbfb3"
+    },
+    {
+      "bytes": 630,
+      "name": "tillicum-complete/manifests/step-012500/manifest.json",
+      "sha256": "1dd0384326de38884351d6f543c02c2e4ec46b05d7cb067168c7502dd1e644a5"
+    },
+    {
+      "bytes": 630,
+      "name": "tillicum-complete/manifests/step-013000/manifest.json",
+      "sha256": "3ed009e517355782de5ff8a43c9c93edc920b13c135a63923add1912a740f410"
+    },
+    {
+      "bytes": 630,
+      "name": "tillicum-complete/manifests/step-013500/manifest.json",
+      "sha256": "c97db39fe7628f1f564aac14feb12437caa01ffe1b77777d99c9c098736c33f7"
+    },
+    {
+      "bytes": 902,
+      "name": "tillicum-complete/manifests/step-014000/manifest.json",
+      "sha256": "6fd5ea6a551509e2df19c92687a25f5e697ea8e62acf50b07c2bd60238c48181"
+    },
+    {
+      "bytes": 630,
+      "name": "tillicum-complete/manifests/step-014500/manifest.json",
+      "sha256": "aa035b8af1dd36be0621097b1867d1862f503fc308b5d1aaaf1066f1652e64fd"
+    },
+    {
+      "bytes": 630,
+      "name": "tillicum-complete/manifests/step-015000/manifest.json",
+      "sha256": "98ab5ab1f31f7bb9df75b2e6728ea3a85958af663980a9d8f5e24a082c8ec1cf"
+    },
+    {
+      "bytes": 630,
+      "name": "tillicum-complete/manifests/step-015500/manifest.json",
+      "sha256": "756bd94d47736c4d764f2feaf8334d293312961a8ae715bd2f587e75a0574d3f"
+    },
+    {
+      "bytes": 901,
+      "name": "tillicum-complete/manifests/step-016000/manifest.json",
+      "sha256": "ff189e8e105c30a6a442e0001aef5d9fd5fc5842b14993ab7e7d05e0b92926b0"
+    },
+    {
+      "bytes": 630,
+      "name": "tillicum-complete/manifests/step-016500/manifest.json",
+      "sha256": "185317ef9ba354e403185efdb548c108671c1884983ff2f236881eeeb05189db"
+    },
+    {
+      "bytes": 630,
+      "name": "tillicum-complete/manifests/step-017000/manifest.json",
+      "sha256": "1bfd17f4cfac6ac20771d376ba7518b15cca0b44e3704153ddd8fe086c14dc24"
+    },
+    {
+      "bytes": 630,
+      "name": "tillicum-complete/manifests/step-017500/manifest.json",
+      "sha256": "865c401ec8e1d6d7c74e1f0047d6b58cebc1d995dd65bbc638710d0d3f25c8a2"
+    },
+    {
+      "bytes": 902,
+      "name": "tillicum-complete/manifests/step-018000/manifest.json",
+      "sha256": "f4f33c230b23c536187bb6d3a686dfcda2a03c76656bb2e0104e135e79042313"
+    },
+    {
+      "bytes": 901,
+      "name": "tillicum-complete/manifests/step-018500/manifest.json",
+      "sha256": "3073cf1273728fe00a0ea918699a7fe42754db192ee3e5026d0a5e910eea5998"
+    },
+    {
+      "bytes": 901,
+      "name": "tillicum-complete/manifests/step-019000/manifest.json",
+      "sha256": "de4cdabddb0afa84f7b29832d5dd780a72b30a62f9028fa2515a1ffc2ae6fb9d"
+    },
+    {
+      "bytes": 902,
+      "name": "tillicum-complete/manifests/step-019500/manifest.json",
+      "sha256": "1c3c1b65cc36399074bf6c5bdf89128a4d6e3d257bf6bd5c8fa8f00e86b41afb"
+    },
+    {
+      "bytes": 901,
+      "name": "tillicum-complete/manifests/step-020000/manifest.json",
+      "sha256": "cfa2d04c257f61ae6c023a8209f5cdb20515dbdf85ca27875d198f73957dc300"
+    },
+    {
+      "bytes": 1009,
+      "name": "tillicum-complete/receipts-first-pass-tail/records-ended-019187.json",
+      "sha256": "d17011dd322c7523db1b8a0d5980a5090602c0fc411db54a3a58def7a4799bf7"
+    },
+    {
+      "bytes": 1215,
+      "name": "tillicum-complete/receipts-first-pass-tail/step-018500.json",
+      "sha256": "023f29d766a3f21731a92c074af40eee749d944f0fcb1bd4c398d0ce88731ff0"
+    },
+    {
+      "bytes": 1215,
+      "name": "tillicum-complete/receipts-first-pass-tail/step-019000.json",
+      "sha256": "46930096d411cd676aa0ae671faa7518fa9ddf06aa7ea1fea3670ec3e3f18300"
+    },
+    {
+      "bytes": 3699,
+      "name": "tillicum-complete/receipts/extra-5f7acb1e54fd.json",
+      "sha256": "88e191cd7a09668ba4b1b1f349363ba9c9351ea5ae0b8fbe5f03ad24c831e862"
+    },
+    {
+      "bytes": 3196,
+      "name": "tillicum-complete/receipts/extra-d94fb052857a.json",
+      "sha256": "6f25ee22db351477b7543221416670b136810e7c05b12ebbdddc2623ecff9908"
+    },
+    {
+      "bytes": 929,
+      "name": "tillicum-complete/receipts/records-ended-019187.json",
+      "sha256": "bbb0e26135115b15016515071c87287102a1065bd9bb60aa66a4cd214dff3704"
+    },
+    {
+      "bytes": 931,
+      "name": "tillicum-complete/receipts/records-ended-020000.json",
+      "sha256": "7a120e5752dea27dfb2dc6472e1ceeb98ac9f79fc77d305b0d7c8eb54a5c861e"
+    },
+    {
+      "bytes": 454,
+      "name": "tillicum-complete/receipts/root-readme-4679671e6989.json",
+      "sha256": "79beae16128f9dd87170ab1c6866af989f811f2ffc3a8779b5114f841ffbe039"
+    },
+    {
+      "bytes": 454,
+      "name": "tillicum-complete/receipts/root-readme-c78497265f09.json",
+      "sha256": "be3ffadaac0af49566d939cf120ce1a15e097ed75f7b5c1c9b64320879b4a45f"
+    },
+    {
+      "bytes": 1054,
+      "name": "tillicum-complete/receipts/step-000500.json",
+      "sha256": "32cbedb1576146db10e4df3ab14139dd7800ab89e7fb9d66a89dec2a4332f863"
+    },
+    {
+      "bytes": 1055,
+      "name": "tillicum-complete/receipts/step-001000.json",
+      "sha256": "624c52951d405f0c29d4272d9646d7273baab7e8e88339224dc3fc173149e6f7"
+    },
+    {
+      "bytes": 1055,
+      "name": "tillicum-complete/receipts/step-001500.json",
+      "sha256": "fa47c9d30eaf72e5135404af818172df6da374b715da02a922c97e2f44d31376"
+    },
+    {
+      "bytes": 1386,
+      "name": "tillicum-complete/receipts/step-002000.json",
+      "sha256": "17e31d622314f61a720b4b59df431b6dd19511dc557564a7e860821ade87c78f"
+    },
+    {
+      "bytes": 1055,
+      "name": "tillicum-complete/receipts/step-002500.json",
+      "sha256": "9e6fba61fd32d2e8700d53642022453a210003db0f6862ee7e7e54021ca17dc4"
+    },
+    {
+      "bytes": 1055,
+      "name": "tillicum-complete/receipts/step-003000.json",
+      "sha256": "ce75b35b5ae50f982b937ecf882604cc21506cc813b31f0810f020e15ff63af2"
+    },
+    {
+      "bytes": 1055,
+      "name": "tillicum-complete/receipts/step-003500.json",
+      "sha256": "8cd71cc60a134d53f2dcd12a0418d5b96e843a1a6720429a98868e9ea9edbb49"
+    },
+    {
+      "bytes": 1387,
+      "name": "tillicum-complete/receipts/step-004000.json",
+      "sha256": "7aef02ad4483e297de75d4cf253f9ae9b243d71bcbf5e756eff04ed780984e6a"
+    },
+    {
+      "bytes": 1055,
+      "name": "tillicum-complete/receipts/step-004500.json",
+      "sha256": "b38ec41aa7e7ffbac7187d98141f0730314fd9377b644313de85c46255aba826"
+    },
+    {
+      "bytes": 1055,
+      "name": "tillicum-complete/receipts/step-005000.json",
+      "sha256": "4e660b979106f6a0dfdbbf40822d66e6708399b54f2b7255926be4fcee468958"
+    },
+    {
+      "bytes": 1055,
+      "name": "tillicum-complete/receipts/step-005500.json",
+      "sha256": "92d189497d23c82ec57ce713a90a36e24570f070dd271aa3be9501a7eea1255b"
+    },
+    {
+      "bytes": 1386,
+      "name": "tillicum-complete/receipts/step-006000.json",
+      "sha256": "9b5e51f1d6804c2473dd85714254e7c9a4ab43a520fff2397afc8346d157d3a0"
+    },
+    {
+      "bytes": 1055,
+      "name": "tillicum-complete/receipts/step-006500.json",
+      "sha256": "9fc0d2fd59df51fb159ac1a78eba4f3edcd1b0ec58365302b65f575d757a527e"
+    },
+    {
+      "bytes": 1055,
+      "name": "tillicum-complete/receipts/step-007000.json",
+      "sha256": "7de8285093bc116a08bd67b1b1a37fdc72c24a99475abf6d5c6302284e9f1616"
+    },
+    {
+      "bytes": 1055,
+      "name": "tillicum-complete/receipts/step-007500.json",
+      "sha256": "47c237036dae6a48d595db4025effe2e50a286fdcdfc29dd30c02225a528e389"
+    },
+    {
+      "bytes": 1386,
+      "name": "tillicum-complete/receipts/step-008000.json",
+      "sha256": "c27ecd6561ed6ea66bc4e7c53f3920c4d58cfecede84a2eb8ece6499bd25ca93"
+    },
+    {
+      "bytes": 1055,
+      "name": "tillicum-complete/receipts/step-008500.json",
+      "sha256": "e9435fa25326175ddea0bb652c0cbe827717f708084cafb73aa579834b017ef4"
+    },
+    {
+      "bytes": 1055,
+      "name": "tillicum-complete/receipts/step-009000.json",
+      "sha256": "e4f2f869ab014d01999212132599fdf4eb1908a987e25edb68f12adbe94ababa"
+    },
+    {
+      "bytes": 1055,
+      "name": "tillicum-complete/receipts/step-009500.json",
+      "sha256": "6e875ee17276027012bf0cfda2b4c49d6af0412cb4df14f8d887239cc305e641"
+    },
+    {
+      "bytes": 1388,
+      "name": "tillicum-complete/receipts/step-010000.json",
+      "sha256": "a0cacb57266138c335f0e6aee8f9295b0cfa2b1309a0147afacf5fd0b11d8d06"
+    },
+    {
+      "bytes": 1056,
+      "name": "tillicum-complete/receipts/step-010500.json",
+      "sha256": "419d002f36ae0444bd2b3ef170bb491574f2808283287352c434b20f7b079498"
+    },
+    {
+      "bytes": 1056,
+      "name": "tillicum-complete/receipts/step-011000.json",
+      "sha256": "4145849208f6bc8fa00c8769f46b9c0b424a98c016d4d2769685bc60560eb6a4"
+    },
+    {
+      "bytes": 1056,
+      "name": "tillicum-complete/receipts/step-011500.json",
+      "sha256": "510282421eba631ceb3df48aaff12b1c425d667fa6dd3d0308205c8d4f0b0e01"
+    },
+    {
+      "bytes": 1387,
+      "name": "tillicum-complete/receipts/step-012000.json",
+      "sha256": "5d394d54aacd994fbe88d215785ffc29e39d0875a1ad081d64f1440bd611f49d"
+    },
+    {
+      "bytes": 1056,
+      "name": "tillicum-complete/receipts/step-012500.json",
+      "sha256": "2059cdba30e4567caa495dbadeb2b2bddd21de3d3c6c3dcbe5ebf343722858c5"
+    },
+    {
+      "bytes": 1056,
+      "name": "tillicum-complete/receipts/step-013000.json",
+      "sha256": "a517e93e47848c5eebaddab1e40206e28db4b4b958ea3b6c0e5e3d86d6222b56"
+    },
+    {
+      "bytes": 1056,
+      "name": "tillicum-complete/receipts/step-013500.json",
+      "sha256": "de69636f93a36cf1c07b3298059d0edf9d4a424cfa9111194c7f4289d1db7857"
+    },
+    {
+      "bytes": 1388,
+      "name": "tillicum-complete/receipts/step-014000.json",
+      "sha256": "b4f212f09286f262576e73c873120cfaa81332e4696134bdd19117b344b06001"
+    },
+    {
+      "bytes": 1056,
+      "name": "tillicum-complete/receipts/step-014500.json",
+      "sha256": "9cb37323b67c92eed6914a998b0cf6957163cd2a36a0fa17ef9864e60c8751af"
+    },
+    {
+      "bytes": 1056,
+      "name": "tillicum-complete/receipts/step-015000.json",
+      "sha256": "31130b7198451c7f138f75d657a02e68d2933e4dac17963937305c1693f28472"
+    },
+    {
+      "bytes": 1056,
+      "name": "tillicum-complete/receipts/step-015500.json",
+      "sha256": "7a8eb2ea56515f9a42ef589e47a3c26a91a0aa34b9fc5b19ca8f26701d83a42e"
+    },
+    {
+      "bytes": 1387,
+      "name": "tillicum-complete/receipts/step-016000.json",
+      "sha256": "b1b725528404f410feffc89762ff76c5ba5ba36513f2f18186958aed80c7a990"
+    },
+    {
+      "bytes": 1056,
+      "name": "tillicum-complete/receipts/step-016500.json",
+      "sha256": "9339e1b61d42a61e5043c5a59eee2ecb62b8066d0aaaf951fa22b3822141a53f"
+    },
+    {
+      "bytes": 1056,
+      "name": "tillicum-complete/receipts/step-017000.json",
+      "sha256": "98c8a900893f991e4ba462ebdf389d24bd84c38088dc55d0b4f5f0c321a7517c"
+    },
+    {
+      "bytes": 1056,
+      "name": "tillicum-complete/receipts/step-017500.json",
+      "sha256": "1a757aaceb2a878789a2af361d4944de8ad3d53bd5f8872fea7ec522478a299a"
+    },
+    {
+      "bytes": 1388,
+      "name": "tillicum-complete/receipts/step-018000.json",
+      "sha256": "20604a29e39c3ec26b70f78e45e32b2d7d406073143c67dc2bdd93c44edd9437"
+    },
+    {
+      "bytes": 1430,
+      "name": "tillicum-complete/receipts/step-018500.json",
+      "sha256": "f6a01af1d40af81ef1ddabc64034f8e1b31d4506a908aadeddd3fd6adb519aeb"
+    },
+    {
+      "bytes": 1430,
+      "name": "tillicum-complete/receipts/step-019000.json",
+      "sha256": "727205ea26661f11d09332efbe0f43a2b3cc430092fee10f82207cfecf22161f"
+    },
+    {
+      "bytes": 1431,
+      "name": "tillicum-complete/receipts/step-019500.json",
+      "sha256": "fafeb2e376bc71609cf3ce22369c096f2746e53b8b13998c2e97ba8acf0100f8"
+    },
+    {
+      "bytes": 1430,
+      "name": "tillicum-complete/receipts/step-020000.json",
+      "sha256": "e266fc51e7707c94ba20ce8826eed60e781676801f4a8453c2c3100745130fd0"
+    },
+    {
+      "bytes": 9,
+      "name": "tillicum-complete/run/events.bytes",
+      "sha256": "e2ed2d45efa6981be9c5d40106465ccd88ea19bba415c91caac2f37672e29909"
+    },
+    {
+      "bytes": 43972712,
+      "name": "tillicum-complete/run/events.jsonl",
+      "sha256": "4505716f1daf9f32e53fbca9b4d745882148b5e53c87e567503d15178a2ff061"
+    },
+    {
+      "bytes": 65,
+      "name": "tillicum-complete/run/events.sha256",
+      "sha256": "c60de1e682b53cea2232e5004c588619dd3cff5775fb2899fa33ae1c312c6e91"
+    },
+    {
+      "bytes": 5939,
+      "name": "tillicum-complete/run/listing.txt",
+      "sha256": "0c5357a79b06930f07cca21e2b7debaeb271f5ec18a0d6e51ca6bf88a5d61eb0"
+    },
+    {
+      "bytes": 185495,
+      "name": "tillicum-complete/run/milestones.json",
+      "sha256": "680d465fa3018f337fbd2af12953896d3b3a296a3a3cef0543397274d09dd441"
+    },
+    {
+      "bytes": 100682,
+      "name": "tillicum-complete/run/policy-snapshots.json",
+      "sha256": "ac4d4e275b696140c30d294f922c7ba4469cd034a84bb7fdc03dce9f4b09d9ec"
     },
     {
       "bytes": 1804,
-      "name": "tillicum-final/run/run-config.json",
+      "name": "tillicum-complete/run/run-config.json",
       "sha256": "735c0a17321d2de9d093cfd40e5959155f3f93839611d4e80f1a0c8b6ba1e6b8"
     },
     {
-      "bytes": 2509,
-      "name": "tillicum-final/run/status.json",
-      "sha256": "485e5ac02e958e00464d8166e9d7acc9cf93beb4b81a52b8be30dab89084500a"
+      "bytes": 216,
+      "name": "tillicum-complete/run/status.json",
+      "sha256": "6463a440818fcfdfb59fbc591ae27e8a36c455358f7e7df7845e5fea1139b467"
+    },
+    {
+      "bytes": 17574,
+      "name": "tillicum-complete/setup/online-regret.patch",
+      "sha256": "fbf6ec2a8c3d026b358327659a7e8532ce97a8dcc09685ca2c0f7f8f3202306a"
+    },
+    {
+      "bytes": 422,
+      "name": "tillicum-complete/setup/online-regret.sha256",
+      "sha256": "07a819cffff2130be838508c35fddfb6c9ca7e270d85cc5b2bc97c458cd56869"
+    },
+    {
+      "bytes": 1645,
+      "name": "tillicum-complete/setup/pip-freeze-regret-run.txt",
+      "sha256": "ca90e8c7b322547d02bf7ef46b332674635e37f81c6dce5c244ec33628007f5e"
+    },
+    {
+      "bytes": 211,
+      "name": "tillicum-complete/setup/privacy-scan.txt",
+      "sha256": "61b18a7442b32b8ee520b01e3408d12558801a7c854fd29c9fe86e58feb01350"
+    },
+    {
+      "bytes": 473,
+      "name": "tillicum-complete/setup/privacy_scan.sh",
+      "sha256": "027b80a8a8f143e50d6d60ac3f1dafccd6cc309a0a90a124910a56fb50fbcb04"
+    },
+    {
+      "bytes": 25649,
+      "name": "tillicum-complete/setup/resume-candidate/resume_regret_gates.py",
+      "sha256": "85dcd79693b7aedc7c906aa3fc44a8eb1b52d699e990c0d8871c61bab56a113c"
+    },
+    {
+      "bytes": 22068,
+      "name": "tillicum-complete/setup/resume-candidate/resume_regret_run.sh",
+      "sha256": "9556105c93d5ee646ce482f64b406242dde6fd6fddbf27f71b469ce5fea787a6"
+    },
+    {
+      "bytes": 200,
+      "name": "tillicum-complete/setup/resume-locks-used/job-545539/attempt",
+      "sha256": "1592418316cde80fe3c31a0c9cde85d64384f459709d648fa50eaea940335e1c"
+    },
+    {
+      "bytes": 149,
+      "name": "tillicum-complete/setup/resume-locks-used/job-545655/attempt",
+      "sha256": "798ab2d91ba3f0605558e05b2fd7e5eaf80dd2e94ea887b7039e4488b77c4a43"
+    },
+    {
+      "bytes": 149,
+      "name": "tillicum-complete/setup/resume-locks-used/job-545788/attempt",
+      "sha256": "f9734629cf42b5666061041cc1c7def8884863636a23389ccaeda00d25a4421a"
+    },
+    {
+      "bytes": 4011,
+      "name": "tillicum-complete/setup/resume-regret-run.jsonl",
+      "sha256": "3f3ebb930ffc2b1044eca18b02c73eef4afb19a2ebd4d21be85b47c885868bdd"
+    },
+    {
+      "bytes": 149,
+      "name": "tillicum-complete/setup/resume-submit.lock/attempt",
+      "sha256": "57bbf1ea1dc42c3eb3719187bd9eb2cfd8b380f861added66c8e4ed21cd90564"
+    },
+    {
+      "bytes": 1420,
+      "name": "tillicum-complete/setup/start_upload_regret_run.sh",
+      "sha256": "676b31b4bc09b2c9fcad768b4e26646766a2502f5b23e6cd1e699c4570668791"
+    },
+    {
+      "bytes": 1805,
+      "name": "tillicum-complete/setup/submissions-regret-run.jsonl",
+      "sha256": "d733b5804c0ee6862ac2b375a1b6a68e2fe08d1554e7d4c59071031bade71191"
+    },
+    {
+      "bytes": 261,
+      "name": "tillicum-complete/setup/submit-regret-run-segment2.err",
+      "sha256": "1c12301feb8043d57758802a92587e979e1c4a6e323952a2776cc17025298df2"
+    },
+    {
+      "bytes": 261,
+      "name": "tillicum-complete/setup/submit-regret-run-segment3.err",
+      "sha256": "1c12301feb8043d57758802a92587e979e1c4a6e323952a2776cc17025298df2"
+    },
+    {
+      "bytes": 261,
+      "name": "tillicum-complete/setup/submit-regret-run-segment4.err",
+      "sha256": "1c12301feb8043d57758802a92587e979e1c4a6e323952a2776cc17025298df2"
+    },
+    {
+      "bytes": 261,
+      "name": "tillicum-complete/setup/submit-regret-run-segment5.err",
+      "sha256": "1c12301feb8043d57758802a92587e979e1c4a6e323952a2776cc17025298df2"
+    },
+    {
+      "bytes": 15780,
+      "name": "tillicum-complete/setup/upload-regret-run.log",
+      "sha256": "bbe9894e359d40fda07359fe13033e2b0baae9294de37e593fd12f640d9163ca"
+    },
+    {
+      "bytes": 31,
+      "name": "tillicum-complete/setup/upload-regret-run.state",
+      "sha256": "e472e6d16924bc0d32a4d7fbf36d98a543ce05e5199bfaabbc7c90b37656c5ee"
+    },
+    {
+      "bytes": 5510,
+      "name": "tillicum-complete/slurm/hyakusage.txt",
+      "sha256": "032104754def4b5e6db09f4c06ff76f604329d59630c04323f43c1723d3ad75f"
+    },
+    {
+      "bytes": 918,
+      "name": "tillicum-complete/slurm/sacct-536061.txt",
+      "sha256": "ca8a968163e3a7956dc76422d8b782f8001a8f5243af5f93158fff0e9285b25f"
+    },
+    {
+      "bytes": 2592,
+      "name": "tillicum-complete/slurm/sacct-resume.txt",
+      "sha256": "cf62cbc2f9d69866f5295676393212582aa113c54985c139eb71496a9da17b90"
+    },
+    {
+      "bytes": 1939,
+      "name": "tillicum-complete/slurm/scontrol-545655.txt",
+      "sha256": "ed6005a20336b4dd6159588b27a31bdb8f5846c6542436d16f601df136e91781"
+    },
+    {
+      "bytes": 1935,
+      "name": "tillicum-complete/slurm/scontrol-545788.txt",
+      "sha256": "cc7057d4a3a10ba845d994a8292f806d9c4a3e6f93dafe99bf00f5c00336a38c"
+    },
+    {
+      "bytes": 1916,
+      "name": "tillicum-complete/slurm/scontrol-545935.txt",
+      "sha256": "b4d809566f89560ff702aa4dfcd14f7d24acb9283d7b6eac1f9a9bc68d3a7a0e"
     },
     {
       "bytes": 628,
@@ -530,59 +1240,49 @@
       "sha256": "9ce497643be237283c6eaa8025a5a88834d9532ed32d99c82063e3da581ea89e"
     },
     {
-      "bytes": 17574,
-      "name": "tillicum-final/setup/online-regret.patch",
-      "sha256": "fbf6ec2a8c3d026b358327659a7e8532ce97a8dcc09685ca2c0f7f8f3202306a"
+      "bytes": 9,
+      "name": "tillicum-final/run/events.bytes",
+      "sha256": "1e9be6ad8a14ac39cda9cb823421317e5503adcb311e6c609d4f81b801fea20d"
     },
     {
-      "bytes": 422,
-      "name": "tillicum-final/setup/online-regret.sha256",
-      "sha256": "07a819cffff2130be838508c35fddfb6c9ca7e270d85cc5b2bc97c458cd56869"
+      "bytes": 42284595,
+      "name": "tillicum-final/run/events.jsonl",
+      "sha256": "02a4323f893c2a921ac3c3b9f5498fbf92693ce7da187a31080cb53df4637cc2"
     },
     {
-      "bytes": 1645,
-      "name": "tillicum-final/setup/pip-freeze-regret-run.txt",
-      "sha256": "ca90e8c7b322547d02bf7ef46b332674635e37f81c6dce5c244ec33628007f5e"
+      "bytes": 65,
+      "name": "tillicum-final/run/events.sha256",
+      "sha256": "adaa5299fb7aa0b6236cc3a47bdc6eb61cc2d9034786de4c8c9caff425b84baf"
     },
     {
-      "bytes": 211,
-      "name": "tillicum-final/setup/privacy-scan.txt",
-      "sha256": "61b18a7442b32b8ee520b01e3408d12558801a7c854fd29c9fe86e58feb01350"
+      "bytes": 4898,
+      "name": "tillicum-final/run/listing.txt",
+      "sha256": "90d21a86b184b78b1f96fcd76088632bfa13ee446d08aabf76af0895e5c7b30f"
     },
     {
-      "bytes": 473,
-      "name": "tillicum-final/setup/privacy_scan.sh",
-      "sha256": "027b80a8a8f143e50d6d60ac3f1dafccd6cc309a0a90a124910a56fb50fbcb04"
+      "bytes": 177571,
+      "name": "tillicum-final/run/milestones.json",
+      "sha256": "ca0e60bf7953282e388e00bee4206ebd2db6066e25ce0978658b09ed4c4806db"
     },
     {
-      "bytes": 1376,
-      "name": "tillicum-final/setup/resume-regret-run.jsonl",
-      "sha256": "d8d6cd68ee39ce0e8be6c25b68cbce1934a8cad84e9c5d82d4b53445e8d5e062"
+      "bytes": 91300,
+      "name": "tillicum-final/run/policy-snapshots.json",
+      "sha256": "d05329205a439fdb6e5f145e0dae3705ae658b90b22b5c8bfb9f4127bbc5284f"
     },
     {
-      "bytes": 1420,
-      "name": "tillicum-final/setup/start_upload_regret_run.sh",
-      "sha256": "676b31b4bc09b2c9fcad768b4e26646766a2502f5b23e6cd1e699c4570668791"
+      "bytes": 1804,
+      "name": "tillicum-final/run/run-config.json",
+      "sha256": "735c0a17321d2de9d093cfd40e5959155f3f93839611d4e80f1a0c8b6ba1e6b8"
     },
     {
-      "bytes": 263,
-      "name": "tillicum-final/setup/submissions-regret-run.jsonl",
-      "sha256": "4451129435b2986b9fd6f18f55e3438d7f3a40f680fdc8ca34891e9f81e55ad0"
+      "bytes": 2509,
+      "name": "tillicum-final/run/status.json",
+      "sha256": "485e5ac02e958e00464d8166e9d7acc9cf93beb4b81a52b8be30dab89084500a"
     },
     {
-      "bytes": 15712,
-      "name": "tillicum-final/setup/upload-regret-run.log",
-      "sha256": "a200829982285b9ba81357ab0ee191f2e35eecb1f496bc25dd5c03b644cf5ab6"
-    },
-    {
-      "bytes": 80,
-      "name": "tillicum-final/setup/upload-regret-run.state",
-      "sha256": "428b4e1f2bd8ebb15d1bcbe70b3fdde9ac1da2795a4b6d589d89e9c9cc8341db"
-    },
-    {
-      "bytes": 1624,
-      "name": "tillicum-rehearsal/sacct.txt",
-      "sha256": "d5f83af0c7c981b16d3f5cb1adc672c08eac0410ebeafbc5f4018280ebabd709"
+      "bytes": 5510,
+      "name": "tillicum-final/slurm/hyakusage.txt",
+      "sha256": "62ac0c3cbce7dd9910734ec001729e5cd51071860c3025a4007ac3455cbb0a03"
     },
     {
       "bytes": 1101,
@@ -590,14 +1290,9 @@
       "sha256": "d09fdb5ada893e2330cb05f569ebbc161dcb06f564f5a71c3f4cc58d53015841"
     },
     {
-      "bytes": 887,
-      "name": "tillicum-final/slurm/sacct-536061.txt",
-      "sha256": "582fafa554b6e0125cf1d9cb46cc6848d99fb7864519649c724d494ec9248386"
-    },
-    {
-      "bytes": 5510,
-      "name": "tillicum-final/slurm/hyakusage.txt",
-      "sha256": "62ac0c3cbce7dd9910734ec001729e5cd51071860c3025a4007ac3455cbb0a03"
+      "bytes": 1624,
+      "name": "tillicum-rehearsal/sacct.txt",
+      "sha256": "d5f83af0c7c981b16d3f5cb1adc672c08eac0410ebeafbc5f4018280ebabd709"
     },
     {
       "bytes": 1411,
@@ -606,7 +1301,7 @@
     }
   ],
   "milestones": {
-    "count": 22,
+    "count": 23,
     "planned": [
       100,
       250,
@@ -654,7 +1349,8 @@
       16000,
       17000,
       18000,
-      19000
+      19000,
+      20000
     ]
   },
   "packages": {
@@ -710,6 +1406,293 @@
       "run": "Uniform 20k"
     }
   },
+  "resume_records": [
+    {
+      "at": "2026-11-28T14:50:44",
+      "estimate_hours": 9.301,
+      "job": "",
+      "limit": "04:00:00",
+      "mode": "check",
+      "previous_job": "536061",
+      "qos": null,
+      "refused": 5,
+      "released_job": null,
+      "resume_from_update": null,
+      "state": null,
+      "stop_after": null,
+      "stopped_step": 12910
+    },
+    {
+      "at": "2026-11-28T15:13:28",
+      "estimate_hours": 8.909,
+      "job": "",
+      "limit": "04:00:00",
+      "mode": "check",
+      "previous_job": "536061",
+      "qos": null,
+      "refused": 5,
+      "released_job": null,
+      "resume_from_update": null,
+      "state": null,
+      "stop_after": null,
+      "stopped_step": 13202
+    },
+    {
+      "at": "2026-11-28T15:32:09",
+      "estimate_hours": 8.492,
+      "job": "",
+      "limit": "04:00:00",
+      "mode": "check",
+      "previous_job": "536061",
+      "qos": null,
+      "refused": 5,
+      "released_job": null,
+      "resume_from_update": null,
+      "state": null,
+      "stop_after": null,
+      "stopped_step": 13451
+    },
+    {
+      "at": "2026-11-28T18:55:35",
+      "estimate_hours": 4.452,
+      "job": "",
+      "limit": "04:00:00",
+      "mode": "check",
+      "previous_job": "536061",
+      "qos": null,
+      "refused": 5,
+      "released_job": null,
+      "resume_from_update": null,
+      "state": null,
+      "stop_after": null,
+      "stopped_step": 16270
+    },
+    {
+      "at": "2026-11-28T18:56:39",
+      "estimate_hours": 4.428,
+      "job": "",
+      "limit": "02:30:00",
+      "mode": "check",
+      "previous_job": "536061",
+      "qos": null,
+      "refused": 5,
+      "released_job": null,
+      "resume_from_update": null,
+      "state": null,
+      "stop_after": null,
+      "stopped_step": 16286
+    },
+    {
+      "at": "2026-11-28T18:56:41",
+      "estimate_hours": 4.427,
+      "job": "",
+      "limit": "02:00:00",
+      "mode": "check",
+      "previous_job": "536061",
+      "qos": null,
+      "refused": 5,
+      "released_job": null,
+      "resume_from_update": null,
+      "state": null,
+      "stop_after": null,
+      "stopped_step": 16287
+    },
+    {
+      "at": "2026-11-28T20:46:57",
+      "estimate_hours": 2.257,
+      "job": "",
+      "limit": "04:00:00",
+      "mode": "check",
+      "previous_job": "536061",
+      "qos": null,
+      "refused": 5,
+      "released_job": null,
+      "resume_from_update": null,
+      "state": null,
+      "stop_after": null,
+      "stopped_step": 17977
+    },
+    {
+      "at": "2026-11-28T20:46:59",
+      "estimate_hours": 2.255,
+      "job": "",
+      "limit": "02:00:00",
+      "mode": "check",
+      "previous_job": "536061",
+      "qos": null,
+      "refused": 5,
+      "released_job": null,
+      "resume_from_update": null,
+      "state": null,
+      "stop_after": null,
+      "stopped_step": 17978
+    },
+    {
+      "at": "2026-11-30T18:55:32",
+      "estimate_hours": 0.592,
+      "job": "",
+      "limit": "01:00:00",
+      "mode": "check",
+      "previous_job": "536061",
+      "qos": "debug",
+      "refused": 0,
+      "released_job": null,
+      "resume_from_update": 18000,
+      "state": "timeout",
+      "stop_after": 18500,
+      "stopped_step": 19187
+    },
+    {
+      "at": "2026-11-30T19:38:02",
+      "estimate_hours": 0.592,
+      "job": "545539",
+      "limit": "01:00:00",
+      "mode": "submit",
+      "previous_job": "536061",
+      "qos": "debug",
+      "refused": 0,
+      "released_job": null,
+      "resume_from_update": 18000,
+      "state": "timeout",
+      "stop_after": 18500,
+      "stopped_step": 19187
+    },
+    {
+      "at": "2026-11-30T20:13:52",
+      "estimate_hours": null,
+      "job": null,
+      "limit": null,
+      "mode": "release",
+      "previous_job": null,
+      "qos": null,
+      "refused": 0,
+      "released_job": "545539",
+      "resume_from_update": null,
+      "state": null,
+      "stop_after": null,
+      "stopped_step": null
+    },
+    {
+      "at": "2026-11-30T20:14:11",
+      "estimate_hours": 0.599,
+      "job": "",
+      "limit": "01:00:00",
+      "mode": "check",
+      "previous_job": "545539",
+      "qos": "debug",
+      "refused": 0,
+      "released_job": null,
+      "resume_from_update": 18500,
+      "state": "clean",
+      "stop_after": 19000,
+      "stopped_step": 18500
+    },
+    {
+      "at": "2026-11-30T20:14:41",
+      "estimate_hours": 0.599,
+      "job": "545655",
+      "limit": "01:00:00",
+      "mode": "submit",
+      "previous_job": "545539",
+      "qos": "debug",
+      "refused": 0,
+      "released_job": null,
+      "resume_from_update": 18500,
+      "state": "clean",
+      "stop_after": 19000,
+      "stopped_step": 18500
+    },
+    {
+      "at": "2026-11-30T20:50:37",
+      "estimate_hours": null,
+      "job": null,
+      "limit": null,
+      "mode": "release",
+      "previous_job": null,
+      "qos": null,
+      "refused": 0,
+      "released_job": "545655",
+      "resume_from_update": null,
+      "state": null,
+      "stop_after": null,
+      "stopped_step": null
+    },
+    {
+      "at": "2026-11-30T20:50:56",
+      "estimate_hours": 0.601,
+      "job": "",
+      "limit": "01:00:00",
+      "mode": "check",
+      "previous_job": "545655",
+      "qos": "debug",
+      "refused": 0,
+      "released_job": null,
+      "resume_from_update": 19000,
+      "state": "clean",
+      "stop_after": 19500,
+      "stopped_step": 19000
+    },
+    {
+      "at": "2026-11-30T20:51:21",
+      "estimate_hours": 0.601,
+      "job": "545788",
+      "limit": "01:00:00",
+      "mode": "submit",
+      "previous_job": "545655",
+      "qos": "debug",
+      "refused": 0,
+      "released_job": null,
+      "resume_from_update": 19000,
+      "state": "clean",
+      "stop_after": 19500,
+      "stopped_step": 19000
+    },
+    {
+      "at": "2026-11-30T21:26:20",
+      "estimate_hours": null,
+      "job": null,
+      "limit": null,
+      "mode": "release",
+      "previous_job": null,
+      "qos": null,
+      "refused": 0,
+      "released_job": "545788",
+      "resume_from_update": null,
+      "state": null,
+      "stop_after": null,
+      "stopped_step": null
+    },
+    {
+      "at": "2026-11-30T21:26:38",
+      "estimate_hours": 0.578,
+      "job": "",
+      "limit": "01:00:00",
+      "mode": "check",
+      "previous_job": "545788",
+      "qos": "debug",
+      "refused": 0,
+      "released_job": null,
+      "resume_from_update": 19500,
+      "state": "clean",
+      "stop_after": 20000,
+      "stopped_step": 19500
+    },
+    {
+      "at": "2026-11-30T21:27:07",
+      "estimate_hours": 0.578,
+      "job": "545935",
+      "limit": "01:00:00",
+      "mode": "submit",
+      "previous_job": "545788",
+      "qos": "debug",
+      "refused": 0,
+      "released_job": null,
+      "resume_from_update": 19500,
+      "state": "clean",
+      "stop_after": 20000,
+      "stopped_step": 19500
+    }
+  ],
   "run_config": {
     "action_seed": 43,
     "entropy": 0,
@@ -765,17 +1748,429 @@
     "trainer": "c4714e6e32dd9b8c8823f92717b3c25abea71fec9c9bcb14c390303b6cf597db",
     "weights_every": 500
   },
+  "segments": [
+    {
+      "batch": {
+        "end": "2026-11-28T22:01:48",
+        "exit": "0:9",
+        "state": "CANCELLED"
+      },
+      "cost_usd": 21.60725,
+      "elapsed_seconds": 86429,
+      "end_row": null,
+      "ended": "2026-11-28T22:01:17",
+      "exit": "0:0",
+      "first_update": 1,
+      "first_update_logged": "2026-11-27T22:03:07",
+      "gpu_hours": 24.008055555555554,
+      "heldout_checks": [
+        100,
+        250,
+        500,
+        1000,
+        2000,
+        3000,
+        4000,
+        5000,
+        6000,
+        7000,
+        8000,
+        9000,
+        10000,
+        11000,
+        12000,
+        13000,
+        14000,
+        15000,
+        16000,
+        17000,
+        18000,
+        19000
+      ],
+      "how_it_ended": "killed at its time limit",
+      "job": "536061",
+      "last_update": 19187,
+      "last_update_logged": "2026-11-28T22:01:22",
+      "log": "first pass (archived)",
+      "mean_step_seconds": 4.462134248365609,
+      "node": "g001",
+      "part": "The run, job 1 of 5: updates 1–19,187, killed at its time limit",
+      "partition": "gpu-h200",
+      "previous_job": null,
+      "qos": "normal",
+      "restart_saved": null,
+      "resumed_from_update": null,
+      "saves": [
+        500,
+        1000,
+        1500,
+        2000,
+        2500,
+        3000,
+        3500,
+        4000,
+        4500,
+        5000,
+        5500,
+        6000,
+        6500,
+        7000,
+        7500,
+        8000,
+        8500,
+        9000,
+        9500,
+        10000,
+        10500,
+        11000,
+        11500,
+        12000,
+        12500,
+        13000,
+        13500,
+        14000,
+        14500,
+        15000,
+        15500,
+        16000,
+        16500,
+        17000,
+        17500,
+        18000,
+        18500,
+        19000
+      ],
+      "seconds_from_last_row_to_batch_end": 25.371772,
+      "seconds_from_last_update_to_end_row": null,
+      "seconds_per_update": 4.497820610132388,
+      "seconds_per_update_all_in": 4.504560379423568,
+      "seconds_to_start_row": 32.86,
+      "segment": 1,
+      "start_row": {
+        "logged": "2026-11-27T22:01:20",
+        "step": 0
+      },
+      "start_up_seconds": 139.442002,
+      "started": "2026-11-27T22:00:48",
+      "state": "TIMEOUT",
+      "stop_after": null,
+      "stop_flag": null,
+      "stop_flag_from": "the submit record",
+      "submission": {
+        "clone": "anytok-online-regret (384350b + online-regret.patch)",
+        "job": "536061",
+        "last_logged_update": null,
+        "previous_job": null,
+        "qos": "normal",
+        "resume": false,
+        "resumed_from_update": null,
+        "segment": 1,
+        "state": null,
+        "stop_after": null,
+        "submitted_utc": "2026-11-28T05:47:25Z",
+        "time_limit": "24:00:00"
+      },
+      "submitted": "2026-11-27T21:47:25",
+      "time_limit": "1-00:00:00",
+      "updates": 19187,
+      "updates_in_completed_log": 18000
+    },
+    {
+      "batch": {
+        "end": "2026-11-30T20:12:34",
+        "exit": "0:0",
+        "state": "COMPLETED"
+      },
+      "cost_usd": 0.51775,
+      "elapsed_seconds": 2071,
+      "end_row": {
+        "logged": "2026-11-30T20:12:33",
+        "stage": "stopped",
+        "step": 18500
+      },
+      "ended": "2026-11-30T20:12:34",
+      "exit": "0:0",
+      "first_update": 18001,
+      "first_update_logged": "2026-11-30T19:41:12",
+      "gpu_hours": 0.5752777777777778,
+      "heldout_checks": [],
+      "how_it_ended": "stopped",
+      "job": "545539",
+      "last_update": 18500,
+      "last_update_logged": "2026-11-30T20:12:04",
+      "log": "completed run",
+      "mean_step_seconds": 3.7209039870626293,
+      "node": "g015",
+      "part": "The run, job 2 of 5: updates 18,001–18,500, from the full restart at 18,000",
+      "partition": "gpu-h200",
+      "previous_job": "536061",
+      "qos": "debug",
+      "restart_saved": 18500,
+      "resumed_from_update": 18000,
+      "saves": [
+        18500
+      ],
+      "seconds_from_last_row_to_batch_end": 0.935446,
+      "seconds_from_last_update_to_end_row": 28.417185,
+      "seconds_per_update": 3.7127038136272543,
+      "seconds_per_update_all_in": 4.142,
+      "seconds_to_start_row": 49.912,
+      "segment": 2,
+      "start_row": {
+        "logged": "2026-11-30T19:38:52",
+        "step": 18000
+      },
+      "start_up_seconds": 189.008166,
+      "started": "2026-11-30T19:38:03",
+      "state": "COMPLETED",
+      "stop_after": 18500,
+      "stop_flag": 18500,
+      "stop_flag_from": "the resume helper's rule",
+      "submission": {
+        "clone": "anytok-online-regret (384350b + online-regret.patch)",
+        "job": "545539",
+        "last_logged_update": 19187,
+        "previous_job": "536061",
+        "qos": "debug",
+        "resume": true,
+        "resumed_from_update": 18000,
+        "segment": 2,
+        "state": "timeout",
+        "stop_after": 18500,
+        "submitted_utc": "2026-12-01T03:38:02Z",
+        "time_limit": "01:00:00"
+      },
+      "submitted": "2026-11-30T19:38:02",
+      "time_limit": "01:00:00",
+      "updates": 500,
+      "updates_in_completed_log": 500
+    },
+    {
+      "batch": {
+        "end": "2026-11-30T20:49:23",
+        "exit": "0:0",
+        "state": "COMPLETED"
+      },
+      "cost_usd": 0.518,
+      "elapsed_seconds": 2072,
+      "end_row": {
+        "logged": "2026-11-30T20:49:22",
+        "stage": "stopped",
+        "step": 19000
+      },
+      "ended": "2026-11-30T20:49:23",
+      "exit": "0:0",
+      "first_update": 18501,
+      "first_update_logged": "2026-11-30T20:17:54",
+      "gpu_hours": 0.5755555555555556,
+      "heldout_checks": [
+        19000
+      ],
+      "how_it_ended": "stopped",
+      "job": "545655",
+      "last_update": 19000,
+      "last_update_logged": "2026-11-30T20:48:54",
+      "log": "completed run",
+      "mean_step_seconds": 3.727598345846869,
+      "node": "g015",
+      "part": "The run, job 3 of 5: updates 18,501–19,000, from the full restart at 18,500",
+      "partition": "gpu-h200",
+      "previous_job": "545539",
+      "qos": "debug",
+      "restart_saved": 19000,
+      "resumed_from_update": 18500,
+      "saves": [
+        19000
+      ],
+      "seconds_from_last_row_to_batch_end": 0.598635,
+      "seconds_from_last_update_to_end_row": 28.13561,
+      "seconds_per_update": 3.727659907815631,
+      "seconds_per_update_all_in": 4.144,
+      "seconds_to_start_row": 47.097,
+      "segment": 3,
+      "start_row": {
+        "logged": "2026-11-30T20:15:38",
+        "step": 18500
+      },
+      "start_up_seconds": 183.163461,
+      "started": "2026-11-30T20:14:51",
+      "state": "COMPLETED",
+      "stop_after": 19000,
+      "stop_flag": 19000,
+      "stop_flag_from": "SubmitLine",
+      "submission": {
+        "clone": "anytok-online-regret (384350b + online-regret.patch)",
+        "job": "545655",
+        "last_logged_update": 18500,
+        "previous_job": "545539",
+        "qos": "debug",
+        "resume": true,
+        "resumed_from_update": 18500,
+        "segment": 3,
+        "state": "clean",
+        "stop_after": 19000,
+        "submitted_utc": "2026-12-01T04:14:41Z",
+        "time_limit": "01:00:00"
+      },
+      "submitted": "2026-11-30T20:14:41",
+      "time_limit": "01:00:00",
+      "updates": 500,
+      "updates_in_completed_log": 500
+    },
+    {
+      "batch": {
+        "end": "2026-11-30T21:24:43",
+        "exit": "0:0",
+        "state": "COMPLETED"
+      },
+      "cost_usd": 0.50025,
+      "elapsed_seconds": 2001,
+      "end_row": {
+        "logged": "2026-11-30T21:24:42",
+        "stage": "stopped",
+        "step": 19500
+      },
+      "ended": "2026-11-30T21:24:43",
+      "exit": "0:0",
+      "first_update": 19001,
+      "first_update_logged": "2026-11-30T20:54:37",
+      "gpu_hours": 0.5558333333333333,
+      "heldout_checks": [],
+      "how_it_ended": "stopped",
+      "job": "545788",
+      "last_update": 19500,
+      "last_update_logged": "2026-11-30T21:24:15",
+      "log": "completed run",
+      "mean_step_seconds": 3.570822587914765,
+      "node": "g012",
+      "part": "The run, job 4 of 5: updates 19,001–19,500, from the full restart at 19,000",
+      "partition": "gpu-h200",
+      "previous_job": "545655",
+      "qos": "debug",
+      "restart_saved": 19500,
+      "resumed_from_update": 19000,
+      "saves": [
+        19500
+      ],
+      "seconds_from_last_row_to_batch_end": 0.602535,
+      "seconds_from_last_update_to_end_row": 27.090402,
+      "seconds_per_update": 3.5622913406813628,
+      "seconds_per_update_all_in": 4.002,
+      "seconds_to_start_row": 53.152,
+      "segment": 4,
+      "start_row": {
+        "logged": "2026-11-30T20:52:15",
+        "step": 19000
+      },
+      "start_up_seconds": 195.723684,
+      "started": "2026-11-30T20:51:22",
+      "state": "COMPLETED",
+      "stop_after": 19500,
+      "stop_flag": 19500,
+      "stop_flag_from": "SubmitLine",
+      "submission": {
+        "clone": "anytok-online-regret (384350b + online-regret.patch)",
+        "job": "545788",
+        "last_logged_update": 19000,
+        "previous_job": "545655",
+        "qos": "debug",
+        "resume": true,
+        "resumed_from_update": 19000,
+        "segment": 4,
+        "state": "clean",
+        "stop_after": 19500,
+        "submitted_utc": "2026-12-01T04:51:21Z",
+        "time_limit": "01:00:00"
+      },
+      "submitted": "2026-11-30T20:51:21",
+      "time_limit": "01:00:00",
+      "updates": 500,
+      "updates_in_completed_log": 500
+    },
+    {
+      "batch": {
+        "end": "2026-11-30T22:00:01",
+        "exit": "0:0",
+        "state": "COMPLETED"
+      },
+      "cost_usd": 0.49324999999999997,
+      "elapsed_seconds": 1973,
+      "end_row": {
+        "logged": "2026-11-30T22:00:00",
+        "stage": "complete",
+        "step": 20000
+      },
+      "ended": "2026-11-30T22:00:01",
+      "exit": "0:0",
+      "first_update": 19501,
+      "first_update_logged": "2026-11-30T21:30:20",
+      "gpu_hours": 0.5480555555555555,
+      "heldout_checks": [
+        20000
+      ],
+      "how_it_ended": "complete",
+      "job": "545935",
+      "last_update": 20000,
+      "last_update_logged": "2026-11-30T21:59:31",
+      "log": "completed run",
+      "mean_step_seconds": 3.5100097668771633,
+      "node": "g015",
+      "part": "The run, job 5 of 5: updates 19,501–20,000, from the full restart at 19,500, complete",
+      "partition": "gpu-h200",
+      "previous_job": "545788",
+      "qos": "debug",
+      "restart_saved": 20000,
+      "resumed_from_update": 19500,
+      "saves": [
+        20000
+      ],
+      "seconds_from_last_row_to_batch_end": 0.940236,
+      "seconds_from_last_update_to_end_row": 28.816848,
+      "seconds_per_update": 3.508839382765531,
+      "seconds_per_update_all_in": 3.946,
+      "seconds_to_start_row": 48.672,
+      "segment": 5,
+      "start_row": {
+        "logged": "2026-11-30T21:27:56",
+        "step": 19500
+      },
+      "start_up_seconds": 192.332064,
+      "started": "2026-11-30T21:27:08",
+      "state": "COMPLETED",
+      "stop_after": 20000,
+      "stop_flag": null,
+      "stop_flag_from": "SubmitLine",
+      "submission": {
+        "clone": "anytok-online-regret (384350b + online-regret.patch)",
+        "job": "545935",
+        "last_logged_update": 19500,
+        "previous_job": "545788",
+        "qos": "debug",
+        "resume": true,
+        "resumed_from_update": 19500,
+        "segment": 5,
+        "state": "clean",
+        "stop_after": 20000,
+        "submitted_utc": "2026-12-01T05:27:07Z",
+        "time_limit": "01:00:00"
+      },
+      "submitted": "2026-11-30T21:27:07",
+      "time_limit": "01:00:00",
+      "updates": 500,
+      "updates_in_completed_log": 500
+    }
+  ],
   "train_checks": {
     "advantage": {
-      "final_baseline": 0.06637423004917843,
+      "final_baseline": 0.06770089034647644,
       "max_abs_difference": 0.0
     },
     "bpb_equals_nats_over_scored_bytes": true,
     "first": 1,
-    "last": 19187,
+    "last": 20000,
     "maximum_positions": 128,
     "rejected_draws": 86,
-    "updates": 19187,
+    "updates": 20000,
     "valid_examples": 128
   }
 }

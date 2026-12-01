@@ -1,104 +1,112 @@
 {
   "files": {
     "README.md": {
-      "bytes": 38851,
-      "sha256": "f800f52252d60ce16272813e49802a126702ae23b54430b4b46365e0549333a2"
+      "bytes": 57560,
+      "sha256": "3aea9de1dd9a959e0ed593e346e8135fa555b9f274c2cf734961c8838b9b7aaf"
     },
     "analysis.json": {
-      "bytes": 284797,
-      "sha256": "7168f2c71fa9aef72c4e458520f257f980c06e7f4a6d66eacb0ae240bcd67433"
+      "bytes": 365429,
+      "sha256": "d44fc5f9336a82009195f3103aacdaecde4356ccea845acac9e4196d49a36c96"
     },
     "blocks.csv": {
-      "bytes": 6988,
-      "sha256": "deeca0925db2f7ef2f51a256994eda5be5bd4a3f03f27228038a32e80f672c62"
+      "bytes": 7163,
+      "sha256": "0b142387897ad4b956216ec8972651b69d41b858d058f3a7843ad3a148bcfcb8"
     },
     "data/checkpoints.csv": {
-      "bytes": 6862,
-      "sha256": "50cd0ef0aaee63f8e8273b12cb21ed6f3637409555e280107ac7d96cc727a931"
+      "bytes": 7508,
+      "sha256": "3eae0e641f4e00c0011771ca9e7c97c17dc287e431ad9d8be399db2c79901007"
+    },
+    "data/first_pass.json": {
+      "bytes": 21774,
+      "sha256": "f36458cea857cd6bffd5e12adb38e8ac303214aa5b1325632db092a4428ae5be"
+    },
+    "data/first_pass_updates.csv.gz": {
+      "bytes": 86564,
+      "sha256": "e378edc85fdeaba1d39b3f7cacdf5dfbc39b4db0cc9615a0f0782ff426aec2a8"
     },
     "data/jobs.json": {
-      "bytes": 5026,
-      "sha256": "bb524e9dd248c61e41c668e9a06dc0fa29586e601f6aa08b76db40bd15bb15dd"
+      "bytes": 9032,
+      "sha256": "ed81e6739528ac2464aceebfa5584a5b74a93ce035bb70dac2a80deef8e34a3c"
     },
     "data/milestones.json": {
-      "bytes": 44681,
-      "sha256": "9f46115aba636665c01178ed1c20a8e746749ae4f9e59eab4855f6ffdfb9ec9c"
+      "bytes": 46596,
+      "sha256": "73c91a1f23800c1bdc787f283a902827f0419cec870e50c5f730daaf9ac12ac9"
     },
     "data/pilot.json": {
       "bytes": 925,
       "sha256": "6119bc84efcb7de492787fbd4f27b1f4012352ed713aea94264a910c7d0fb0f7"
     },
     "data/policy.json": {
-      "bytes": 111266,
-      "sha256": "c88b680612f70b0fc102f3b8495fa813ef8b5356be1c2203ff5aa325d717857a"
+      "bytes": 114298,
+      "sha256": "bba5760b69a18dc96ed7b934ac8346675351deb9f62674b6eb92f602420a79ce"
     },
     "data/receipts.json": {
-      "bytes": 15254,
-      "sha256": "dc7108366df97fca43a103dbde754dd4c773fcfa02dea8147118c2269cefbf97"
+      "bytes": 30012,
+      "sha256": "0f2ab6d5b0400e3abd0585c1bab1c79790d531769810fedaf2583bdb5dbe8aa1"
     },
     "data/rejected.json": {
       "bytes": 35893,
       "sha256": "d61deca5b7751961ced3257c4f85c0dda0a7de90146b0a400b94c79da2949761"
     },
     "data/source.json": {
-      "bytes": 25210,
-      "sha256": "12236691102d41591cc790a58a060866e6f6570c47b6ed7fff831a436c074b5b"
+      "bytes": 67772,
+      "sha256": "e00021271232e783ecbda70f3c0cb5bfd565587a776bf1fce44152d60ab67a69"
     },
     "data/updates.csv.gz": {
-      "bytes": 2135297,
-      "sha256": "a29083ef97a16e40d7a14070a68abd5642721b75fa35e97ed0e360a94b15ae2f"
+      "bytes": 2193731,
+      "sha256": "e6468c51ab97e8416ff9384d70df94faff6b8b62575b702e735d655a53311748"
     },
     "heldout_checks.pdf": {
-      "bytes": 18846,
-      "sha256": "9dfde16f290cdfad6c95a10da4cb8c49d0622ab638df16afcaaf8f45e35a243c"
+      "bytes": 19771,
+      "sha256": "876ff7e4daede1a04de0a6606e09faafa9ab0b33a0eba632cacf6d470c6682c2"
     },
     "heldout_checks.png": {
-      "bytes": 146088,
-      "sha256": "d2d352bc56e6656955af6355030b9d10b076ed8b5c82937a70cdfcf8df5483e6"
+      "bytes": 158800,
+      "sha256": "50b3778e52e78e3cdc4cf7059cce0f991c430063888570e3e8048538e76f98fc"
     },
     "kinds.csv": {
-      "bytes": 8569,
-      "sha256": "fbb3cfeeb2cae955114f53f57cf06984f65ec3080f8c0473689dcedfce4ce1a8"
+      "bytes": 8572,
+      "sha256": "db083afc9ec7ccfdb694789a196626a8f6e09d9fc5810cd767d44b20c8ec0e73"
     },
     "milestones.csv": {
-      "bytes": 3727,
-      "sha256": "1dcef8ac247a44b51dda4ec9f74d3a944b857fe3d3a713b33764c0fbaab08398"
+      "bytes": 3889,
+      "sha256": "23ba834186296975e3f6e4c8d6e9d8443a26523411fb328f8d978dfaf0746fac"
     },
     "policy.csv": {
-      "bytes": 5714,
-      "sha256": "a6fbd22d7d3b2415706a725a6c542f0e276ad73bc95fc0acc56e21460fd3d705"
+      "bytes": 6000,
+      "sha256": "d651b74ecfebe0f4f2c778fd6725c444d1a493ec6938850d4509a0a74374dcd5"
     },
     "policy_probabilities.pdf": {
-      "bytes": 21549,
-      "sha256": "cccf9678af395672609a26146b42f830c810467edc0b0c7b65f33af12da18713"
+      "bytes": 21603,
+      "sha256": "d08dcfddaab86900dabf1cea371678353a753207d17aa79fafa4e2d475e8bdbd"
     },
     "policy_probabilities.png": {
-      "bytes": 199603,
-      "sha256": "6970da11ca67049e3f10402044fc651ce49566afb39bfba5322e09a87f981838"
+      "bytes": 200298,
+      "sha256": "e50297c40120900b385fd9346b55168fc61218e76775621bdcb4c7ef90d7590b"
     },
     "proposals_by_kind.pdf": {
-      "bytes": 18207,
-      "sha256": "de402088118c7a88e6695a7599fe383542f72598f3f759df09d9bbf627f65cae"
+      "bytes": 18095,
+      "sha256": "2028ee647af03aa7c0a54c492807456b37c91d50f6ee0b78a1d177082432e31a"
     },
     "proposals_by_kind.png": {
-      "bytes": 198509,
-      "sha256": "04c4abeb1ce6e469e8d437f0e7b7358e3d6003af8eb071725b195d77f6fa102e"
+      "bytes": 200064,
+      "sha256": "d1e584d6b689fe467e37a4d33d171d06428997c10e55895bf2071cc5e97b4175"
     },
     "regret_every_update.pdf": {
-      "bytes": 311669,
-      "sha256": "583c50da8887ed5f9884d2197db25c750c4d4a17320f570b5f87f4a31333d0ae"
+      "bytes": 323527,
+      "sha256": "537056e6d2152c99518d90bac9f33b7da2b1f6d3e7b336eccdcb0156b99db335"
     },
     "regret_every_update.png": {
-      "bytes": 421568,
-      "sha256": "3e3f9f6289fc96cde897e24b03ce87683218fdce3791c314b5dadb0b890f4477"
+      "bytes": 433917,
+      "sha256": "7995ea8c21727c605c5958e137ed0797a5a6fd7d30d6641cce1da0eaa2e6298b"
     },
     "regret_per_byte_and_per_example.pdf": {
-      "bytes": 20048,
-      "sha256": "df6ec3600a81c52aed1869e7df3189f0c8f104862ced56afa0ed04bbc0444bfd"
+      "bytes": 19929,
+      "sha256": "991c605b753945422c2c0d5f7c42d9910dc51e5470de08d790923e8d10644795"
     },
     "regret_per_byte_and_per_example.png": {
-      "bytes": 174457,
-      "sha256": "c6b7199fcac2b11b225c80e5fd1bee7331c66d18f9bed037a6613fe6edd5ae6b"
+      "bytes": 171773,
+      "sha256": "18fb7014a5cd3e89720a5004466129ffe3f6fb3edf595166b2d0d73f080b6a33"
     }
   }
 }

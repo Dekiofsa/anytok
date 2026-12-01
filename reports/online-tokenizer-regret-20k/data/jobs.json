@@ -1,6 +1,28 @@
 {
   "hyakusage": {
+    "billable_gpu_hours": 27.19,
+    "budget": {
+      "budget_usd": 250.0,
+      "end": "2027-04-19",
+      "type": "total",
+      "used_usd": 107.66
+    },
+    "cost_usd": 24.47,
+    "excess_cpu_hours": 0.0,
+    "jobs": 11,
+    "period": [
+      "2026-11-26",
+      "2026-11-30"
+    ]
+  },
+  "hyakusage_before_resume": {
     "billable_gpu_hours": 24.93,
+    "budget": {
+      "budget_usd": 250.0,
+      "end": "2027-04-19",
+      "type": "total",
+      "used_usd": 105.63
+    },
     "cost_usd": 22.44,
     "excess_cpu_hours": 0.0,
     "jobs": 7,
@@ -181,19 +203,151 @@
       "job": "536061",
       "name": "anytok-online-regret",
       "node": "g001",
-      "part": "The run (updates 1-19,187 of 20,000)",
+      "part": "The run, job 1 of 5: updates 1–19,187, killed at its time limit",
       "partition": "gpu-h200",
       "qos": "normal",
+      "run_job": 1,
       "start": "2026-11-27T22:00:48",
       "state": "TIMEOUT",
       "submit": "2026-11-27T21:47:25",
       "timelimit": "1-00:00:00"
+    },
+    {
+      "allocation": {
+        "cpu": "4",
+        "gres/gpu:h200": "1",
+        "mem": "120G"
+      },
+      "batch": {
+        "end": "2026-11-30T20:12:34",
+        "exit": "0:0",
+        "state": "COMPLETED"
+      },
+      "cost_usd": 0.51775,
+      "elapsed": "00:34:31",
+      "elapsed_seconds": 2071,
+      "end": "2026-11-30T20:12:34",
+      "exit": "0:0",
+      "gpu_hours": 0.5752777777777778,
+      "gpus": 1,
+      "job": "545539",
+      "name": "anytok-online-regret",
+      "node": "g015",
+      "part": "The run, job 2 of 5: updates 18,001–18,500, from the full restart at 18,000",
+      "partition": "gpu-h200",
+      "qos": "debug",
+      "run_job": 2,
+      "start": "2026-11-30T19:38:03",
+      "state": "COMPLETED",
+      "submit": "2026-11-30T19:38:02",
+      "timelimit": "01:00:00"
+    },
+    {
+      "allocation": {
+        "cpu": "4",
+        "gres/gpu:h200": "1",
+        "mem": "120G"
+      },
+      "batch": {
+        "end": "2026-11-30T20:49:23",
+        "exit": "0:0",
+        "state": "COMPLETED"
+      },
+      "cost_usd": 0.518,
+      "elapsed": "00:34:32",
+      "elapsed_seconds": 2072,
+      "end": "2026-11-30T20:49:23",
+      "exit": "0:0",
+      "gpu_hours": 0.5755555555555556,
+      "gpus": 1,
+      "job": "545655",
+      "name": "anytok-online-regret",
+      "node": "g015",
+      "part": "The run, job 3 of 5: updates 18,501–19,000, from the full restart at 18,500",
+      "partition": "gpu-h200",
+      "qos": "debug",
+      "run_job": 3,
+      "start": "2026-11-30T20:14:51",
+      "state": "COMPLETED",
+      "submit": "2026-11-30T20:14:41",
+      "timelimit": "01:00:00"
+    },
+    {
+      "allocation": {
+        "cpu": "4",
+        "gres/gpu:h200": "1",
+        "mem": "120G"
+      },
+      "batch": {
+        "end": "2026-11-30T21:24:43",
+        "exit": "0:0",
+        "state": "COMPLETED"
+      },
+      "cost_usd": 0.50025,
+      "elapsed": "00:33:21",
+      "elapsed_seconds": 2001,
+      "end": "2026-11-30T21:24:43",
+      "exit": "0:0",
+      "gpu_hours": 0.5558333333333333,
+      "gpus": 1,
+      "job": "545788",
+      "name": "anytok-online-regret",
+      "node": "g012",
+      "part": "The run, job 4 of 5: updates 19,001–19,500, from the full restart at 19,000",
+      "partition": "gpu-h200",
+      "qos": "debug",
+      "run_job": 4,
+      "start": "2026-11-30T20:51:22",
+      "state": "COMPLETED",
+      "submit": "2026-11-30T20:51:21",
+      "timelimit": "01:00:00"
+    },
+    {
+      "allocation": {
+        "cpu": "4",
+        "gres/gpu:h200": "1",
+        "mem": "120G"
+      },
+      "batch": {
+        "end": "2026-11-30T22:00:01",
+        "exit": "0:0",
+        "state": "COMPLETED"
+      },
+      "cost_usd": 0.49324999999999997,
+      "elapsed": "00:32:53",
+      "elapsed_seconds": 1973,
+      "end": "2026-11-30T22:00:01",
+      "exit": "0:0",
+      "gpu_hours": 0.5480555555555555,
+      "gpus": 1,
+      "job": "545935",
+      "name": "anytok-online-regret",
+      "node": "g015",
+      "part": "The run, job 5 of 5: updates 19,501–20,000, from the full restart at 19,500, complete",
+      "partition": "gpu-h200",
+      "qos": "debug",
+      "run_job": 5,
+      "start": "2026-11-30T21:27:08",
+      "state": "COMPLETED",
+      "submit": "2026-11-30T21:27:07",
+      "timelimit": "01:00:00"
     }
   ],
+  "resume_total": {
+    "cost_usd": 2.02925,
+    "gpu_hours": 2.254722222222222,
+    "jobs": 4
+  },
+  "run_total": {
+    "cost_usd": 23.6365,
+    "gpu_hours": 26.262777777777778,
+    "jobs": 5
+  },
   "source": "sacct -P (job rows; batch step for the end state)",
   "total": {
-    "cost_usd": 22.441,
-    "gpu_hours": 24.93444444444444
+    "cost_usd": 24.47025,
+    "gpu_hours": 27.189166666666665,
+    "jobs": 11
   },
   "usd_per_gpu_hour": 0.9,
   "utc_offset_hours": -8

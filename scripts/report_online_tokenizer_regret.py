@@ -6,7 +6,12 @@ Reads reports/online-tokenizer-regret-20k/data/ (written by scripts/extract_onli
 next to it, README.md, analysis.json (every number the README quotes), blocks.csv, kinds.csv, policy.csv,
 milestones.csv, five figures as PNG and PDF, and manifest.json (bytes and SHA-256 of every file). It uses no network
 and no clock, so two runs give the same bytes. --check builds into a temporary folder and compares every file with
-the report folder instead of writing.
+the report folder instead of writing. Wherever the README states a finding, a check raises if data/ stops supporting it.
+
+The run was finished in five jobs: the first was killed at its time limit, and four more resumed from its full restart
+at update 18,000. The analysis uses the completed run's log (updates.csv.gz). The first job's own updates after that
+restart (first_pass_updates.csv.gz, first_pass.json) are used only where the README says so: how the first job ended,
+and the comparison of the two passes over the updates trained twice.
 
 Definitions. The kind of a proposal: if web is the only domain with a share above zero and its largest language share
 is at least 0.9, the kind is web-<language>; web only otherwise is web-mixed; exactly one other domain is one-other;
@@ -42,10 +47,20 @@ EXAMPLES = 128
 LN2 = math.log(2)
 PLANNED = 20000
 WINDOW = 200                              # moving average of the every-update figure
-LATE = (18001, 19000)                     # the last full 1,000 updates
-LATE2 = (17001, 19000)                    # the last full 2,000 updates
+LATE = (19001, 20000)                     # the last 1,000 updates of the completed run
+LATE2 = (18001, 20000)                    # the last 2,000 updates of the completed run
 EARLY = (8001, 10000)                     # the decomposition's starting window
 BRIEF_LATE = (16001, 17000)               # the last 1,000 updates when the run was first analysed
+PASS_BLOCK = 500                          # block size of the comparison of the two passes
+CLOSE_VOCAB = 1500                        # two vocabulary draws this close count as lined up
+LAG = 3                                   # ... at the same update or up to this many updates apart
+STRETCH = 5                               # ... in a stretch of at least this many updates at one offset
+FAR = (50, 200)                           # offsets of first-pass updates that stand in for unrelated draws
+SCORED_TOTALS = ('scored_bytes', 'scored_tokens', 'total_prefix_bytes')   # how much of an update's batch is scored
+# The two reasons for which the launcher rejects a draw and draws again (run_online_tokenizer_training.py, propose()):
+# a text source holds fewer bytes than the draw asks of it, or there are too few distinct pieces for the request.
+REJECTION_MARKERS = ('bytes; this corpus provides', 'distinct eligible pieces for this request')
+FEW = 20                                  # a block of a kind with fewer proposals is quoted with its count, not as a trend
 RECORD_FILES = ('events.jsonl', 'milestones.json', 'run-config.json', 'status.json')
 EVENT_NAMES = dict(one_domain='one-domain', web_only='web-only', web_only_ar='web-only, Arabic-only', regex='regex')
 FIGURES = dict(updates='regret_every_update', per_byte='regret_per_byte_and_per_example', proposals='proposals_by_kind',
@@ -230,12 +245,29 @@ def events_of(draw):
                 regex=draw['pretokenizer'] == 'regex')
 
 
-def replay(updates, rejected, snapshots, block=1000):
-    """Replay PolicyState.observe from zero parameters: loss = -advantage x the summed log-probability of every draw
-    of the update (rejected ones included), one Adam step. Returns the largest difference from each saved snapshot,
-    the final parameters and, per block of updates, the drawn outcomes against the probabilities that predict them."""
-    params = zero_parameters()
-    optimizer = Adam(params)
+def copy_state(optimizer):
+    """The parameters and Adam state, copied, so that a replay can go on from them along another log."""
+    return dict(params={name: value.copy() for name, value in optimizer.params.items()},
+                adam={name: dict(step=state['step'], m=state['m'].copy(), v=state['v'].copy())
+                      for name, state in optimizer.state.items()})
+
+
+def replay(updates, rejected, snapshots, block=1000, start=None, keep=None):
+    """Replay PolicyState.observe from zero parameters (or from `start`, a state copy_state made): loss = -advantage x
+    the summed log-probability of every draw of the update (rejected ones included), one Adam step. Returns the
+    largest difference from each saved snapshot, the final parameters, the state after update `keep` and, per block
+    of updates, the drawn outcomes against the probabilities that predict them."""
+    if start is None:
+        params = zero_parameters()
+        optimizer = Adam(params)
+    else:
+        start = {'params': {name: value.copy() for name, value in start['params'].items()},
+                 'adam': {name: dict(state, m=state['m'].copy(), v=state['v'].copy())
+                          for name, state in start['adam'].items()}}
+        params = start['params']
+        optimizer = Adam(params)
+        optimizer.state = start['adam']
+    kept = None
     extra = {}
     for item in rejected:
         extra.setdefault(item['step'], []).append(item['draw'])
@@ -245,7 +277,7 @@ def replay(updates, rejected, snapshots, block=1000):
         cache, score = {}, {}
         moments = vocab_moments(params['vocab_preferences'])
         split = softmax(params['split_logits'])
-        if (row['step'] - 1) % block == 0:
+        if not checks or (row['step'] - 1) % block == 0:
             checks.append(dict(first=row['step'], last=row['step'], draws=0,
                                **{f'{key}_{part}': 0. for key in ('one_domain', 'web_only', 'web_only_ar', 'regex')
                                   for part in ('expected', 'observed', 'variance')}))
@@ -266,12 +298,14 @@ def replay(updates, rejected, snapshots, block=1000):
         if key in snapshots:
             differences[row['step']] = max(float(np.max(np.abs(params[name] - np.array(snapshots[key][name]))))
                                            for name in PARAMETERS)
+        if row['step'] == keep:
+            kept = copy_state(optimizer)
     for tally in checks:
         for key in ('one_domain', 'web_only', 'web_only_ar', 'regex'):
             spread = math.sqrt(tally.pop(f'{key}_variance'))
             tally[f'{key}_z'] = (tally[f'{key}_observed'] - tally[f'{key}_expected']) / spread if spread else 0.
     return dict(differences=differences, params={name: value.tolist() for name, value in params.items()},
-                adam_steps={name: state['step'] for name, state in optimizer.state.items()}, checks=checks)
+                adam_steps={name: state['step'] for name, state in optimizer.state.items()}, checks=checks, kept=kept)
 
 
 def proposal_check(checks, least=CONSTANTS['normal_least_expected']):
@@ -301,7 +335,8 @@ INTEGERS = {'step', 'vocab_size', 'scored_bytes', 'scored_tokens', 'total_prefix
             'rejected_examples', 'truncated_forms', 'rejected_draws'}
 
 
-def read_updates(path):
+def read_updates(path, first=1):
+    """The rows of an updates CSV, which must hold updates first, first + 1, ... once each and in order."""
     with gzip.open(path, 'rt', newline='') as stream:
         rows = []
         for raw in csv.DictReader(stream):
@@ -311,8 +346,8 @@ def read_updates(path):
             row['web'] = [row.pop(f'web_{name}') for name in LANGUAGES]
             row['wiki'] = [row.pop(f'wiki_{name}') for name in LANGUAGES]
             rows.append(enrich(row))
-    if [row['step'] for row in rows] != list(range(1, len(rows) + 1)):
-        raise ValueError('The updates are not 1..N once each and in order')
+    if [row['step'] for row in rows] != list(range(first, first + len(rows))):
+        raise ValueError(f'The updates are not {first}..N once each and in order')
     return rows
 
 
@@ -336,9 +371,9 @@ def enrich(row):
     return row
 
 
-def read_draws(path):
+def draws_of(items):
     out = []
-    for item in json.loads(path.read_text()):
+    for item in items:
         settings, languages = item['settings'], item['settings']['language_mix']
         out.append(dict(step=item['step'], reason=item['reason'], draw=dict(
             domains=[settings['mixture'].get(name) for name in DOMAINS],
@@ -348,14 +383,34 @@ def read_draws(path):
     return out
 
 
+def rejection_counts(rejected):
+    """How many draws were rejected for each of the launcher's two reasons (too few bytes in a text source, too few
+    distinct pieces). The README names those two, so a draw rejected for another reason is refused."""
+    reasons = [next((index for index, marker in enumerate(REJECTION_MARKERS) if marker in item['reason']), None)
+               for item in rejected]
+    if None in reasons:
+        raise ValueError('A rejected draw has a reason the README does not name')
+    return reasons.count(0), reasons.count(1)
+
+
+def read_draws(path):
+    return draws_of(json.loads(path.read_text()))
+
+
 def load(data):
+    """data/ as the extract wrote it. The completed run's updates are 'updates'; the first job's updates after the
+    restart it was resumed from, which the completed run trained again, are 'first_tail', with the rest of what is
+    known of them in 'first_pass'."""
     read = lambda name: json.loads((data / name).read_text())
     with (data / 'checkpoints.csv').open(newline='') as stream:
         checkpoints = [dict(row, step=int(row['step']), files=int(row['files']), bytes=int(row['bytes']))
                        for row in csv.DictReader(stream)]
+    first_pass = read('first_pass.json')
     return dict(updates=read_updates(data / 'updates.csv.gz'), rejected=read_draws(data / 'rejected.json'),
                 milestones=read('milestones.json'), policy=read('policy.json'), checkpoints=checkpoints,
-                receipts=read('receipts.json'), jobs=read('jobs.json'), pilot=read('pilot.json'), source=read('source.json'))
+                receipts=read('receipts.json'), jobs=read('jobs.json'), pilot=read('pilot.json'), source=read('source.json'),
+                first_pass=first_pass, first_rejected=draws_of(first_pass['rejected']),
+                first_tail=read_updates(data / 'first_pass_updates.csv.gz', first_pass['tail']['first_update']))
 
 
 # ---------------------------------------------------------------------------------------------------------- statistics
@@ -685,7 +740,7 @@ def signal_analysis(updates):
                 web_alone_one_language_proposals=spans(narrow_draw, [(1, 5000), (5001, last_l), (last_l + 1, last_l + 1000)]))
 
 
-def policy_analysis(policy, updates, rejected):
+def policy_analysis(policy, updates, rejected, unfinished_save=None):
     steps = sorted(int(step) for step in policy['snapshots'])
     timeline = [dict(update=0, **describe(zero_parameters()))]
     timeline += [dict(update=step, **describe({k: np.array(v) for k, v in policy['snapshots'][str(step)].items()}))
@@ -694,7 +749,7 @@ def policy_analysis(policy, updates, rejected):
         row['ln_p_web_only_ar'] = math.log(row['p_web_only_ar'])
     if any(later['p_web_only_ar'] <= earlier['p_web_only_ar'] for earlier, later in zip(timeline, timeline[1:])):
         raise ValueError('P(web only, Arabic only) no longer rises at every save, as the README says')
-    unfinished = describe({k: np.array(v) for k, v in policy['unfinished_save'].items()}) if policy['unfinished_save'] else None
+    unfinished = describe({k: np.array(v) for k, v in unfinished_save.items()}) if unfinished_save else None
     first_at = lambda key, level: next((row['update'] for row in timeline if row[key] >= level), None)
     low = min(timeline[1:], key=lambda row: row['p_web_in'])
     web_steps = {r['step'] for r in updates if r['domains'][0] is not None}
@@ -765,23 +820,331 @@ def noise_analysis(updates):
                 narrow_effect=mean(r['gap_bpb'] for r in narrow_early) - mean(r['gap_bpb'] for r in updates[:8000]))
 
 
+def finish_analysis(source, jobs, updates, checkpoints, first_pass):
+    """The training jobs that made the completed run, one row each, checked against each other and the log: the first
+    job starts at update 1, each later one resumes from the full restart the job before it wrote last and ends where
+    it was told to stop, the last one ends at the planned update with a 'complete' row, and the completed log holds
+    every update once."""
+    segments, completion = source['segments'], source['completion']
+    run_jobs = sorted((job for job in jobs['jobs'] if job.get('run_job')), key=lambda job: job['run_job'])
+    resumed = first_pass['prefix']['resumed_from_update']
+    tail = first_pass['tail']
+    ok = (len(segments) == len(run_jobs) >= 2 and [s['job'] for s in segments] == [job['job'] for job in run_jobs]
+          and [s['segment'] for s in segments] == list(range(1, len(segments) + 1))
+          and segments[0]['first_update'] == 1 and segments[0]['how_it_ended'] == 'killed at its time limit'
+          and segments[0]['last_update'] == tail['last_update'] == source['ending']['last_update']
+          and segments[0]['updates_in_completed_log'] == resumed and segments[1]['resumed_from_update'] == resumed
+          and segments[-1]['how_it_ended'] == 'complete' and segments[-1]['last_update'] == PLANNED == len(updates)
+          and all(s['how_it_ended'] == 'stopped' for s in segments[1:-1])
+          # every finishing job but the last was given --stop-after at the update it stopped at; the last was given none
+          and all(s['stop_flag'] == s['last_update'] for s in segments[1:-1]) and segments[-1]['stop_flag'] is None)
+    for before, after in zip(segments, segments[1:]):
+        restart = resumed if before is segments[0] else before['restart_saved']
+        ok = ok and (after['resumed_from_update'] == restart and after['first_update'] == restart + 1
+                     and after['previous_job'] == before['job'] and after['last_update'] == after['stop_after']
+                     and after['restart_saved'] == after['stop_after'] and after['updates'] == after['updates_in_completed_log']
+                     == after['last_update'] - restart and after['submission']['previous_job'] == before['job'])
+    full = {row['step']: row['job'] for row in checkpoints if row['kind'] == 'full_restart_checkpoint'}
+    ok = ok and all(full.get(s['restart_saved']) == s['job'] for s in segments[1:]) and full.get(resumed) == segments[0]['job']
+    ok = ok and (completion['stage'] == 'complete' and completion['step'] == PLANNED
+                 and completion['start_rows'] == [0] + [s['resumed_from_update'] for s in segments[1:]]
+                 and completion['stopped_rows'] == [s['last_update'] for s in segments[1:-1]]
+                 and completion['complete_row'] == PLANNED == sum(s['updates_in_completed_log'] for s in segments)
+                 and completion['updates_trained'] == sum(s['updates'] for s in segments)
+                 and completion['updates_trained_twice'] == dict(first=resumed + 1, last=tail['last_update'],
+                                                                 count=tail['last_update'] - resumed))
+    if not ok:
+        raise ValueError('The training jobs no longer join up into one run of every update once; the README says they do')
+    rows = [dict(segment=s['segment'], job=s['job'], qos=s['qos'], node=s['node'], time_limit=s['time_limit'],
+                 started=s['started'], ended=s['ended'], state=s['state'], how_it_ended=s['how_it_ended'],
+                 resumed_from=s['resumed_from_update'], stop_after=s['stop_after'], stop_flag=s['stop_flag'],
+                 stop_flag_from=s['stop_flag_from'], first=s['first_update'],
+                 last=s['last_update'], updates=s['updates'], kept=s['updates_in_completed_log'],
+                 seconds_per_update=s['seconds_per_update'], start_up_seconds=s['start_up_seconds'],
+                 seconds_to_end_row=s['seconds_from_last_update_to_end_row'], restart_saved=s['restart_saved'],
+                 elapsed_seconds=s['elapsed_seconds'], gpu_hours=s['gpu_hours'], cost_usd=s['cost_usd'],
+                 heldout_checks=s['heldout_checks']) for s in segments]
+    later = rows[1:]
+    return dict(rows=rows, resumed_from=resumed, retrained=completion['updates_trained_twice'],
+                updates_trained=completion['updates_trained'],
+                later=dict(jobs=len(later), first=later[0]['first'], last=later[-1]['last'],
+                           seconds_per_update=[min(r['seconds_per_update'] for r in later),
+                                               max(r['seconds_per_update'] for r in later)],
+                           start_up_seconds=[min(r['start_up_seconds'] for r in later), max(r['start_up_seconds'] for r in later)],
+                           to_end_row=[min(r['seconds_to_end_row'] for r in later), max(r['seconds_to_end_row'] for r in later)],
+                           elapsed_seconds=[min(r['elapsed_seconds'] for r in later), max(r['elapsed_seconds'] for r in later)],
+                           gpu_hours=math.fsum(r['gpu_hours'] for r in later), cost_usd=math.fsum(r['cost_usd'] for r in later)),
+                first_job=dict(seconds_per_update=rows[0]['seconds_per_update'], start_up_seconds=rows[0]['start_up_seconds']))
+
+
+def paired_difference(first, second, value):
+    """Mean of value(second) - value(first) over paired updates, and the standard error of that mean from the spread
+    of the update-by-update differences (the updates taken as independent)."""
+    differences = [value(b) - value(a) for a, b in zip(first, second)]
+    return dict(first=mean(value(a) for a in first), second=mean(value(b) for b in second), difference=mean(differences),
+                standard_error=sd(differences) / math.sqrt(len(differences)))
+
+
+PASS_MEASURES = (('regret_per_byte', 'Regret per byte', lambda r: r['gap_bpb']),
+                 ('regret_per_example', 'Regret per example (nats)', lambda r: r['regret_per_example']),
+                 ('bytes_per_example', 'Bytes scored per example', lambda r: r['bytes_per_example']),
+                 ('own_bpb', 'Own-tokenizer BPB', lambda r: r['own_bpb']),
+                 ('share_narrow', 'Narrow share', lambda r: float(is_narrow(r))),
+                 ('mean_vocab', 'Mean vocabulary', lambda r: float(r['vocab_size'])))
+
+
+def coupling(first, second, start, lag=LAG, close=CLOSE_VOCAB, least=STRETCH, far=FAR):
+    """How often the second pass's draws still line up with the first pass's, from update `start` on, against two
+    unrelated sequences of draws. Lined up: the vocabulary sizes are within `close` of each other at the same update,
+    or (a stretch) at one fixed offset of up to `lag` updates either way (second pass at u, first pass at u + k,
+    -lag <= k <= lag) for at least `least` updates in a row. Both chance levels pair each second-pass update with
+    first-pass updates `far` updates away, either way, which stand in for unrelated draws: the same-update one at
+    exactly those shifts, the stretch one searching each shift as the stretches are searched, at offsets of up to `lag`
+    either way around it (so far[0] - lag to far[1] + lag updates away in all). far_longest_run is the longest run of
+    updates in a row within `close` found in that search."""
+    v1 = {r['step']: r['vocab_size'] for r in first}
+    v2 = {r['step']: r['vocab_size'] for r in second if r['step'] in v1}
+    steps = [s for s in sorted(v2) if s >= start]
+    if not steps:
+        raise ValueError('No common updates after the first different draw')
+    near = lambda a, b: abs(a - b) < close
+
+    def stretches(shift, by_offset=None):
+        """The updates in stretches at shift + offset, -lag <= offset <= lag, and the longest run found there."""
+        covered, longest = set(), 0
+        for offset in range(-lag, lag + 1):
+            run, found = [], set()
+            for s in steps + [None]:
+                if s is not None and s + shift + offset in v1 and near(v1[s + shift + offset], v2[s]):
+                    run.append(s)
+                    continue
+                longest = max(longest, len(run))
+                if len(run) >= least:
+                    found.update(run)
+                run = []
+            covered |= found
+            if by_offset is not None:
+                by_offset[offset] = len(found)
+        return covered, longest
+
+    def kinds_agree(rows_a, rows_b, key):
+        observed = sum(a[key] == b[key] for a, b in zip(rows_a, rows_b)) / len(rows_a)
+        count_a, count_b = {}, {}
+        for a, b in zip(rows_a, rows_b):
+            count_a[a[key]] = count_a.get(a[key], 0) + 1
+            count_b[b[key]] = count_b.get(b[key], 0) + 1
+        return dict(observed=observed, independent=sum(n * count_b.get(k, 0) for k, n in count_a.items()) / len(rows_a) ** 2)
+
+    by_offset = {}
+    covered, _ = stretches(0, by_offset)
+    shifts = [k for k in range(-far[1], far[1] + 1) if abs(k) >= far[0]]
+    far_found = [stretches(k) for k in shifts]
+    chance = [len(found) / len(steps) for found, _ in far_found]
+    # the same-update share's chance level: every pair of a second-pass update and a first-pass update far away
+    far_pairs = [near(v1[s + k], v2[s]) for k in shifts for s in steps if s + k in v1]
+    by_first, by_second = {r['step']: r for r in first}, {r['step']: r for r in second}
+    rows_a, rows_b = [by_first[s] for s in steps], [by_second[s] for s in steps]
+    out = dict(first=steps[0], last=steps[-1], updates=len(steps),
+               same_update=sum(near(v1[s], v2[s]) for s in steps) / len(steps),
+               same_update_chance=sum(far_pairs) / len(far_pairs) if far_pairs else None, far_pairs=len(far_pairs),
+               in_stretches_by_offset={str(k): n for k, n in sorted(by_offset.items())},
+               in_stretches=len(covered) / len(steps), in_stretches_count=len(covered),
+               in_stretches_chance=mean(chance), in_stretches_chance_high=max(chance),
+               far_longest_run=max(longest for _, longest in far_found),
+               kind=kinds_agree(rows_a, rows_b, 'kind'), split=kinds_agree(rows_a, rows_b, 'pretokenizer'), blocks=[])
+    for first_, last_ in pass_blocks(steps[0], steps[-1]):
+        part = [s for s in steps if first_ <= s <= last_]
+        out['blocks'].append(dict(first=part[0], last=part[-1], updates=len(part),
+                                  same_update=sum(near(v1[s], v2[s]) for s in part) / len(part),
+                                  in_stretches=sum(s in covered for s in part) / len(part)))
+    return out
+
+
+def pass_blocks(first, last, size=PASS_BLOCK):
+    """Blocks of `size` updates aligned to multiples of `size`, cut to first..last."""
+    out, low = [], first
+    while low <= last:
+        high = min((low - 1) // size * size + size, last)
+        out.append((low, high))
+        low = high + 1
+    return out
+
+
+def two_passes(d, updates, replays):
+    """The completed run against the first job's own updates after the restart it was resumed from: where they first
+    differ (from the extract's comparison of the raw log rows, checked here against the two CSVs), how far their draws
+    stay coupled, block means with paired standard errors, the saved policies and the held-out check both made."""
+    fp, tail = d['first_pass'], d['first_tail']
+    comparison = fp['comparison']
+    common = comparison['common_updates']
+    second = window(updates, (common['first'], common['last']))
+    groups = comparison['first_difference_by_group']
+    resumed = fp['prefix']['resumed_from_update']
+    if not (len(second) == len(tail) == common['count'] and [r['step'] for r in tail] == [r['step'] for r in second]
+            and common['first'] == resumed + 1 and fp['prefix']['last_identical_update'] == resumed):
+        raise ValueError('The two passes no longer cover the same updates after the restart')
+    columns = [key for key in tail[0] if key != 'step_seconds']
+    equal = lambda a, b: all(a[key] == b[key] for key in columns)
+    leading = next((i for i, (a, b) in enumerate(zip(tail, second)) if not equal(a, b)), len(tail))
+    at = comparison['at_first_difference']
+    first_kind = next((b['step'] for a, b in zip(tail, second) if a['kind'] != b['kind']), None)
+    first_split = next((b['step'] for a, b in zip(tail, second) if a['pretokenizer'] != b['pretokenizer']), None)
+    differing = tail[leading] if leading < len(tail) else None
+    # The README says: the restart is exact for the first updates (every logged field but timing and memory), the first
+    # difference is in the training pass while that update's own-tokenizer pass is still identical, the settings and
+    # the tokenizer first differ after that, the kinds later still, and the text batch and the tokenizer seed never.
+    ordered = ('training_pass', 'reward', 'own_tokenizer_pass', 'settings', 'tokenizer', 'chosen')
+    if any(groups[key] is None for key in ordered) or None in (first_kind, first_split, differing):
+        raise ValueError('The two passes no longer part where the README says')
+    if not (comparison['identical_leading_updates'] == comparison['identical_updates'] == leading >= 1
+            and comparison['identical_through'] == resumed + leading and comparison['first_difference'] == resumed + leading + 1
+            and differing['step'] == comparison['first_difference']
+            and differing['canonical_nats'] == second[leading]['canonical_nats']
+            and differing['transferred_nats'] != second[leading]['transferred_nats']
+            and at['canonical_nats']['equal'] and not at['transferred_nats']['equal']
+            and groups['training_pass'] == groups['reward'] == comparison['first_difference'] < groups['own_tokenizer_pass']
+            < groups['settings'] <= groups['tokenizer'] < groups['chosen'] == first_kind == first_split
+            and groups['text_batch'] is None and groups['seed'] is None and groups['rejected_draws'] is None
+            and comparison['equal_on']['text_batch'] == comparison['equal_on']['seed'] == common['count']
+            and not fp['rejected'] and not [item for item in d['rejected'] if item['step'] > resumed]
+            and max(comparison['settings_equal_updates']) < first_kind):
+        raise ValueError('The two passes no longer part where the README says')
+    by_field = comparison['first_difference_by_field']
+    # How much of each window is scored, per update: the scored bytes and tokens and the prefix bytes, from the two
+    # CSVs, checked against the extract's comparison of the raw rows. The README says: they are equal at every common
+    # update before their first difference, which is where the kinds first differ; the hash of the pairing records
+    # first differs before that, and is equal on fewer updates than both logs hold.
+    same_totals = [all(a[key] == b[key] for key in SCORED_TOTALS) for a, b in zip(tail, second)]
+    totals_first = min((by_field.get(key) for key in SCORED_TOTALS if by_field.get(key) is not None), default=None)
+    cut = next((i for i, b in enumerate(second) if b['step'] == totals_first), None)
+    if not (cut is not None and all(same_totals[:cut]) and not same_totals[cut] and totals_first == first_kind):
+        raise ValueError('The scored totals of the two passes no longer stay equal until the kinds differ; the README '
+                         'says they do')
+    # ... and each of the three first differs at that one update, in the CSVs and in the extract's comparison alike (the
+    # README gives the scored bytes and tokens one first difference).
+    own_first = {key: next((b['step'] for a, b in zip(tail, second) if a[key] != b[key]), None) for key in SCORED_TOTALS}
+    if not all(by_field.get(key) == own_first[key] == totals_first for key in SCORED_TOTALS):
+        raise ValueError('The scored bytes, scored tokens and prefix bytes no longer first differ at one update; the '
+                         'README gives one update for all three')
+    hash_first = groups['paired_batch']
+    if not (comparison['equal_on']['paired_batch'] < common['count'] and hash_first is not None
+            and hash_first < totals_first):
+        raise ValueError('The pairing records of the two passes no longer first differ before the scored totals; the '
+                         'README says they do')
+    scored_totals = dict(fields=list(SCORED_TOTALS), equal=sum(same_totals), first_difference=totals_first,
+                         first_difference_by_field={key: by_field.get(key) for key in SCORED_TOTALS},
+                         from_first_difference=dict(updates=len(same_totals) - cut, equal=sum(same_totals[cut:])))
+    exactness = dict(leading=leading, identical_through=comparison['identical_through'], left_out=comparison['left_out'],
+                     first_difference=comparison['first_difference'], groups=groups, by_field=by_field,
+                     at_first_difference=at, equal_on=comparison['equal_on'], common=common, scored_totals=scored_totals,
+                     pairing_records=dict(equal=comparison['equal_on']['paired_batch'], first_difference=hash_first),
+                     settings_equal=len(comparison['settings_equal_updates']),
+                     settings_equal_last=max(comparison['settings_equal_updates']),
+                     tokenizer_equal=len(comparison['tokenizer_equal_updates']),
+                     vocab_first=by_field['settings.vocab_size'], language_first=by_field['settings.language_mix'],
+                     mixture_first=by_field['settings.mixture'],
+                     largest_vocab_gap_before_kinds=max(abs(a['vocab_size'] - b['vocab_size'])
+                                                        for a, b in zip(tail, second) if a['step'] < first_kind),
+                     same_kind_before=first_kind - common['first'])
+    coupled = coupling(tail, second, first_kind)
+    # The README says the passes' draws stay partly coupled: the same-update and stretch shares are above their chance
+    # levels, and the stretch share is above every chance level of the far offsets.
+    if not (coupled['same_update_chance'] is not None and coupled['same_update'] > 2 * coupled['same_update_chance']
+            and coupled['in_stretches'] > 3 * coupled['in_stretches_chance_high']
+            and coupled['kind']['observed'] > coupled['kind']['independent']):
+        raise ValueError('The draws of the two passes no longer line up more often than unrelated draws')
+    blocks_ = []
+    for low, high in pass_blocks(common['first'], common['last']):
+        a, b = window(tail, (low - common['first'] + 1, high - common['first'] + 1)), window(second, (low - common['first'] + 1,
+                                                                                                   high - common['first'] + 1))
+        blocks_.append(dict(first=low, last=high, updates=len(a),
+                            **{key: paired_difference(a, b, value) for key, _, value in PASS_MEASURES}))
+    largest = max(((abs(row[key]['difference']) / row[key]['standard_error'], key, row['first'], row['last'])
+                   for row in blocks_ for key, _, _ in PASS_MEASURES if row[key]['standard_error'] > 0), key=lambda item: item[0])
+    policies = {}
+    for step in sorted(fp['policy']['snapshots'], key=int):
+        own, other = d['policy']['snapshots'][step], fp['policy']['snapshots'][step]
+        policies[step] = dict(largest_parameter_difference=max(abs(x - y) for name in PARAMETERS
+                                                               for x, y in zip(own[name], other[name])),
+                              first=describe({k: np.array(v) for k, v in other.items()}),
+                              second=describe({k: np.array(v) for k, v in own.items()}))
+    # the held-out check both passes made: the same winning tokenizer on the same passages
+    first_check = {entry['prefix']: entry for entry in fp['milestones']}
+    own_checks = {entry['prefix']: entry for entry in d['milestones']}
+    checks = []
+    for prefix in sorted(first_check):
+        a, b = first_check[prefix], own_checks[prefix]
+        if not (a['winner']['step'] == b['winner']['step'] and a['winner']['tokenizer_sha256'] == b['winner']['tokenizer_sha256']
+                and a['heldout']['passages'] == b['heldout']['passages']):
+            raise ValueError('The held-out check both passes made no longer scores the same tokenizer on the same passages')
+        checks.append(dict(update=prefix, winner_update=a['winner']['step'], passages=a['heldout']['passages'],
+                           first=dict(gap=a['heldout_gap_bpb'], own=a['heldout_canonical_bpb'],
+                                      legal=a['heldout']['domain_bpb']['legal-en'] - a['heldout_domain_gaps']['legal-en']),
+                           second=dict(gap=b['heldout_gap_bpb'], own=b['heldout_canonical_bpb'],
+                                       legal=b['heldout']['domain_bpb']['legal-en'] - b['heldout_domain_gaps']['legal-en'])))
+    # set against how much the checks of that tokenizer scatter around their own trend in the completed run
+    winner = checks[-1]['winner_update']
+    same = [entry for entry in d['milestones'] if entry['winner']['step'] == winner]
+    xs, ys = [[entry['prefix'] / 1000 for entry in same]], [entry['heldout_gap_bpb'] for entry in same]
+    beta, _, _ = ols(xs, ys)
+    residuals = [y - (beta[0] + beta[1] * x) for x, y in zip(xs[0], ys)]
+    swing = [b - a for a, b in zip(ys, ys[1:])]
+    scatter = dict(first=same[0]['prefix'], last=same[-1]['prefix'], checks=len(same),
+                   residual_sd=math.sqrt(math.fsum(r * r for r in residuals) / (len(residuals) - 2)),
+                   consecutive=[min(swing), max(swing)])
+    # The README says the passes' 19,000 checks differ by less than the scatter of that tokenizer's checks around their
+    # trend.
+    if not all(abs(c['second']['gap'] - c['first']['gap']) < scatter['residual_sd'] for c in checks):
+        raise ValueError('The passes\' held-out checks now differ by more than the checks scatter; the README says less')
+    outside = lambda rows: [r['gap_bpb'] for r in rows if r['kind'] in ('one-other', 'multi')]
+    rare = dict(first_update=common['first'], last_update=common['last'],
+                **{name: dict(proposals=len(outside(rows)), regret_per_byte=mean(outside(rows)), sd=sd(outside(rows)),
+                              standard_error=sd(outside(rows)) / math.sqrt(len(outside(rows))))
+                   for name, rows in (('first', tail), ('second', second))})
+    # the two groups' means set side by side as if independent (they are not quite: see the coupling)
+    rare['difference'] = rare['second']['regret_per_byte'] - rare['first']['regret_per_byte']
+    rare['z_if_independent'] = abs(rare['difference']) / math.hypot(rare['first']['standard_error'],
+                                                                     rare['second']['standard_error'])
+    rare['largest_block_difference'] = max(abs(row['regret_per_byte']['difference']) for row in blocks_)
+    return dict(exactness=exactness, coupling=coupled, blocks=blocks_, rare=rare,
+                largest_z=dict(z=largest[0], measure=largest[1], first=largest[2], last=largest[3]),
+                policies=policies, heldout=checks, heldout_scatter=scatter,
+                replay=replays, first_kind=first_kind,
+                pace=dict(first=mean(r['step_seconds'] for r in tail), second=mean(r['step_seconds'] for r in second),
+                          first_job_all=mean(r['step_seconds'] for r in window(updates, (1, resumed)) + tail),
+                          first_job_updates=[1, tail[-1]['step']]))
+
+
 def analyze(d):
     updates, source, jobs = d['updates'], d['source'], d['jobs']
+    fp = d['first_pass']
     last = len(updates)
     checks = source['train_checks']
-    if (checks['updates'], checks['last']) != (last, last) or source['ending']['last_update'] != last:
+    resumed = fp['prefix']['resumed_from_update']
+    if ((checks['updates'], checks['last']) != (last, last) or last != PLANNED or source['completion']['step'] != last
+            or not source['ending']['last_update'] == fp['tail']['last_update'] == d['first_tail'][-1]['step']
+            or fp['train_checks']['last'] != fp['tail']['last_update'] or d['first_tail'][0]['step'] != resumed + 1):
         raise ValueError('data/ disagrees with itself on the last update')
-    replayed = replay(updates, d['rejected'], d['policy']['snapshots'])
-    advantage_difference = baseline_check(updates)
-    if advantage_difference > 1e-12:
-        raise ValueError('The logged advantages are not the reward minus the EMA baseline; the README says they are')
     snapshot_steps = sorted(int(step) for step in d['policy']['snapshots'])
+    replayed = replay(updates, d['rejected'], d['policy']['snapshots'], keep=resumed)
+    advantage_difference = baseline_check(updates)
+    first_advantage_difference = baseline_check(window(updates, (1, resumed)) + d['first_tail'])
+    if max(advantage_difference, first_advantage_difference) > 1e-12:
+        raise ValueError('The logged advantages are not the reward minus the EMA baseline; the README says they are')
     if sorted(replayed['differences']) != snapshot_steps:
         raise ValueError('Not every snapshot was compared')
-    unfinished = d['policy']['unfinished_save']
-    unfinished_difference = (max(abs(a - b) for name in PARAMETERS for a, b in zip(replayed['params'][name], unfinished[name]))
-                             if unfinished else None)
-    if max(replayed['differences'].values()) >= 1e-14 or (unfinished_difference or 0.) >= 1e-14:
+    # The first pass: the same replay up to the restart, then on along the first job's own updates.
+    first_replayed = replay(d['first_tail'], d['first_rejected'], fp['policy']['snapshots'], start=replayed['kept'])
+    unfinished = fp['policy']['unfinished_save']
+    unfinished_difference = max(abs(a - b) for name in PARAMETERS
+                                for a, b in zip(first_replayed['params'][name], unfinished[name]))
+    # The README says the replay runs through every restart and matches a save written after each one.
+    restarts = [segment['resumed_from_update'] for segment in source['segments'][1:]]
+    every = source['run_config']['weights_every']
+    if (max(replayed['differences'].values()) >= 1e-14 or max(first_replayed['differences'].values()) >= 1e-14
+            or unfinished_difference >= 1e-14 or sorted(first_replayed['differences']) != sorted(
+                int(step) for step in fp['policy']['snapshots'])
+            or not all(step in snapshot_steps and step + every in snapshot_steps for step in restarts)):
         raise ValueError('The replay no longer reproduces the saved parameters to within 1e-14; the README says it does')
     by500, by1000 = [block_row(*b) for b in blocks(updates, 500)], [block_row(*b) for b in blocks(updates, 1000)]
     by2000 = [block_row(*b) for b in blocks(updates, 2000)]
@@ -839,7 +1202,7 @@ def analyze(d):
         lexical.append(entry)
     trough = min((row for row in lexical if row['one-other']['proposals'] >= 30), key=lambda row: row['one-other']['lexical_loss'])
     milestones = milestone_analysis(d['milestones'])
-    policy = policy_analysis(d['policy'], updates, d['rejected'])
+    policy = policy_analysis(d['policy'], updates, d['rejected'], fp['policy']['unfinished_save'])
     noise = noise_analysis(updates)
     pilot = d['pilot']['frozen_direct_policy']
     canonical = [r['own_bpb'] for r in updates]
@@ -861,23 +1224,31 @@ def analyze(d):
     previous = snapshot_steps[-2] if len(snapshot_steps) > 1 else 0
     broad = [r for r in updates if r['kind'] in ('one-other', 'multi')]
     tokens_per_byte = math.fsum(r['scored_tokens'] for r in broad) / math.fsum(r['scored_bytes'] for r in broad)
-    run = next(job for job in jobs['jobs'] if job['part'].startswith('The run'))
     checkpoints = d['checkpoints']
+    finish = finish_analysis(source, jobs, updates, checkpoints, fp)
     published = [row for row in checkpoints if row['published'] == 'yes']
     full = [row['step'] for row in checkpoints if row['kind'] == 'full_restart_checkpoint']
+    receipts = d['receipts']
     verified = [(row['verified_at_utc'], row['commit']) for row in published]
-    verified += [(item['verified_at_utc'], item['commit']) for item in d['receipts']['other_items']
+    verified += [(item['verified_at_utc'], item['commit']) for item in receipts['other_items'] + receipts['first_pass_checkpoints']
                  if item.get('verified_at_utc') and item.get('commit')]
     latest_commit = max(verified)[1] if verified else None
     decomposed = [decomposition(updates, EARLY, BRIEF_LATE), decomposition(updates, EARLY, LATE)]
     if not all(row['symmetric_mix'] > row['change'] > 0 > row['symmetric_within'] and row['within'] < 0 < row['reverse_within']
                for row in decomposed):
         raise ValueError('The decomposition no longer reads as the README says')
+    passes = two_passes(d, updates, dict(first_pass_snapshots={str(k): v for k, v in first_replayed['differences'].items()},
+                                         unfinished_difference=unfinished_difference,
+                                         first_pass_advantage_difference=first_advantage_difference))
+    rejected_for_bytes, rejected_for_pieces = rejection_counts(d['rejected'])
     return dict(
         design=DESIGN, constants=CONSTANTS, planned=PLANNED, windows=dict(late=list(LATE), late2=list(LATE2), early=list(EARLY),
                                                      brief_late=list(BRIEF_LATE)),
-        run=dict(updates=last, missing=PLANNED - last, rejected_draws=len(d['rejected']),
-                 seconds_per_update=run['elapsed_seconds'] / last, mean_logged_seconds=mean(r['step_seconds'] for r in updates),
+        run=dict(updates=last, rejected_draws=len(d['rejected']),
+                 rejected_for_bytes=rejected_for_bytes, rejected_for_pieces=rejected_for_pieces,
+                 mean_logged_seconds=mean(r['step_seconds'] for r in updates),
+                 logged_seconds_by2000=[dict(first=first_, last=last_, mean=mean(r['step_seconds'] for r in rows_))
+                                        for first_, last_, rows_ in blocks(updates, 2000)],
                  rejected_examples=sum(r['rejected_examples'] for r in updates),
                  updates_with_rejected_examples=sum(1 for r in updates if r['rejected_examples']),
                  first_rejected_example=next((r['step'] for r in updates if r['rejected_examples']), None),
@@ -891,9 +1262,8 @@ def analyze(d):
                          latest_commit=latest_commit,
                          first_verified=min((row['verified_at_utc'] for row in published), default=None),
                          last_verified=max((row['verified_at_utc'] for row in published), default=None),
-                         other_receipts=d['receipts']['other_items'],
-                         records_unpublished=[name for name in RECORD_FILES if not any(
-                             name in item['files'] for item in d['receipts']['other_items'])]),
+                         other_receipts=receipts['other_items'], first_pass=fp['checkpoints']),
+        finish=finish, two_passes=passes,
         reward=dict(by500=by500, by1000=by1000, by2000=by2000, first500=at[(1, 500)], late=late, late2=late2,
                     brief_late=rows_at(BRIEF_LATE), last500=rows_at((LATE[1] - 499, LATE[1])),
                     flat=dict(first=1, last=9000, low=min(row['regret_per_byte'] for row in by1000[:9]),
@@ -905,7 +1275,7 @@ def analyze(d):
                                  vocab=highest['vocab_size'], split=highest['pretokenizer']),
                     moving_average=[min(average), max(average)], mean=mean(gaps), sd=sd(gaps),
                     negative=sum(1 for g in gaps if g < 0)),
-        proposals=dict(regex_since_5000=[min(row['share_regex'] for row in by1000[5:19]), max(row['share_regex'] for row in by1000[5:19])],
+        proposals=dict(regex_since_5000=[min(row['share_regex'] for row in by1000[5:]), max(row['share_regex'] for row in by1000[5:])],
                        vocab_until_10000=[min(row['mean_vocab'] for row in by1000[:10]), max(row['mean_vocab'] for row in by1000[:10])],
                        blocks={f'{first}-{end}': rows_at((first, end)) for first, end in
                                ((5001, 6000), (10001, 11000), (11001, 12000), BRIEF_LATE, LATE, (LATE[1] - 499, LATE[1]))},
@@ -945,11 +1315,14 @@ def analyze(d):
                      lexical=lexical, lexical_trough=dict(first=trough['first'], last=trough['last'],
                                                           value=trough['one-other']['lexical_loss'])),
         jobs=dict(total_gpu_hours=jobs['total']['gpu_hours'], total_cost=jobs['total']['cost_usd'],
-                  run_gpu_hours=run['gpu_hours'], run_cost=run['cost_usd'], hyakusage=jobs['hyakusage']),
+                  run_gpu_hours=jobs['run_total']['gpu_hours'], run_cost=jobs['run_total']['cost_usd'],
+                  resume_gpu_hours=jobs['resume_total']['gpu_hours'], resume_cost=jobs['resume_total']['cost_usd'],
+                  hyakusage=jobs['hyakusage'], hyakusage_before_resume=jobs['hyakusage_before_resume']),
         # The records the README quotes directly, so that analysis.json holds every number in it.
         records=dict(source={key: source[key] for key in ('provenance', 'run_config', 'patch', 'packages', 'events',
-                                                          'train_checks', 'ending')},
-                     jobs=jobs, checkpoints=checkpoints, receipts=d['receipts']))
+                                                          'train_checks', 'ending', 'segments', 'completion')},
+                     first_pass={key: fp[key] for key in ('log', 'prefix', 'tail', 'status', 'train_checks', 'checkpoints')},
+                     jobs=jobs, checkpoints=checkpoints, receipts=receipts))
 
 
 # ---------------------------------------------------------------------------------------------------------- figures
@@ -1025,9 +1398,10 @@ def plot_all(a, updates, folder):
     low, high = min(gaps), max(gaps)
     ax.set_ylim(low - .017, high + .012)
     ax.set_xlim(0, PLANNED)
-    ax.axvline(last, ymax=.85, color=INK2, linewidth=.8, linestyle=(0, (3, 3)), zorder=1)
-    ax.text(last - 150, low - .0145, f'last logged update: {last:,} of {PLANNED:,} (the job reached its time limit)',
-            fontsize=9, color=INK2, va='bottom', ha='right')
+    resumed = a['finish']['resumed_from']
+    ax.axvline(resumed, ymax=.85, color=INK2, linewidth=.8, linestyle=(0, (3, 3)), zorder=1)
+    ax.text(resumed - 150, low - .0145, f'resumed from the full restart at {resumed:,}; updates {resumed + 1:,}-{last:,} '
+            f'are from the {words(len(a["finish"]["rows"]) - 1)} finishing jobs', fontsize=9, color=INK2, va='bottom', ha='right')
     ax.set_ylabel('Regret per byte of the proposed tokenizer (BPB)', fontsize=9.5, color=INK2)
     ax.set_title('Regret of the tokenizer the policy proposed, at every update', fontsize=12.5, color=INK, loc='left',
                  pad=36, fontweight='bold')
@@ -1042,7 +1416,7 @@ def plot_all(a, updates, folder):
     bx.plot(xs, ys, color=BLUE, linewidth=2, zorder=3, solid_capstyle='round')
     span = max(ys) - min(ys)
     bx.set_ylim(min(ys) - .35 * span, max(ys) + .5 * span)
-    bx.axvline(last, color=INK2, linewidth=.8, linestyle=(0, (3, 3)), zorder=1)
+    bx.axvline(resumed, color=INK2, linewidth=.8, linestyle=(0, (3, 3)), zorder=1)
     first1000, late = a['reward']['by1000'][0], a['reward']['late']
     bx.text(.008, .9, f'The same average on a narrow scale. Updates 1-1,000: {first1000["regret_per_byte"]:+.4f}. '
             f'Updates {LATE[0]:,}-{LATE[1]:,}: {late["regret_per_byte"]:+.4f}.', transform=bx.transAxes, fontsize=9.5,
@@ -1081,8 +1455,9 @@ def plot_all(a, updates, folder):
         ax.set_xlim(0, PLANNED)
     axes[-1].xaxis.set_major_formatter(thousands)
     axes[-1].set_xticks(range(0, PLANNED + 1, 2000))
-    axes[-1].set_xlabel(f'Update since Uniform 20k (each point is the mean of 500 updates; the last '
-                        f'{last - rows[-1]["last"]} updates are not shown)', fontsize=9.5, color=INK2)
+    left_over = last - rows[-1]['last']
+    axes[-1].set_xlabel('Update since Uniform 20k (each point is the mean of 500 updates'
+                        + (f'; the last {left_over} updates are not shown)' if left_over else ')'), fontsize=9.5, color=INK2)
     axes[0].set_title('Regret per byte, regret per example, and how much text is scored', fontsize=12.5, color=INK,
                       loc='left', pad=52, fontweight='bold')
     axes[0].text(0, 1.2, 'For each update, regret per byte = regret per example / (bytes scored per example x ln 2); for '
@@ -1232,6 +1607,13 @@ def plot_all(a, updates, folder):
     handles = [handle for _, handle in sorted(handles, key=lambda pair: pair[0])]
     handles.append(Line2D([], [], linestyle='', marker='o', markersize=6, color=DOT, markeredgecolor=SURFACE,
                           label='a tokenizer that held the record for one or two checks'))
+    first_checks = a['two_passes']['heldout']
+    for check in first_checks:
+        ax.scatter([check['update']], [check['first']['gap']], s=44, facecolors=SURFACE, edgecolors=INK2, linewidths=1.3,
+                   zorder=5)
+    handles.append(Line2D([], [], linestyle='', marker='o', markersize=6, markerfacecolor=SURFACE, markeredgecolor=INK2,
+                          label='the first job\'s own check at ' + and_list(f'{c["update"]:,}' for c in first_checks)
+                                + ' (same tokenizer; see the README)'))
     values = [row['heldout_gap'] for row in checks]
     ax.set_ylim(min(values) - .012, max(values) + .03)
     ax.set_xlim(0, PLANNED)
@@ -1248,6 +1630,9 @@ def plot_all(a, updates, folder):
     xs_, own = [row['update'] for row in checks], [row['own_bpb'] for row in checks]
     bx.plot(xs_, own, color=INK2, linewidth=2, marker='o', markersize=5.5, markeredgecolor=SURFACE, markeredgewidth=1.,
             zorder=3, solid_capstyle='round')
+    for check in first_checks:
+        bx.scatter([check['update']], [check['first']['own']], s=36, facecolors=SURFACE, edgecolors=INK2, linewidths=1.2,
+                   zorder=5)
     bx.set_ylim(min(own) - .008, max(own) + .006)
     bx.annotate(f'{own[-1]:.3f}', xy=(xs_[-1], own[-1]), xytext=(xs_[-1] + .012 * PLANNED, own[-1]), fontsize=9.5,
                 color=INK, va='center', ha='left')
@@ -1272,34 +1657,122 @@ def percent(value):
 
 
 # ---------------------------------------------------------------------------------------------------------- README
-def receipts_text(cp):
-    """What the receipts other than the step folders' cover, and what no receipt names."""
+def and_list(items):
+    items = [str(item) for item in items]
+    return items[0] if len(items) == 1 else ', '.join(items[:-1]) + ' and ' + items[-1]
+
+
+def gb(value):
+    return f'{value / 1e9:,.2f} GB'
+
+
+def sizes(values):
+    """One size when all round to the same, else the range."""
+    texts = sorted({gb(value) for value in values}, key=lambda text: float(text.split()[0].replace(',', '')))
+    return texts[0] if len(texts) == 1 else f'{texts[0]}–{texts[-1]}'
+
+
+def step_listing(steps, every, full=()):
+    """Step folders as a short text: each one when there are few, else the first, the last and the spacing."""
+    if len(steps) <= 4:
+        return ', '.join(f'{step:,}' for step in steps)
+    gaps = {b - a for a, b in zip(steps, steps[1:])}
+    if len(gaps) == 1:
+        return f'{steps[0]:,}–{steps[-1]:,}, every {gaps.pop():,} ({len(steps)})'
+    between = [step for step in full if steps[0] < step < steps[-1]]
+    if sorted(set(steps) | set(between)) != list(range(steps[0], steps[-1] + 1, every)) or set(steps) & set(between):
+        raise ValueError('The weights-only saves are no longer one every N updates between the full restarts')
+    return f'{steps[0]:,}–{steps[-1]:,}, every {every:,} between the full restarts ({len(steps)})'
+
+
+def folder_listing(paths, folder):
+    """Files under folder: top-level ones by name, the rest counted per subfolder."""
+    names = [path[len(folder) + 1:] if path.startswith(folder + '/') else path for path in paths]
+    groups = {}
+    for name in names:
+        if '/' in name:
+            groups.setdefault(name.rsplit('/', 1)[0], []).append(name)
+    return ', '.join([f'`{name}`' for name in names if '/' not in name]
+                     + [f'`{items[0]}`' if len(items) == 1 else f'`{group}/` ({len(items)} files)'
+                        for group, items in sorted(groups.items())])
+
+
+def receipts_text(receipts, first_pass_checkpoints, unpublished_steps=()):
+    """What the receipts other than the completed run's step folders cover, and what no receipt names. The receipts
+    that a later upload wrote over are named as replaced."""
+    folder = receipts['folder']
+    utc = lambda items: and_list(clock(item['verified_at_utc']) for item in items) + ' UTC'
     out = []
-    for item in cp['other_receipts']:
-        when = f'receipt `{item["item"]}`, verified {clock(item["verified_at_utc"] or "")} UTC'
-        records = [name for name in item['files'] if name in RECORD_FILES]
-        if records:
-            same = [name for name in records if item['same_as_copy'].get(name)]
-            out.append('The run\'s record files ' + ', '.join(f'`{name}`' for name in records) + f' are published ({when})'
-                       + ('; each is byte-identical to the copy this report reads.' if same == records else
-                          '; ' + ', '.join(f'`{name}`' for name in records if name not in same)
-                          + ' differ from the copies this report reads.'))
-        rest = [name for name in item['files'] if name not in RECORD_FILES]
-        if rest:
-            top = [name for name in rest if '/' not in name]
-            folders = {}
-            for name in rest:
-                if '/' in name:
-                    folders.setdefault(name.rsplit('/', 1)[0], []).append(name)
-            parts = [f'`{name}`' for name in top] + [f'`{folder}/` ({len(names)} files)' for folder, names in sorted(folders.items())]
-            out.append(f'{len(rest)} {"more " if records else ""}files are published under the same folder ({when}): '
-                       + ', '.join(parts) + '.')
-    missing = [f'{step:,}' for step in cp['unpublished_steps']] + ['the unfinished save']
-    if cp['records_unpublished']:
-        missing.append('the run\'s record files ' + ', '.join(f'`{name}`' for name in cp['records_unpublished']))
-    out.append(('Not published: ' + ', '.join(missing[:-1]) + ' and ' + missing[-1] if len(missing) > 1
-                else 'Not published: ' + missing[0]) + '; no receipt names '
-               + ('it.' if len(missing) == 1 else 'them.'))
+    current = {row['step']: row for row in receipts['checkpoints']}
+    old = sorted((row for row in receipts['first_pass_checkpoints'] if row['replaced_by']), key=lambda row: row['step'])
+    again = sorted((row for row in receipts['first_pass_checkpoints'] if not row['replaced_by']), key=lambda row: row['step'])
+    if old or again:
+        saved = {row['step']: row['manifest_sha256'] for row in first_pass_checkpoints}
+        steps = [row['step'] for row in old]
+        # The README says: the first pass's saves were first published at the run's own step paths, the completed run's
+        # full restarts of the same steps replaced them, and they were published again, unchanged, under first-pass-tail/.
+        if not (steps == [row['step'] for row in again] == sorted(saved)
+                and all(row['path_in_repo'] == f'{folder}/step-{row["step"]:06d}'
+                        and [item['commit'] for item in row['replaced_by']] == [current[row['step']]['commit']]
+                        and not current[row['step']]['replaced_by'] for row in old)
+                and all(row['path_in_repo'] == f'{folder}/first-pass-tail/step-{row["step"]:06d}' for row in again)
+                and all(row['manifest_sha256'] == saved[row['step']] for row in old + again)):
+            raise ValueError("The receipts no longer show the first pass's saves replaced and published again")
+        out.append(f"The first pass's saves at {and_list(f'{step:,}' for step in steps)} were first published as "
+                   f'`{folder}/step-NNNNNN/`, the paths the completed run\'s folders now have (receipts verified {utc(old)}); '
+                   'the completed run\'s full restarts were written over them '
+                   f'({utc(current[step] for step in steps)}). They were published again, with the same manifests, under '
+                   f'`{folder}/first-pass-tail/` ({utc(again)}); the replaced copies remain in the repository\'s history.')
+    records = [item for item in receipts['other_items'] if item['kind'] == 'records']
+    final = [item for item in records if item['pass'] == 'completed run' and not item['replaced_by']]
+    first_old = [item for item in records if item['pass'] == 'first pass' and item['replaced_by']]
+    first_again = [item for item in records if item['pass'] == 'first pass' and not item['replaced_by']]
+    expected = {f'{folder}/{name}' for name in RECORD_FILES}
+    named = lambda item: ', '.join(f'`{path.rsplit("/", 1)[1]}`' for path in item['files'])
+    same = lambda item: all(item['same_as_copy'].get(path.rsplit('/', 1)[1]) for path in item['files'])
+    if len(final) > 1 or len(first_old) > 1 or len(first_again) > 1 or (first_old and not final):
+        raise ValueError('The records receipts no longer read as the README says')
+    if final:
+        item = final[0]
+        out.append(f'The completed run\'s record files {named(item)} are published under `{item["path_in_repo"]}/` '
+                   f'(receipt `{item["item"]}`, verified {utc([item])}); '
+                   + ('each is byte-identical to the copy this report reads.' if same(item) else
+                      'they differ from the copies this report reads.'))
+    if first_old:
+        item = first_old[0]
+        if [replaced['item'] for replaced in item['replaced_by']] != [final[0]['item']]:
+            raise ValueError('The records receipts no longer read as the README says')
+        out.append(f'They replaced the first pass\'s record files at the same paths (receipt `{item["item"]}`, verified '
+                   f'{utc([item])})' + (f', which were published again under `{first_again[0]["path_in_repo"]}/` '
+                                        f'({utc(first_again)})' + (', each byte-identical to the first pass\'s copy this '
+                                                                   'report reads' if same(first_again[0]) else
+                                                                   ', differing from the first pass\'s copy this report '
+                                                                   'reads') if first_again else '') + '.')
+    extras = sorted((item for item in receipts['other_items'] if item['kind'] == 'extra'),
+                    key=lambda item: item['verified_at_utc'])
+    by_item = {item['item']: item for item in receipts['other_items']}
+    for item in extras:
+        text = (f'{len(item["files"])} {"more " if out else ""}files are published under `{item["path_in_repo"]}/` '
+                f'(receipt `{item["item"]}`, verified {utc([item])}): {folder_listing(item["files"], item["path_in_repo"])}')
+        if item['replaced_files']:
+            later = and_list(f'`{replaced["item"]}`' for replaced in item['replaced_by'])
+            text += (f'; {len(item["replaced_files"])} of them ('
+                     + ', '.join(f'`{path[len(item["path_in_repo"]) + 1:]}`' for path in item['replaced_files'])
+                     + f') {"was" if len(item["replaced_files"]) == 1 else "were"} later replaced by receipt {later}')
+        out.append(text + '.')
+    roots = sorted((item for item in receipts['other_items'] if item['kind'] == 'root README'),
+                   key=lambda item: item['verified_at_utc'])
+    if roots:
+        out.append(f'The repository\'s root `README.md` has {len(roots)} receipt{"s" if len(roots) != 1 else ""}; the '
+                   f'newest is `{roots[-1]["item"]}` ({utc(roots[-1:])}).')
+    missing = [f'{step:,}' for step in unpublished_steps] + ['the unfinished save']
+    published = {path for item in final for path in item['files']}
+    if expected - published:
+        missing.append('the completed run\'s record files ' + ', '.join(f'`{path.rsplit("/", 1)[1]}`'
+                                                                         for path in sorted(expected - published)))
+    out.append('Not published: ' + and_list(missing) + '; no receipt names ' + ('it.' if len(missing) == 1 else 'them.'))
+    if any(by_item.get(replaced['item']) is None for item in receipts['other_items'] for replaced in item['replaced_by']):
+        raise ValueError('A receipt is replaced by one that data/receipts.json does not hold')
     return ' '.join(out)
 
 
@@ -1322,11 +1795,470 @@ def clock(value):
     return value.replace('T', ' ')[:19]
 
 
+def words(number):
+    """A count as a word up to ten, as digits above."""
+    return ('zero one two three four five six seven eight nine ten'.split()[number] if 0 <= number <= 10
+            else f'{number:,}')
+
+
+def hours_text(seconds):
+    if seconds % 3600 == 0 and seconds <= 36000:
+        return f'{words(seconds // 3600)}-hour'
+    return f'{seconds / 3600:.1f}-hour'
+
+
+def first_job_text(a, source, job, limit_hours, zone, resumed):
+    """How the first job ended, from the first pass's records alone."""
+    end, replay = source['ending'], a['two_passes']['replay']
+    unfinished = end['unfinished_save']
+    newest = max(row['step'] for row in a['records']['checkpoints']
+                 if row['kind'] == 'full_restart_checkpoint' and row['job'] == job['job'])
+    # The README says: the job's log ends without a "stopped" row, the unfinished save has no manifest and is still in
+    # the run folder, and the run was resumed from the job's newest full restart.
+    if not (newest == resumed == unfinished['compared_with'] and not end['stopped_or_complete_row'] and not unfinished['manifest']
+            and unfinished['still_in_run_folder'] and end['job'] == job['job']):
+        raise ValueError("The first job's ending no longer reads as the README says")
+    # The timeline is in time order: the signal due, sent by hand, the job's end, the last two updates, the batch kill.
+    times = [end['signal_due'], end['signal_sent_by_hand'], end['job_end'], end['last_updates'][-2]['logged'],
+             end['last_updates'][-1]['logged'], end['batch']['end']]
+    if [clock(t) for t in times] != sorted(clock(t) for t in times) or end['signal_due'] >= end['limit']:
+        raise ValueError("The first job's timeline is no longer in time order")
+    return ['## How the first job ended', '',
+            f'The first job ran into its {limit_hours:.0f}-hour limit without reacting to the stop signal. Times are cluster '
+            f'time ({zone}).', '',
+            '| Time | Event |', '| --- | --- |',
+            f'| {clock(job["submit"])} | Job {job["job"]} submitted ({job["qos"]} QoS, limit {job["timelimit"]}) |',
+            f'| {clock(job["start"])} | Job started on {job["node"]}; first update logged at {clock(end["first_update_logged"])[11:]} |',
+            f'| {clock(end["signal_due"])} | {end["stop_signal"]} due, {end["signal_lead_seconds"] // 60} minutes before the '
+            f'limit (start plus the time limit: {clock(end["limit"])[11:]}). The launcher should finish the update, write a '
+            'full restart and report "stopped". No reaction. |',
+            f'| {clock(end["signal_sent_by_hand"])} | The same signal sent by hand (time recorded when it was sent; it is in '
+            'none of the run\'s records, and the extract script carries it as a typed value). No reaction. |',
+            f'| {clock(end["job_end"])} | Slurm ends the job, {end["seconds_past_limit"]} s after its limit (sacct end, state '
+            f'{end["job_state"]}) |',
+            f'| {clock(end["last_updates"][-2]["logged"])}, {clock(end["last_updates"][-1]["logged"])[11:]} | Updates '
+            f'{end["last_updates"][-2]["step"]:,} and {end["last_updates"][-1]["step"]:,} logged; the launcher starts a full save |',
+            f'| {clock(end["batch"]["end"])} | The batch step is killed ({end["batch"]["state"]}, exit {end["batch"]["exit"]}) '
+            'before the save is finished |', '',
+            f'Its last logged update is **{end["last_update"]:,}**; its `status.json` said stage "{end["status_stage"]}", and '
+            'its log has no "stopped" row. Why the signal had no effect is not known. The kill left an unfinished save of '
+            f'update {end["last_update"]:,}: its {"" if not unfinished["missing"] else "partial "}files '
+            + ', '.join(f'`{name}`' for name in unfinished['same_size']) + f' have the sizes of the '
+            f'step-{unfinished["compared_with"]:,} full restart'
+            + (' (' + ', '.join(f'`{name}`' for name in unfinished['different_size'])
+               + ', whose size varies from save to save, differs)' if unfinished['different_size'] else '')
+            + ', but it has no manifest, was not validated and is not published; it is still in the run folder. Its policy '
+            f'parameters equal the policy replayed along the first job\'s own log through update {end["last_update"]:,} up '
+            f'to floating-point rounding (largest difference {replay["unfinished_difference"]:.0e}). While the job was still '
+            f'training, the resume helper was run {end["resume"]["check_runs"]} times in check-only mode; each run refused and '
+            f'none submitted a job. The job\'s newest full restart was the one at {resumed:,}, and the run was resumed from '
+            'it.', '']
+
+
+STOP_SOURCES = ('SubmitLine', 'the resume helper\'s rule')   # where the extract read a finishing job's stop from
+
+
+def stops_source(later):
+    """Where the README's stops come from: the Slurm submit lines given to the extract, or the resume helper's rule."""
+    if any(row['stop_flag_from'] not in STOP_SOURCES for row in later):
+        raise ValueError('A finishing job\'s stop is read from neither its Slurm submit line nor the resume helper\'s '
+                         'rule; the README names only those two')
+    seen = [str(row['job']) for row in later if row['stop_flag_from'] == STOP_SOURCES[0]]
+    rule = [str(row['job']) for row in later if row['stop_flag_from'] == STOP_SOURCES[1]]
+    helper = ('the resume helper\'s rule, which passes `--stop-after` only when the update to stop after is not the last '
+              'planned one')
+    if not rule:
+        return 'The stops are read from the jobs\' Slurm submit lines.'
+    if not seen:
+        return f'The stops follow {helper}.'
+    theirs = and_list(f"{job}'s" for job in rule)
+    return (f'The stops are read from the Slurm submit lines of {and_list(seen)}; {theirs} '
+            f'{"is" if len(rule) == 1 else "are"} not among this report\'s inputs, and '
+            f'{"its stop follows" if len(rule) == 1 else "their stops follow"} {helper}.')
+
+
+def finish_text(a, source, jobs, zone, queue, limit):
+    """One row per training job, what the resume moved aside, and what the completed log holds."""
+    fin, fp = a['finish'], a['records']['first_pass']
+    rows, later, log = fin['rows'], fin['rows'][1:], fp['log']
+    completion = source['completion']
+    told = later[:-1]
+    lengths = {row['stop_flag'] - row['resumed_from'] for row in told if row['stop_flag'] is not None}
+    archived = sorted(row['step'] for row in fp['checkpoints'])
+    # The README says: every finishing job but the last was told to stop after the same number of updates, and the last
+    # was told none and ran to the end of the run, where it ran the last held-out check; the first job's later saves,
+    # all weights-only, and its log sit in the archive folder, and the copy this report read is the archived log.
+    if not (told and len(lengths) == 1 and all(row['stop_flag'] is not None for row in told)
+            and later[-1]['stop_flag'] is None and later[-1]['last'] == PLANNED
+            and rows[-1]['heldout_checks'] == [PLANNED] and log['same_as_cluster_copy']
+            and all(row['archived_at'] == f'{log["archive"]}/step-{row["step"]:06d}' for row in fp['checkpoints'])
+            and all(row['kind'] == 'weights_only_checkpoint' for row in fp['checkpoints'])
+            and all(rows[0]['kept'] < step <= rows[0]['last'] for step in archived)
+            and fp['prefix']['identical_leading_rows'] == fin['resumed_from'] + 1):
+        raise ValueError('The finishing jobs no longer read as the README says')
+    ended = lambda row: row['how_it_ended'] + (f'; full restart at {row["restart_saved"]:,}' if row['restart_saved'] else '')
+    trained = lambda row: (span_text(row['first'], row['last'])
+                           + (f' ({span_text(row["first"], row["kept"])} kept)' if row['kept'] != row['updates'] else ''))
+    lines = ['## How the run was finished', '',
+             f'The run was resumed on {rows[1]["started"][:10]}, in {words(len(later))} jobs of the {queue} queue with a {limit} '
+             f'limit. The first {words(len(told))} were told to stop after {lengths.pop()} updates (`--stop-after`); at that '
+             'update each wrote a full restart and a "stopped" row, and the next job resumed from that restart. The last '
+             f'was given no stop, since update {rows[-1]["last"]:,} is the end of the run; it ran the last held-out check, '
+             f'wrote a full restart and "complete". {stops_source(later)} Times are cluster time ({zone}), from `sacct`.', '',
+             '| Job | Queue, limit | Node | Started | Ended | Resumed from | Updates trained | How it ended | Seconds per '
+             'update | H200-hours | Cost |',
+             '| --- | --- | --- | --- | --- | ---: | --- | --- | ---: | ---: | ---: |']
+    lines += [f'| {row["job"]} | {row["qos"]}, {row["time_limit"]} | {row["node"]} | {clock(row["started"])} | '
+              f'{clock(row["ended"])} | {"–" if row["resumed_from"] is None else format(row["resumed_from"], ",")} | '
+              f'{trained(row)} | {ended(row)} | {row["seconds_per_update"]:.2f} | {row["gpu_hours"]:.2f} | '
+              f'${row["cost_usd"]:.2f} |' for row in rows]
+    lines += [f'| **Total** | | | | | | **{fin["updates_trained"]:,} updates** | | | '
+              f'**{math.fsum(row["gpu_hours"] for row in rows):.2f}** | **${math.fsum(row["cost_usd"] for row in rows):.2f}** |',
+              '',
+              'Seconds per update is the wall time from the job\'s first to its last logged update, divided by the updates '
+              f'in between; the total hours are summed before rounding. Each finishing job also spent {fin["later"]["start_up_seconds"][0]:.0f}–'
+              f'{fin["later"]["start_up_seconds"][1]:.0f} s from its start to its first logged update, and '
+              f'{fin["later"]["to_end_row"][0]:.0f}–{fin["later"]["to_end_row"][1]:.0f} s from its last update to its '
+              '"stopped" or "complete" row, which follows the full restart it writes.', '',
+              f'When the run was resumed, the first job\'s weights-only saves after update {fin["resumed_from"]:,} (at '
+              f'{and_list(f"{step:,}" for step in archived)}) and its whole log ({log["bytes"]:,} bytes, SHA-256 '
+              f'{short(log["sha256"])}) were moved into `{log["archive"]}/` in the run folder, and the log was cut back to '
+              f'update {fin["resumed_from"]:,}: the completed log\'s first {fp["prefix"]["identical_leading_rows"]:,} lines '
+              f'(the start row and updates 1–{fin["resumed_from"]:,}) are byte-identical to the first job\'s. The copy of the '
+              'first job\'s log that this report reads has the archived log\'s size and SHA-256. The unfinished save of '
+              f'{rows[0]["last"]:,} was left where it was.', '',
+              f'The completed log holds updates 1–{completion["step"]:,} once each: {rows[0]["kept"]:,} from the first job '
+              f'and {and_list(format(row["kept"], ",") for row in later)} from the others, with {words(len(completion["start_rows"]))} '
+              f'start rows, {words(len(completion["stopped_rows"]))} "stopped" rows and a last "complete" row. In all '
+              f'{fin["updates_trained"]:,} updates were trained; updates {span_text(fin["retrained"]["first"], fin["retrained"]["last"])} '
+              f'({fin["retrained"]["count"]:,}) twice.', '']
+    return lines
+
+
+def pass_value(key, value):
+    return (f'{value:.1%}' if key.startswith('share') else f'{value:,.0f}' if key == 'mean_vocab'
+            else f'{value:.1f}' if key == 'bytes_per_example' else f'{value:.3f}' if key == 'regret_per_example'
+            else f'{value:.4f}')
+
+
+def pass_difference(key, cell):
+    if key.startswith('share'):
+        return f'{100 * cell["difference"]:+.1f} ± {100 * cell["standard_error"]:.1f} points'
+    digits = {'mean_vocab': 0, 'bytes_per_example': 1, 'regret_per_example': 3}.get(key, 4)
+    return f'{cell["difference"]:+,.{digits}f} ± {cell["standard_error"]:,.{digits}f}'
+
+
+def two_passes_text(a, source, measures):
+    """The section that sets the first job's own updates after the restart beside the completed run's."""
+    tp, fin = a['two_passes'], a['finish']
+    ex, c = tp['exactness'], tp['coupling']
+    at, groups, by_field, common = ex['at_first_difference'], ex['groups'], ex['by_field'], ex['common']
+    second_jobs = [row['job'] for row in fin['rows'][1:] if row['first'] <= common['last']]
+    first_log = a['records']['first_pass']['log']
+    start_row = source['events']['other_rows'][0]
+    # The README says the first job wrote the full restart the others resumed from and went on from memory: its own log
+    # holds one start row (the stage of the completed log's row at update 0), one row for each update up to its last,
+    # and nothing else, so it never loaded a restart.
+    if not (start_row['step'] == 0 and first_log['other_stages'] == {start_row['stage']: 1}
+            and first_log['rows'] == first_log['train_rows'] + 1
+            and first_log['first_update'] == 1 and first_log['train_rows'] == first_log['last_update']
+            and fin['rows'][1]['resumed_from'] == fin['resumed_from'] == common['first'] - 1):
+        raise ValueError('The first job no longer trained its updates in one go, without loading a restart; the README '
+                         'says it did')
+    rel = at['transferred_nats']['relative_difference']
+    split_, web_, domains_ = (by_field.get('settings.pretokenizer'), by_field.get('settings.chosen_web_languages'),
+                              by_field.get('settings.chosen_domains'))
+    shares_, totals, pairing = by_field.get('settings.mixture'), ex['scored_totals'], ex['pairing_records']
+    # The README says, in this order: the language shares and the tokenizer first differ together, then the
+    # vocabulary, then the pairing records, then the splitting rule, the chosen web languages and the scored totals
+    # (where the kinds first differ), then the chosen domains with the domain shares.
+    order = (by_field.get('settings.language_mix'), groups.get('settings'), groups.get('tokenizer'),
+             by_field.get('settings.vocab_size'), groups.get('paired_batch'), pairing['first_difference'], split_, web_,
+             groups.get('chosen'), tp['first_kind'], totals['first_difference'], domains_, shares_,
+             groups.get('own_tokenizer_pass'), groups.get('training_pass'))
+    if (None in order or not (order[0] == order[1] == order[2] < order[3] < order[4] == order[5] < split_ == web_
+                                == order[8] == order[9] == order[10] < domains_ == shares_)
+            or groups['own_tokenizer_pass'] != groups['training_pass'] + 1):
+        raise ValueError('The two passes no longer part in the order the README gives')
+    # The README gives the scored bytes and tokens one first difference.
+    if any(totals['first_difference_by_field'].get(key) != totals['first_difference'] for key in totals['fields']):
+        raise ValueError('The scored bytes, scored tokens and prefix bytes no longer first differ at one update; the '
+                         'README gives one update for all three')
+    left_out = ex['left_out']
+    # The README says the far offsets give no stretch, and quotes the longest run there, which must be shorter. coupling()
+    # counts every run of at least STRETCH updates as a stretch, so on its own output this cannot fail: it checks
+    # coupling() and the analysis read here, not the data.
+    if c['in_stretches_chance_high'] == 0 and not c['far_longest_run'] < STRETCH:
+        raise ValueError('The longest run at the far offsets is no longer shorter than a stretch; the README says it is')
+    chance = (f'finds no such stretch: the longest run within {CLOSE_VOCAB:,} there is {c["far_longest_run"]} updates in a '
+              'row' if c['in_stretches_chance_high'] == 0 else
+              f'puts {c["in_stretches_chance"]:.1%} of the updates in such stretches on average over those shifts (at most '
+              f'{c["in_stretches_chance_high"]:.1%})')
+    offsets = [int(k) for k, n in c['in_stretches_by_offset'].items() if n]
+    signed = lambda k: '0' if k == 0 else f'{k:+d}'.replace('-', '−')
+    rare = tp['rare']
+    # The README says the rare kinds' means differ by more than any block difference in regret per byte, but by less
+    # than two standard errors if the two groups were independent.
+    if not (abs(rare['difference']) > rare['largest_block_difference'] and rare['z_if_independent'] < 2):
+        raise ValueError('The rare kinds of the two passes no longer differ as the README says')
+    lines = ['## Two passes over the same updates', '',
+             f'Updates {span_text(common["first"], common["last"])} were trained twice from the same state: first by '
+             f'job {fin["rows"][0]["job"]}, which wrote the full restart at update {fin["resumed_from"]:,} and went on '
+             'from memory (the first pass; its log was archived, as described above), and again by jobs '
+             f'{and_list(second_jobs)}, the first of which loaded that restart (the second pass, part of the completed '
+             f'run). The two logs are compared on the {common["count"]:,} updates both hold.', '',
+             '**What is established.**', '',
+             f'- **The first {ex["leading"]} updates after the restart repeat the first pass exactly.** For updates '
+             f'{span_text(common["first"], ex["identical_through"])} the two passes logged the same values in every field '
+             'except timing, memory and the job\'s name (the '
+             f'{len(left_out["timing"]) + len(left_out["memory"]) + len(left_out["job"])} fields left out of the '
+             'comparison): the same text batch, '
+             'settings and tokenizer, the same losses, gap, gradient norm and advantage. The replay of the policy matches the '
+             'saves of both passes (see [Why the narrowing shows late](#why-the-narrowing-shows-late)).',
+             f'- **The first difference is in the training pass of update {ex["first_difference"]:,}.** Its transferred loss '
+             f'is {at["transferred_nats"]["final"]:,.3f} nats in the second pass against '
+             f'{at["transferred_nats"]["first_pass"]:,.3f} in the first (relative difference {rel:.1e}), its gap '
+             f'{at["gap_bpb"]["final"]:.4f} against {at["gap_bpb"]["first_pass"]:.4f}, its gradient norm '
+             f'{at["gradient_norm"]["final"]:.2f} against {at["gradient_norm"]["first_pass"]:.2f}. That update\'s '
+             'own-tokenizer pass, which takes no gradient, is still identical '
+             f'({at["canonical_nats"]["final"]:,.2f} nats in both). The logs do not show why the training pass differs.',
+             f'- **Then the passes part in steps.** The own-tokenizer pass differs from update {groups["own_tokenizer_pass"]:,}, '
+             'the first update after the training passes differed. The language shares and the tokenizer differ from '
+             f'{groups["settings"]:,}, the vocabulary from {by_field["settings.vocab_size"]:,} (by at most '
+             f'{ex["largest_vocab_gap_before_kinds"]:,} before {tp["first_kind"]:,}), the pairing records '
+             f'(`paired_batch_sha256`) from {pairing["first_difference"]:,}, the splitting rule, the chosen web languages '
+             f'and the scored bytes and tokens from {split_:,}, and the chosen domains and the domain shares from '
+             f'{domains_:,}. The settings are identical on {ex["settings_equal"]} of the {common["count"]:,} common updates, '
+             f'none after {ex["settings_equal_last"]:,}; the tokenizer on {ex["tokenizer_equal"]}.',
+             '- **The text drawn and the tokenizer seeds stay the same; the scored bytes and tokens stay the same until the '
+             'proposals differ in kind.** The text batch drawn for each update (`raw_batch_sha256`, the same windows) and '
+             'the tokenizer\'s random seed are equal in both passes at all '
+             f'{ex["equal_on"]["text_batch"]:,} common updates. How much of each window is scored depends on the proposed '
+             'tokenizer. The batch totals of scored bytes, scored tokens and prefix bytes '
+             f'(`{"`, `".join(totals["fields"])}`) are equal in both passes at every update through '
+             f'{totals["first_difference"] - 1:,}, on {totals["from_first_difference"]["equal"]:,} of the '
+             f'{totals["from_first_difference"]["updates"]:,} updates from {totals["first_difference"]:,}, and on '
+             f'{totals["equal"]:,} of the {common["count"]:,} in all. The hash of the batch\'s pairing records '
+             f'(`paired_batch_sha256`) is equal on {pairing["equal"]:,} of the {common["count"]:,} updates and first '
+             f'differs at {pairing["first_difference"]:,}, where the scored totals are still equal. That hash covers '
+             'more than the scored text. Each record holds a hash of the window, the window\'s length after any cuts to '
+             '85%, where it is split into prefix and continuation, and the token and byte counts of the scored '
+             'continuation. It also holds a hash of the prefix text and the continuation\'s token IDs, a flag that is always '
+             'true, and the example\'s position count. The position count is 1, plus the larger of the prefix\'s token '
+             'counts under the proposed tokenizer and under the model\'s own, plus the continuation\'s tokens (see the '
+             'fit rule). So the hash can change while the same continuation is scored: it does when the proposed '
+             'tokenizer\'s token count for a prefix differs between the passes and, in at least one pass, exceeds the '
+             'model\'s own. Neither pass drew a rejected '
+             f'proposal after update {fin["resumed_from"]:,}.', '',
+             '**The second pass is not an independent repeat.** Both passes start from the same state and draw the same '
+             f'text batches. Their proposals are identical up to update {groups["settings"] - 1:,} and of the same kind and '
+             f'splitting rule up to {tp["first_kind"] - 1:,}. After that their draws still line up more often than unrelated '
+             f'draws would, and the vocabulary size shows it. For {c["in_stretches_count"]} of the '
+             f'{c["updates"]} common updates from {c["first"]:,} ({c["in_stretches"]:.0%}), the second pass\'s vocabulary is '
+             f'within {CLOSE_VOCAB:,} of the first pass\'s at one fixed offset of up to {LAG} updates either way for at least '
+             f'{STRETCH} updates in a row: the second pass at update u against the first pass at u + k, with k from '
+             f'−{LAG} to +{LAG}; the stretches found are at k = {and_list(signed(k) for k in offsets)}. Pairing the '
+             f'second pass at update u with the first pass {FAR[0]}–{FAR[1]} updates away, either way, stands in for '
+             f'unrelated draws. Searching each of those shifts the same way, at offsets of up to {LAG} updates either way '
+             'around it '
+             f'({FAR[0] - LAG}–{FAR[1] + LAG} updates away in all), {chance}. By range, the share of updates in the '
+             'stretches found is '
+             + and_list(f'{block["in_stretches"]:.0%} in {span_text(block["first"], block["last"])}' for block in c['blocks'])
+             + f'. At the same update the two vocabularies are within {CLOSE_VOCAB:,} in {c["same_update"]:.1%} of these '
+             f'updates, against {c["same_update_chance"]:.1%} for the second pass paired with first-pass updates '
+             f'{FAR[0]}–{FAR[1]} updates away, and the kinds of tokenizer agree in '
+             f'{c["kind"]["observed"]:.1%}, against {c["kind"]["independent"]:.1%} expected for independent draws with the '
+             'same frequencies. So differences between the passes likely understate how much an independent run would '
+             'differ. '
+             f'They do show how far late results can move after a small change at update {ex["first_difference"]:,}.', '',
+             'Block means of the two passes. Both passes draw the same windows at each update, so the differences are taken '
+             'update by update; the standard error is that of the mean of those differences, with the updates taken as '
+             'independent:', '',
+             '| Updates | Measure | First pass | Second pass | Second minus first |', '| --- | --- | ---: | ---: | ---: |']
+    for block in tp['blocks']:
+        for i, (key, label, _) in enumerate(PASS_MEASURES):
+            cell = block[key]
+            lines.append(f'| {span_text(block["first"], block["last"]) if i == 0 else ""} | {label} | '
+                         f'{pass_value(key, cell["first"])} | {pass_value(key, cell["second"])} | {pass_difference(key, cell)} |')
+    largest = tp['largest_z']
+    lines += ['', f'None of the {len(tp["blocks"]) * len(PASS_MEASURES)} differences reaches two standard errors; the '
+              f'largest is in {measures[largest["measure"]].split(" (")[0].lower()}, {span_text(largest["first"], largest["last"])} '
+              f'({largest["z"]:.1f} standard errors). Small groups of proposals differ more: in '
+              f'{span_text(rare["first_update"], rare["last_update"])} the first pass drew {rare["first"]["proposals"]} '
+              f'proposals not built from web text alone (mean regret per byte {rare["first"]["regret_per_byte"]:.4f} ± '
+              f'{rare["first"]["standard_error"]:.4f}), the second pass {rare["second"]["proposals"]} '
+              f'({rare["second"]["regret_per_byte"]:.4f} ± {rare["second"]["standard_error"]:.4f}). The second pass\'s mean '
+              f'is {"lower" if rare["difference"] < 0 else "higher"} by {abs(rare["difference"]):.4f} (from the unrounded '
+              'means), more than any block '
+              f'difference in regret per byte (at most {rare["largest_block_difference"]:.4f}), but with the two groups '
+              f'taken as independent that is {rare["z_if_independent"]:.1f} standard errors, so it may be noise.', '']
+    policies = tp['policies']
+    keys = ('p_one_domain', 'p_web_only', 'p_web_only_ar', 'p_no_regex')
+    largest_p = max(abs(entry['first'][key] - entry['second'][key]) for entry in policies.values() for key in keys)
+    largest_v = max(abs(entry['first']['mean_vocab'] - entry['second']['mean_vocab']) for entry in policies.values())
+    lines += ['The two passes\' saved policies, from their parameters (which differ by at most '
+              + and_list(f'{entry["largest_parameter_difference"]:.3f} at the {int(step):,} save' for step, entry in policies.items())
+              + '):', '',
+              '| Save | Pass | One domain | Web only | Web only, Arabic only | No-regex rule | Mean vocabulary (policy) |',
+              '| ---: | --- | ---: | ---: | ---: | ---: | ---: |']
+    for step, entry in policies.items():
+        for name in ('first', 'second'):
+            values = entry[name]
+            lines.append(f'| {int(step):,} | {name} | ' + ' | '.join(f'{values[key]:.4f}' for key in keys)
+                         + f' | {values["mean_vocab"]:,.0f} |')
+    held, scatter = tp['heldout'][-1], tp['heldout_scatter']
+    lines += ['', f'These probabilities differ between the passes by at most {largest_p:.4f}, and the mean vocabulary by at '
+              f'most {largest_v:,.0f}.', '',
+              f'Both passes ran the held-out check at {held["update"]:,}. Both scored the tokenizer found at update '
+              f'{held["winner_update"]:,} (the same tokenizer hash) on the same {held["passages"]} passages, so the difference '
+              'between the two checks comes from the model, not from the text or the tokenizer. The gap was '
+              f'{held["first"]["gap"]:+.4f} in the first pass and {held["second"]["gap"]:+.4f} in the second '
+              f'({held["second"]["gap"] - held["first"]["gap"]:+.4f}); the own-tokenizer BPB {held["first"]["own"]:.4f} and '
+              f'{held["second"]["own"]:.4f}; the own BPB on legal-en {held["first"]["legal"]:.4f} and '
+              f'{held["second"]["legal"]:.4f}. That tokenizer\'s {scatter["checks"]} checks in the completed run '
+              f'({span_text(scatter["first"], scatter["last"])}) scatter around their straight-line trend with a standard '
+              f'deviation of {scatter["residual_sd"]:.4f}, and consecutive checks moved by {scatter["consecutive"][0]:+.4f} to '
+              f'{scatter["consecutive"][1]:+.4f}. The two passes\' checks differ by less than that scatter.', '']
+    return lines
+
+
+def checkpoint_text(a, source, receipts, checkpoints, hub):
+    """The step folders of the completed run, the first pass's two saves and the unfinished save, and what the receipts
+    show of where they are published."""
+    cp, fin, config, end = a['checkpoints'], a['finish'], source['run_config'], source['ending']
+    unfinished, first_pass = end['unfinished_save'], a['records']['first_pass']['checkpoints']
+    first_job = fin['rows'][0]['job']
+    folder = receipts['folder']
+    stops = [row['restart_saved'] for row in fin['rows'][1:]]
+    standard = {row['step']: row for row in receipts['checkpoints']}
+    # The README says: every receipt of the completed run's folders sits at the run's own step path and is current, and
+    # the full restarts the finishing jobs wrote are the ones at their stops.
+    if not (all(row['path_in_repo'] == f'{folder}/step-{step:06d}' and not row['replaced_by'] for step, row in standard.items())
+            and sorted(row['step'] for row in checkpoints if row['job'] != first_job) == stops
+            and all(row['kind'] == 'full_restart_checkpoint' for row in checkpoints if row['job'] != first_job)):
+        raise ValueError('The step folders and their receipts no longer read as the README says')
+    lines = ['## Checkpoints and verification', '',
+             f'The completed run saved {cp["folders"]} step folders; '
+             + ('every one has an upload receipt.' if cp['published'] == cp['folders']
+                else f'an upload receipt exists for {cp["published"]} of them.'), '',
+             '| Step folders | Kind | Files each | Size each | Written by | On Hugging Face |',
+             '| --- | --- | ---: | ---: | --- | --- |']
+    groups = {}
+    for row in checkpoints:
+        groups.setdefault((row['published'] != 'yes', not row['kind'].startswith('full'), row['job'] != first_job), []).append(row)
+    for key in sorted(groups):
+        rows = groups[key]
+        files = {row['files'] for row in rows}
+        if len(files) != 1:
+            raise ValueError('Step folders of one kind no longer hold the same number of files')
+        ending = ' and at the end' if key[2] and fin['rows'][-1]['stop_flag'] is None and any(
+            row['step'] == fin['rows'][-1]['last'] for row in rows) else ''
+        kind = 'weights only' if key[1] else 'full restart' + (f', at each stop{ending}' if key[2] else '')
+        lines.append(f'| {step_listing([row["step"] for row in rows], config["weights_every"], cp["full_restarts"])} | '
+                     f'{kind} | {files.pop()} | {sizes(row["bytes"] for row in rows)} | '
+                     f'{and_list(sorted({row["job"] for row in rows}))} | {"no receipt" if key[0] else "yes, receipt"} |')
+    again = [row for row in receipts['first_pass_checkpoints'] if not row['replaced_by']]
+    if first_pass:
+        kinds = {row['kind'] for row in first_pass}
+        files = {row['files'] for row in first_pass}
+        archive = {row['archived_at'].rsplit('/', 1)[0] for row in first_pass}
+        if len(kinds) != 1 or len(files) != 1 or len(archive) != 1:
+            raise ValueError("The first pass's saves no longer share a kind, a size and a folder")
+        places = {row['path_in_repo'].rsplit('/', 1)[0] for row in again}
+        lines.append(f'| {and_list(format(row["step"], ",") for row in first_pass)} (first pass) | '
+                     f'{"weights only" if kinds.pop().startswith("weights") else "full restart"}, moved to '
+                     f'`{archive.pop()}/` | {files.pop()} | {sizes(row["bytes"] for row in first_pass)} | {first_job} | '
+                     + (f'yes, under `{places.pop()[len(folder) + 1:]}/`' if len(places) == 1 and len(again) == len(first_pass)
+                        else 'no current receipt') + ' |')
+    published_rows = [row for row in checkpoints if row['published'] == 'yes']
+    earliest = next(row for row in published_rows if row['verified_at_utc'] == cp['first_verified'])
+    latest = next(row for row in published_rows if row['verified_at_utc'] == cp['last_verified'])
+    lines += [f'| {end["last_update"]:,} (unfinished) | full restart, not finished | {len(unfinished["files"])} | '
+              f'{gb(sum(unfinished["files"].values()))} | {first_job} | no |', '',
+              f'Each folder of the completed run is uploaded from the cluster to [{receipts["repo"]}, folder '
+              f'{folder}]({hub}) '
+              + (f'(linked at commit `{cp["latest_commit"][:7]}`, the newest receipt\'s; each folder\'s commit is in '
+                 '[data/checkpoints.csv](data/checkpoints.csv)), ' if cp['latest_commit'] else '')
+              + f'as `{folder}/step-NNNNNN/` with its `manifest.json`, compared with its manifest on the Hub, '
+              'and given a receipt. For this report every receipt was checked again against its manifest: the manifest\'s '
+              'SHA-256, and each file\'s path, size and SHA-256. The earliest folder receipt '
+              f'(step-{earliest["step"]:06d}) was verified at {clock(cp["first_verified"])} UTC, the latest '
+              f'(step-{latest["step"]:06d}) at {clock(cp["last_verified"])} UTC. Weights-only folders '
+              'hold `lm.pt`, `hypernet/` and `policy.pt`; full restarts also hold `optimizer.pt` and `state.pt`.', '',
+              receipts_text(receipts, first_pass, cp['unpublished_steps']), '']
+    return lines
+
+
+def cost_text(a, jobs, run_jobs, zone):
+    """Every job of the experiment with its cost, and the account's usage report before and after the finishing jobs."""
+    usage, before = jobs['hyakusage'], jobs['hyakusage_before_resume']
+    later = run_jobs[1:]
+    allocations = {json.dumps(job['allocation'], sort_keys=True) for job in jobs['jobs']}
+    # The README says: every job had the same allocation; the usage report after the finishing jobs counts every job of
+    # the experiment, the one before counts all but the finishing jobs, and the budget use rose by their cost.
+    if not (len(allocations) == 1 and usage['jobs'] == len(jobs['jobs']) and before['jobs'] == len(jobs['jobs']) - len(later)
+            and abs(usage['budget']['used_usd'] - before['budget']['used_usd'] - jobs['resume_total']['cost_usd']) < .01
+            and usage['budget']['budget_usd'] == before['budget']['budget_usd']):
+        raise ValueError('The jobs and the usage report no longer read as the README says')
+    allocation = jobs['jobs'][0]['allocation']
+    fin, pace, common = a['finish'], a['two_passes']['pace'], a['two_passes']['exactness']['common']
+    by2000 = a['run']['logged_seconds_by2000']
+    slowest = max(by2000, key=lambda row: row['mean'])
+    peak = by2000.index(slowest)
+    means = [row['mean'] for row in by2000]
+    # The README says: over the same updates the two passes' logged update times are close; and in the completed run
+    # the logged update times rose block by block to their highest, in a block that is neither the first nor the last,
+    # and then fell block by block to the last block, the fastest.
+    if not (abs(pace['second'] - pace['first']) < .25 * (fin['first_job']['seconds_per_update'] - fin['later']['seconds_per_update'][1])
+            and 0 < peak < len(by2000) - 1 and means[:peak + 1] == sorted(means[:peak + 1])
+            and means[peak:] == sorted(means[peak:], reverse=True) and means[-1] == min(means)):
+        raise ValueError('The pace of the first job against the finishing jobs no longer reads as the README says')
+    # ... and most of the difference in pace is which updates each job ran: the first job's own logged time per update
+    # over all its updates exceeds its time over the updates both passes trained by more than half of the gap between
+    # its pace and that of every finishing job.
+    if not all(pace['first_job_all'] - pace['first'] > .5 * (fin['first_job']['seconds_per_update'] - seconds)
+               for seconds in fin['later']['seconds_per_update']):
+        raise ValueError('Which updates each job ran no longer explains most of the difference in pace; the README says '
+                         'it does')
+    lines = ['## Jobs and cost', '',
+             f'The experiment ran {len(jobs["jobs"])} jobs, each with one H200 and the default {allocation["cpu"]} CPUs '
+             f'and {allocation["mem"]}, costed at ${jobs["usd_per_gpu_hour"]:.2f} per H200-hour:', '',
+             '| Job | Part | State | Elapsed | Start | End | Node | H200-hours | Cost |',
+             '| --- | --- | --- | --- | --- | --- | --- | ---: | ---: |']
+    lines += [f'| {job["job"]} | {job["part"]} | {job["state"]} ({job["exit"]}) | {job["elapsed"]} | {clock(job["start"])} | '
+              f'{clock(job["end"])} | {job["node"]} | {job["gpu_hours"]:.2f} | ${job["cost_usd"]:.2f} |' for job in jobs['jobs']]
+    lines += [f'| **Total** | | | | | | | **{a["jobs"]["total_gpu_hours"]:.2f}** | **${a["jobs"]["total_cost"]:.2f}** |', '',
+              f'Times are cluster time ({zone}), from `sacct`; the total hours are summed before rounding. The '
+              f'{words(len(run_jobs))} jobs of the run took '
+              f'{a["jobs"]["run_gpu_hours"]:.2f} H200-hours (${a["jobs"]["run_cost"]:.2f}), of which the {words(len(later))} '
+              f'finishing jobs took {a["jobs"]["resume_gpu_hours"]:.2f} (${a["jobs"]["resume_cost"]:.2f}). The account\'s '
+              f'usage report (`hyakusage`, {usage["period"][0]} to {usage["period"][1]}) lists {usage["jobs"]} jobs, '
+              f'{usage["billable_gpu_hours"]:.2f} billable GPU-hours and ${usage["cost_usd"]:.2f}; the account\'s budget use '
+              f'went from ${before["budget"]["used_usd"]:.2f} before the finishing jobs to ${usage["budget"]["used_usd"]:.2f} '
+              f'after them (of ${usage["budget"]["budget_usd"]:.0f}). From first to last logged update, the first job took '
+              f'{fin["first_job"]["seconds_per_update"]:.2f} s per update and the finishing jobs '
+              f'{fin["later"]["seconds_per_update"][0]:.2f}–{fin["later"]["seconds_per_update"][1]:.2f} s. Most of that '
+              'difference is which updates each job ran. Over the same updates, '
+              f'{span_text(common["first"], common["last"])}, the logged update times (`step_seconds`) average '
+              f'{pace["first"]:.2f} s in the first job and {pace["second"]:.2f} s in the finishing jobs. Over all its '
+              f'updates ({span_text(fin["rows"][0]["first"], fin["rows"][0]["last"])}) the first job\'s logged update times '
+              f'average {pace["first_job_all"]:.2f} s: the run\'s last updates are its fastest. In the completed run the '
+              f'logged update times rose from {by2000[0]["mean"]:.2f} s on average in '
+              f'{span_text(by2000[0]["first"], by2000[0]["last"])} to {slowest["mean"]:.2f} s in '
+              f'{span_text(slowest["first"], slowest["last"])}, then fell to {by2000[-1]["mean"]:.2f} s in '
+              f'{span_text(by2000[-1]["first"], by2000[-1]["last"])}; over all its updates they average '
+              f'{a["run"]["mean_logged_seconds"]:.2f} s.', '']
+    return lines
+
+
 def readme(a, source, jobs, receipts, checkpoints):
     r, p, k, m, n, o = a['reward'], a['proposals'], a['kinds'], a['milestones'], a['noise'], a['outside']
     pol, run, cp, design = a['policy'], a['run'], a['checkpoints'], a['design']
     end, prov, patch, config = source['ending'], source['provenance'], source['patch'], source['run_config']
+    fin, tp, first_log = a['finish'], a['two_passes'], a['records']['first_pass']
     resume = end['resume']
+    # The README says: while the first job trained, the resume helper ran only in check-only mode, refused every time
+    # and submitted nothing.
     if not (resume['modes'] == ['check'] and resume['refused'] == resume['check_runs'] and not resume['submitted']
             and resume['all_before_job_end']):
         raise ValueError('The resume records no longer read as the README says')
@@ -1348,12 +2280,20 @@ def readme(a, source, jobs, receipts, checkpoints):
     arabic = next(v for v in trend.values() if 'Arabic' in v['winner'])
     hindi_update = next(int(key) for key, v in trend.items() if 'Hindi' in v['winner'])
     arabic_update = next(int(key) for key, v in trend.items() if 'Arabic' in v['winner'])
-    run_job = next(job for job in jobs['jobs'] if job['part'].startswith('The run'))
-    limit_hours = elapsed_seconds(run_job['timelimit']) / 3600
+    run_jobs = sorted((job for job in jobs['jobs'] if job.get('run_job')), key=lambda job: job['run_job'])
+    first_job, later_jobs = run_jobs[0], run_jobs[1:]
+    rows_ = fin['rows']
+    later_rows = rows_[1:]
+    limit_hours = elapsed_seconds(first_job['timelimit']) / 3600
+    later_limits = {row['time_limit'] for row in later_rows}
+    later_qos = {row['qos'] for row in later_rows}
+    if len(later_limits) != 1 or len(later_qos) != 1:
+        raise ValueError('The finishing jobs no longer share one queue and time limit; the README says they do')
+    later_limit = hours_text(elapsed_seconds(later_limits.pop()))
+    later_queue = later_qos.pop()
     per_ex = r['per_example_since_6000']
     zone = f'UTC{jobs["utc_offset_hours"]:+d}'.replace('-', '−')
     unfinished = end['unfinished_save']
-    gb = lambda value: f'{value / 1e9:,.2f} GB'
     pilot = a['pilot']
     narrow_slope = [min(-row['slope_per_1000'] for row in k['narrow_slopes']), max(-row['slope_per_1000'] for row in k['narrow_slopes'])]
     fixed = k['web_ar_fixed_vocab']
@@ -1362,35 +2302,83 @@ def readme(a, source, jobs, receipts, checkpoints):
     lex_late = lex[tuple(a['windows']['late'])]
     lex_web_ar_start = next(row for row in o['lexical'] if row['web-ar']['proposals'] >= 30)
     replay = pol['replay']
-    kinds_late = {row['kind']: row for row in k['rows'] if row['first'] == 18001}
+    kinds_late = {row['kind']: row for row in k['rows'] if row['first'] == a['windows']['late2'][0]}
     kinds_early = {row['kind']: row for row in k['rows'] if row['first'] == 8001}
     code = prov['code']
     github = f'https://github.com/{code["repository"]}'
     hub = (f'https://huggingface.co/{receipts["repo"]}/tree/{cp["latest_commit"]}/{receipts["folder"]}'
            if cp['latest_commit'] else f'https://huggingface.co/{receipts["repo"]}/tree/main/{receipts["folder"]}')
     outside_late = [row for row in o['by2000'] if row['first'] > 16000]
-    outside_late_count = sum(row['proposals'] for row in outside_late)
-    steady = [row['regret_per_byte'] for row in o['by2000'] if row['first'] > 6000 and row['last'] <= 16000]
-    if min(row['regret_per_byte'] for row in outside_late) < max(steady):
-        raise ValueError('Regret per byte outside the niche no longer rises late; the README says it does')
+    outside_before = [row for row in o['by2000'] if 6000 < row['first'] <= 16000]
+    steady = [row['regret_per_byte'] for row in o['by2000'] if row['first'] > 6000]
+    tail_outside = tp['rare']
+    # The README says: regret per byte of the proposals not built from web text alone fell from its first block of
+    # 2,000 updates, which lies above every block from 6,001 on; from 6,001 on every block lies in one narrow band,
+    # whose two ends it prints; and the first pass's own updates after the restart gave a higher mean than that band.
+    if not (o['by2000'][0]['regret_per_byte'] > max(steady) and max(steady) - min(steady) < .002
+            and tail_outside['first']['regret_per_byte'] > max(steady)):
+        raise ValueError('Regret per byte outside the niche no longer reads as the README says')
+    # ... and of the two blocks after update 16,000, the first is the highest block since 6,001 and the second lies
+    # inside the range of the blocks from 6,001 to 16,000.
+    if not (len(outside_late) == 2 and outside_before):
+        raise ValueError('The blocks of 2,000 updates no longer number two after update 16,000 and some from 6,001 to '
+                         '16,000; the README describes those')
+    before_range = (min(row['regret_per_byte'] for row in outside_before), max(row['regret_per_byte'] for row in outside_before))
+    if not (outside_late[0]['regret_per_byte'] > before_range[1] and outside_late[0]['regret_per_byte'] == max(steady)):
+        raise ValueError('The first block after update 16,000 is no longer the highest since 6,001; the README says it is')
+    if not before_range[0] <= outside_late[1]['regret_per_byte'] <= before_range[1]:
+        raise ValueError('The last block is no longer inside the range of the blocks from 6,001 to 16,000; the README says '
+                         'it is')
+    # The README gives the fourth block's value as the value "by update 8,000".
+    if o['by2000'][3]['last'] != 8000:
+        raise ValueError('The fourth block of 2,000 updates no longer ends at update 8,000; the README dates its value '
+                         'by that update')
+    plateau = [row['regret_per_byte'] for row in r['by1000'] if row['first'] > BRIEF_LATE[0] - 1]
+    # The README says: from update 16,001 regret per byte stayed in a band much narrower than its rise.
+    if not max(plateau) - min(plateau) < .1 * (late['regret_per_byte'] - r['flat']['low']):
+        raise ValueError('Regret per byte no longer stays level after update 16,000; the README says it does')
     d1 = decomp[1]
+    ex, coupled, pass_rows = tp['exactness'], tp['coupling'], tp['blocks']
+    resumed, retrained = fin['resumed_from'], fin['retrained']
+    later = fin['later']
+    at = ex['at_first_difference']
+    largest = tp['largest_z']
+    measures = {key: label for key, label, _ in PASS_MEASURES}
+    comparisons = len(pass_rows) * len(PASS_MEASURES)
+    # The README says no block difference between the passes reaches two standard errors.
+    if not largest['z'] < 2:
+        raise ValueError('A block difference between the two passes now reaches two standard errors; the README says none does')
+    held = tp['heldout'][-1]
+    restarts = [row['resumed_from'] for row in later_rows]
+    first_replay = tp['replay']
+    # The README says the policy was still narrowing between its last two saves: toward web only, toward Arabic only and
+    # toward smaller vocabularies.
+    if not (final['p_web_only'] > pol['previous']['p_web_only'] and final['p_web_only_ar'] > pol['previous']['p_web_only_ar']
+            and final['mean_vocab'] < pol['previous']['mean_vocab']):
+        raise ValueError('The policy no longer narrowed between its last two saves; the README says it did')
     lines = [
-        f'# Online tokenizer training with the gap reward: updates 1–{run["updates"]:,} of {a["planned"]:,}', '',
+        f'# Online tokenizer training with the gap reward: {run["updates"]:,} updates', '',
         f"The upstream author's on-the-fly tokenizer training ([{code['repository']}]({github}), branch "
         f"[`{code['branch']}`]({github}/tree/{code['branch']}), commit [`{code['commit']}`]({github}/commit/{code['commit']})) "
-        f"was run from the {prov['start']['run']} checkpoint on one Tillicum H200 (job "
-        f"{run_job['job']}), with one change: the tokenizer policy is rewarded with the paired transfer gap (\"regret\") "
-        f'instead of raw BPB (bits per byte). It was planned for {a["planned"]:,} updates and **stopped at update '
-        f'{run["updates"]:,} when '
-        f"the job reached its {limit_hours:.0f}-hour time limit**; the last {run['missing']:,} updates did not run, and the run is "
-        'incomplete. What it shows:', '',
+        f"was run from the {prov['start']['run']} checkpoint on Tillicum, one H200 per job, with one change: the tokenizer "
+        'policy is rewarded with the paired transfer gap ("regret") instead of raw BPB (bits per byte). It ran all '
+        f'{a["planned"]:,} planned updates, in {words(len(rows_))} jobs. The first job ({first_job["job"]}) was killed at its '
+        f'{limit_hours:.0f}-hour time limit after update {rows_[0]["last"]:,}. {words(len(later_rows)).capitalize()} jobs with a {later_limit} limit then '
+        f'continued from its full restart at update {resumed:,}, each from the full restart the one before it wrote, and '
+        f'trained updates {span_text(later["first"], later["last"])}, '
+        f'so updates {span_text(retrained["first"], retrained["last"])} were trained twice. This report analyses the '
+        f'completed run: updates 1–{resumed:,} from the first job and {span_text(later["first"], later["last"])} from the '
+        f'other {words(len(later_rows))}. The first job\'s own updates {span_text(retrained["first"], retrained["last"])} '
+        '(the "first pass") are compared with the same updates of the completed run (the "second pass") in '
+        '[Two passes over the same updates](#two-passes-over-the-same-updates). What it shows:', '',
         f'- **The policy\'s proposals narrowed in steps.** It dropped the regex splitting rule, then moved to one-domain tokenizers, '
         f'then to web text only, then to one language inside web. In updates {L}, {late["share_narrow"]:.1%} of proposals '
-        f'were built from web text alone that was at least {a["constants"]["kind_share"]:.0%} Arabic, Hindi or Russian, '
-        f'against {b(10001, 11000)["share_narrow"]:.1%} in 10,001–11,000.',
+        f'were built from web text alone, at least {a["constants"]["kind_share"]:.0%} of it in one language, Arabic, Hindi '
+        f'or Russian, against {b(10001, 11000)["share_narrow"]:.1%} in 10,001–11,000.',
         f'- **Regret per byte rose because of what the policy picked.** The average went '
         f'from {r["flat"]["low"]:.3f}–{r["flat"]["high"]:.3f} (blocks of 1,000 updates to '
-        f'{r["flat"]["last"]:,}) to {late["regret_per_byte"]:.4f} in {L}. Per example it did not rise (between '
+        f'{r["flat"]["last"]:,}) to {late["regret_per_byte"]:.4f} in {L}; from update {BRIEF_LATE[0]:,} on it stayed at '
+        f'{min(plateau):.4f}–{max(plateau):.4f}. Per example it did not rise (between '
         f'{per_ex["low"]:.2f} and {per_ex["high"]:.2f} nats in every block of 1,000 updates from {per_ex["first"]:,} to '
         f'{per_ex["last"]:,}), while the text scored per example fell from {r["first500"]["bytes_per_example"]:.0f} bytes '
         f'(updates {span_text(r["first500"]["first"], r["first500"]["last"])}) to {last500["bytes_per_example"]:.0f} '
@@ -1401,16 +2389,26 @@ def readme(a, source, jobs, receipts, checkpoints):
         f'- **The model kept learning the narrow tokenizers; tokenizers not built from web text alone stopped improving.** '
         f'At matched settings the narrow kinds\' regret per byte fell by {narrow_slope[0]:.4f}–{narrow_slope[1]:.4f} per '
         f'1,000 updates after update {k["slopes_after"]:,}. For tokenizers built from one other domain, or from two or more '
-        f'domains, it stayed at {min(steady):.3f}–{max(steady):.3f} in every block of 2,000 updates from 6,001 to 16,000 and '
-        f'rose slightly after that, on few proposals ({outside_late_count}); the hypernetwork\'s lexical alignment loss '
-        f'(a side loss, not part of the reward) on one-other tokenizers has risen since about update '
-        f'{o["lexical_trough"]["last"]:,}. Whether this means transfer to tokenizers in general got worse is not '
+        f'domains, it stayed at {min(steady):.4f}–{max(steady):.4f} in every block of 2,000 updates from 6,001 to '
+        f'{o["by2000"][-1]["last"]:,}; with vocabulary, splitting rule and domain held fixed it rose by '
+        f'{o["trend"]["slope_per_1000"]:.5f} ± {o["trend"]["se"]:.5f} per 1,000 updates after update 8,000. The '
+        'hypernetwork\'s lexical alignment loss (a side loss, not part of the reward) on one-other tokenizers has risen since '
+        f'about update {o["lexical_trough"]["last"]:,}. Whether this means transfer to tokenizers in general got worse is not '
         'established: the held-out evaluation over the 1,000 pool tokenizers was not run on these checkpoints, and there is '
         f'no matched {prov["start"]["run"]} continuation.',
         f'- **The held-out checks cannot show progress on tokenizers in general.** Since update {hindi["first"]:,} they score one fixed '
         f'Hindi-only tokenizer (gap {hindi["gap_first"]:+.3f} at {hindi["first"]:,}, {hindi["gap_last"]:+.3f} at {hindi["last"]:,}); '
         f'the model\'s own held-out BPB has stayed at {m["own_since_4000"][0]:.3f}–{m["own_since_4000"][1]:.3f} since update '
-        '4,000.', '',
+        '4,000.',
+        f'- **Training updates {span_text(retrained["first"], retrained["last"])} a second time gave block averages within '
+        f'two standard errors of the first time, but that is a weak test.** For {ex["leading"]} updates after the restart '
+        'the second pass logged the same values as the first (timing, memory and the job\'s name aside); the two first '
+        f'differ at update {ex["first_difference"]:,}, '
+        f'and their proposals first differ in kind at {tp["first_kind"]:,}. None of the {comparisons} block-mean '
+        'differences between the passes reaches two standard errors, and their held-out checks at '
+        f'{held["update"]:,} differ by {abs(held["second"]["gap"] - held["first"]["gap"]):.4f} in gap. But the second pass '
+        'is not an independent repeat: it draws the same text batches, and many of its proposals line up with the first '
+        'pass\'s. So these differences likely understate how much an independent run would differ.', '',
         '## What ran', '',
         "One update proposes a tokenizer, builds it, and trains the model once on text read through it. The settings:", '',
         '| Item | As run |', '| --- | --- |',
@@ -1422,7 +2420,11 @@ def readme(a, source, jobs, receipts, checkpoints):
         f'| Proposal | Vocabulary size {design["vocab_min"]:,}–{design["vocab_max"]:,}; splitting rule regex, line256 or '
         f'no-regex; a non-empty subset of {design["domains"]} domains with shares; language subsets and shares for web and '
         f'for Wikipedia ({design["languages"]} languages). A byte-level Unigram tokenizer is built from a '
-        f'{design["sample_mb"]} MB sample with those shares. |',
+        f'{design["sample_mb"]} MB sample with those shares. A draw whose tokenizer cannot be built is rejected and drawn '
+        f'again: {run["rejected_draws"]} draws in the run, {run["rejected_for_bytes"]} because a text source holds fewer '
+        f'bytes than the draw asks of it and {run["rejected_for_pieces"]} because the text has too few distinct pieces '
+        'for the requested vocabulary. The policy\'s step for an update includes its rejected draws, with the same '
+        'advantage as the accepted one. |',
         f'| Batch | {design["examples"]} windows of up to {design["window_characters"]} characters, drawn with a fixed seed '
         'before the policy proposes, so the policy does not choose them. How much of each window is used depends on the '
         'proposed tokenizer, and so can which windows are replaced (see the fit rule). Each is cut near its midpoint into a '
@@ -1438,7 +2440,8 @@ def readme(a, source, jobs, receipts, checkpoints):
         f'baseline (decay {design["baseline_decay"]}), one Adam step at learning rate {design["learning_rate"]}, entropy '
         f'weight {config["entropy"]}, no floor. |',
         f'| Seeds | seed {config["seed"]}, action seed {config["action_seed"]}, generation seed {config["generation_seed"]} |',
-        f'| Saves | weights every {config["weights_every"]} updates, full restart every {config["full_restart_every"]:,} |',
+        f'| Saves | weights every {config["weights_every"]} updates, full restart every {config["full_restart_every"]:,} and '
+        'at the update a job was told to stop after |',
         f'| Held-out checks | planned at updates ' + ', '.join(f'{step:,}' for step in config['milestones'][:4])
         + f' and every 1,000 to {config["milestones"][-1]:,} ({len(config["milestones"])}); {len(m["rows"])} ran, the last '
         f'at {m["last"]:,} |',
@@ -1451,65 +2454,18 @@ def readme(a, source, jobs, receipts, checkpoints):
         f'patch records it: in a {patch["rehearsal"]["updates"]}-update rehearsal of {patch["rehearsal"]["commit"]} on '
         f'Tillicum, the raw-BPB reward had a correlation of {patch["rehearsal"]["raw_bpb_canonical_correlation"]:.2f} with the '
         f'own-tokenizer BPB of the same batches ({patch["rehearsal"]["variance_share_percent"]}% of its variance was the '
-        'difficulty of the text batch). The owner approved the change before the run.', '',
-        '## How it ended', '',
-        f'The job ran into its {limit_hours:.0f}-hour limit without reacting to the stop signal. Times are cluster time ({zone}).', '',
-        '| Time | Event |', '| --- | --- |',
-        f'| {clock(run_job["submit"])} | Job {run_job["job"]} submitted ({run_job["qos"]} QoS, limit {run_job["timelimit"]}) |',
-        f'| {clock(run_job["start"])} | Job started on {run_job["node"]}; first update logged at {clock(end["first_update_logged"])[11:]} |',
-        f'| {clock(end["signal_due"])} | {end["stop_signal"]} due, {end["signal_lead_seconds"] // 60} minutes before the '
-        f'limit (start plus the time limit: {clock(end["limit"])[11:]}). The launcher should finish the update, write a '
-        'full restart and report "stopped". No reaction. |',
-        f'| {clock(end["signal_sent_by_hand"])} | The same signal sent by hand (time recorded when it was sent; it is in '
-        'none of the files this report reads). No reaction. |',
-        f'| {clock(end["job_end"])} | Slurm ends the job, {end["seconds_past_limit"]} s after its limit (sacct end, state '
-        f'{end["job_state"]}) |',
-        f'| {clock(end["last_updates"][-2]["logged"])}, {clock(end["last_updates"][-1]["logged"])[11:]} | Updates '
-        f'{end["last_updates"][-2]["step"]:,} and {end["last_updates"][-1]["step"]:,} logged; the launcher starts a full save |',
-        f'| {clock(end["batch"]["end"])} | The batch step is killed ({end["batch"]["state"]}, exit {end["batch"]["exit"]}) '
-        'before the save is finished |', '',
-        f'The last logged update is **{end["last_update"]:,}**; `status.json` still says stage "{end["status_stage"]}", and the '
-        'log has no "stopped" row. Why the signal had no effect is not known. The kill left an unfinished save of update '
-        f'{end["last_update"]:,}: its {"" if not unfinished["missing"] else "partial "}files ' + ', '.join(
-            f'`{name}`' for name in unfinished['same_size']) + f' have the sizes of the step-{unfinished["compared_with"]:,} '
-        'full restart' + (' (' + ', '.join(f'`{name}`' for name in unfinished['different_size'])
-                          + ', whose size varies from save to save, differs)' if unfinished['different_size'] else '')
-        + ', but it has no manifest, was not validated and is not published. Its policy parameters equal the '
-        f'policy replayed through update {end["last_update"]:,} up to floating-point rounding (largest difference '
-        f'{replay["unfinished_difference"]:.0e}). No resume was submitted: the owner put it on hold. (While the job was '
-        f'still training, the resume helper was run {end["resume"]["check_runs"]} times in check-only mode; each run '
-        f'refused and none submitted a job.) A resume would restart from the full restart at {cp["latest_full"]:,}.', '',
-        '## Checkpoints and verification', '',
-        f'The run saved {cp["folders"]} step folders; '
-        + (f'every one has an upload receipt.' if cp['published'] == cp['folders']
-           else f'an upload receipt exists for {cp["published"]} of them.'), '',
-        '| Step folders | Kind | Files each | Size each | On Hugging Face |', '| --- | --- | ---: | ---: | --- |']
-    groups = {}
-    for row in checkpoints:
-        key = (row['kind'], row['published'])
-        groups.setdefault(key, []).append(row)
-    for (kind_name, published), rows in sorted(groups.items(), key=lambda item: (item[0][1] != 'yes', item[0][0])):
-        steps = [row['step'] for row in rows]
-        listing = (', '.join(f'{s:,}' for s in steps) if len(steps) <= 9
-                   else f'{steps[0]:,}–{steps[-1]:,}, every {config["weights_every"]:,} between the full restarts '
-                        f'({len(steps)})')
-        lines.append(f'| {listing} | {"full restart" if kind_name.startswith("full") else "weights only"} | {rows[0]["files"]} '
-                     f'| {gb(rows[0]["bytes"])} | {"yes, receipt" if published == "yes" else "no receipt"} |')
-    lines += [f'| {end["last_update"]:,} (unfinished) | full restart, not finished | {len(unfinished["files"])} | '
-              f'{gb(sum(unfinished["files"].values()))} | no |', '',
-              f'Each folder is uploaded from the cluster to [{receipts["repo"]}, folder {receipts["folder"]}]({hub}) '
-              + (f'(linked at commit `{cp["latest_commit"][:7]}`, the newest receipt\'s; each folder\'s commit is in '
-                 '[data/checkpoints.csv](data/checkpoints.csv)), ' if cp['latest_commit'] else '')
-              + f'as `{receipts["folder"]}/step-NNNNNN/` with its `manifest.json`, compared with its manifest on the Hub, '
-              'and given a receipt. For this report every receipt was checked again against its manifest: the manifest\'s '
-              'SHA-256, and each file\'s path, size and SHA-256. The first folder\'s receipt was written at '
-              f'{clock(cp["first_verified"])} UTC, the last folder\'s at {clock(cp["last_verified"])} UTC. Weights-only folders hold '
-              '`lm.pt`, `hypernet/` and `policy.pt`; full restarts also hold `optimizer.pt` and `state.pt`. '
-              + receipts_text(cp), '',
-              '## Held-out checks during the run', '',
+        'difficulty of the text batch). The owner approved the change before the run.', '']
+    lines += first_job_text(a, source, first_job, limit_hours, zone, resumed)
+    lines += finish_text(a, source, jobs, zone, later_queue, later_limit)
+    lines += two_passes_text(a, source, measures)
+    lines += checkpoint_text(a, source, receipts, checkpoints, hub)
+    lines += ['## Held-out checks during the run', '',
               f'Each check scores {design["panel_passages"]} fixed passages from {design["panel_domains"]} domains, dropout '
-              "off, with the model's own tokenizer and with the single highest-gap training tokenizer so far.", '',
-              f'![Held-out checks]({FIGURES["heldout"]}.png)', '',
+              "off, with the model's own tokenizer and with the single highest-gap training tokenizer so far. Checks after "
+              f'update {resumed:,} are the completed run\'s; the one at {held["update"]:,} is the second pass\'s. The first '
+              f'pass\'s check at {held["update"]:,} is the open circle in the figure and is set beside it in '
+              '[Two passes over the same updates](#two-passes-over-the-same-updates).',
+              '', f'![Held-out checks]({FIGURES["heldout"]}.png)', '',
               '| Update | Tokenizer scored (found at update) | Held-out gap | Own-tokenizer BPB | Own BPB, legal-en |',
               '| ---: | --- | ---: | ---: | ---: |']
     for row in m['rows']:
@@ -1534,8 +2490,8 @@ def readme(a, source, jobs, receipts, checkpoints):
               f'{row["bytes_per_example"]:.1f} | {row["own_bpb"]:.4f} |' for row in r['by1000']]
     lines += ['', f'Regret per byte stayed between {r["flat"]["low"]:.4f} and {r["flat"]["high"]:.4f} in every block of 1,000 '
               f'updates up to update {r["flat"]["last"]:,}, then rose to {brief["regret_per_byte"]:.4f} in '
-              f'{lw(a["windows"]["brief_late"])} and '
-              f'{late["regret_per_byte"]:.4f} in {L}. The highest single reward was {r["highest"]["gap"]:+.4f} at update '
+              f'{lw(a["windows"]["brief_late"])}; after that it stayed between {min(plateau):.4f} and {max(plateau):.4f} '
+              f'({late["regret_per_byte"]:.4f} in {L}). The highest single reward was {r["highest"]["gap"]:+.4f} at update '
               f'{r["highest"]["update"]:,}; {r["negative"]} of {run["updates"]:,} rewards were below zero. The own-tokenizer BPB '
               'of the batches rose too, although the policy does not choose the text: the scored part of each window '
               f'depends on the tokenizer (see below). Every update scored {source["train_checks"]["valid_examples"]} examples. '
@@ -1550,7 +2506,8 @@ def readme(a, source, jobs, receipts, checkpoints):
               'web-hi for Hindi, web-ru for Russian, and so on); other web-only proposals are web-mixed; a proposal with '
               'exactly one domain other than web is one-other; one with two or more domains is multi. "Narrow" means '
               'web-ar, web-hi or web-ru. Regret per byte is the reward of the update (`gap_bpb`); regret per example is the '
-              f'loss difference of the two passes in nats divided by the {design["examples"]} examples; bytes per example '
+              f'training pass\'s continuation loss minus the own-tokenizer pass\'s, in nats over the batch, divided by the '
+              f'{design["examples"]} examples; bytes per example '
               f'is the scored text in bytes divided by {design["examples"]}.', '',
               'What each proposed tokenizer was built from, per 500 updates (the table gives blocks of 2,000 updates):', '',
               f'![Proposals by kind]({FIGURES["proposals"]}.png)', '',
@@ -1611,9 +2568,21 @@ def readme(a, source, jobs, receipts, checkpoints):
     by_kind = lambda name: [row for row in k['rows'] if row['kind'] == name and row['first'] > k['trend_after']]
     one_other, multi = by_kind('one-other'), by_kind('multi')
     multi_step = next(row for row in multi if row['regret_per_byte'] > multi[0]['regret_per_byte'] + .002)
-    if not (all(row['regret_per_byte'] > multi[0]['regret_per_byte'] + .002 for row in multi if row['first'] >= multi_step['first'])
-            and all(row['regret_per_byte'] < one_other[0]['regret_per_byte'] + .001 for row in one_other if row['first'] <= 16000)
-            and all(row['regret_per_byte'] > one_other[0]['regret_per_byte'] + .001 for row in one_other if row['first'] > 16000)):
+    multi_after = [row for row in multi if row['first'] >= multi_step['first']]
+    multi_held = [row for row in multi_after if row['proposals'] >= FEW]
+    multi_few = [row for row in multi_after if row['proposals'] < FEW]
+    one_other_before = [row for row in one_other if row['first'] <= 16000]
+    one_other_after = [row for row in one_other if row['first'] > 16000]
+    one_trend = k['trends']['one-other']
+    # The README says: multi rose at multi_step and stayed up in every later block with at least FEW proposals (the
+    # blocks with fewer are given with their counts); one-other was higher after update 16,000 than in every block
+    # before, on few proposals, and its trend cannot be told from zero.
+    if not (multi_held and all(row['regret_per_byte'] > multi[0]['regret_per_byte'] + .002 for row in multi_held)
+            and all(row['last'] < low['first'] for row in multi_held for low in multi_few)
+            and one_other_before and one_other_after
+            and min(row['regret_per_byte'] for row in one_other_after) > max(row['regret_per_byte'] for row in one_other_before)
+            and all(row['proposals'] < 100 for row in one_other_after)
+            and abs(one_trend['slope_per_1000']) < 2 * one_trend['se']):
         raise ValueError('One-other and multi no longer move as the README says')
     trend_text = lambda name: f'{k["trends"][name]["slope_per_1000"]:+.4f} ± {k["trends"][name]["se"]:.4f}'
     lines += ['', 'Within the narrow kinds regret per byte fell; no other single-language web kind rose by more than two '
@@ -1623,11 +2592,18 @@ def readme(a, source, jobs, receipts, checkpoints):
               f'from {mixed[0]:.2f} to {mixed[-1]:.2f}; per example its regret fell from '
               f'{kinds_early["web-mixed"]["regret_per_example"]:.2f} to {kinds_late["web-mixed"]["regret_per_example"]:.2f} '
               f'nats while its bytes per example fell from {kinds_early["web-mixed"]["bytes_per_example"]:.0f} to '
-              f'{kinds_late["web-mixed"]["bytes_per_example"]:.0f}. One-other rose only after update 16,000, on few proposals '
-              '(' + ' and '.join(f'{row["regret_per_byte"]:.4f} on {row["proposals"]}' for row in one_other if row['first'] > 16000)
-              + f'); its own trend, {trend_text("one-other")}, cannot be told from zero. Multi rose from '
+              f'{kinds_late["web-mixed"]["bytes_per_example"]:.0f}. After update 16,000 one-other was '
+              + ' and '.join(f'{row["regret_per_byte"]:.4f}' for row in one_other_after) + ', on few proposals ('
+              + ' and '.join(f'{row["proposals"]}' for row in one_other_after) + '), against '
+              f'{min(row["regret_per_byte"] for row in one_other_before):.4f}–'
+              f'{max(row["regret_per_byte"] for row in one_other_before):.4f} in '
+              f'{span_text(one_other_before[0]["first"], one_other_before[-1]["last"])}; its own trend, '
+              f'{trend_text("one-other")}, cannot be told from zero. Multi rose from '
               f'{multi[0]["regret_per_byte"]:.3f} to {multi_step["regret_per_byte"]:.3f} in '
-              f'{span_text(multi_step["first"], multi_step["last"])} and stayed there (trend {trend_text("multi")}). Pooled, '
+              f'{span_text(multi_step["first"], multi_step["last"])} and stayed there through update {multi_held[-1]["last"]:,}'
+              + ''.join(f'; in {span_text(row["first"], row["last"])} it was {row["regret_per_byte"]:.4f}, on only '
+                        f'{row["proposals"]} proposals' for row in multi_few)
+              + f' (trend {trend_text("multi")}). Pooled, '
               'with vocabulary, splitting rule and domain held fixed, their trend is '
               f'{o["trend"]["slope_per_1000"]:+.5f} ± {o["trend"]["se"]:.5f} per 1,000 updates (see Warning signs). At matched '
               'vocabulary, splitting rule and share of the main web language, regret per byte '
@@ -1653,6 +2629,9 @@ def readme(a, source, jobs, receipts, checkpoints):
               '| --- | --- | ---: | ---: | ---: | ---: |']
     lines += [f'| {span_text(row["first"], row["last"])} | {row["narrow"]:,}, {row["one_other"]:,} | {row["per_byte"]:.2f}× | '
               f'{row["per_example"]:.2f}× | {row["fewer_bytes"]:.2f}× | {row["bytes_share_of_log_ratio"]:.0%} |' for row in ratios]
+    # The README says: the shorter text is most of the per-byte ratio in every window, and all of it in the last.
+    if not (all(.5 < row['bytes_share_of_log_ratio'] < 1 for row in ratios[:-1]) and ratios[-1]['bytes_share_of_log_ratio'] > 1):
+        raise ValueError('The narrow against one-other ratios no longer read as the README says')
     lines += ['', 'Per byte ≈ per example × the bytes ratio (exact for each update, approximate for these averages). The '
               'narrow kind\'s higher regret per byte is mostly, and after update '
               f'{ratios[-1]["first"] - 1:,} entirely, the shorter text: a share above 100% means narrow is lower per example. '
@@ -1752,13 +2731,22 @@ def readme(a, source, jobs, receipts, checkpoints):
               f'{pol["web_in_low"]["update"]:,} save before recovering. P(web only, Arabic only) rose at every save and '
               f'passed 1% at the {pol["crossings"]["ar_1"]:,} save and 10% at the {pol["crossings"]["ar_10"]:,} save.', '',
               f'Replaying the policy\'s Adam updates from zero, from the logged draws (including the {run["rejected_draws"]} '
-              f'rejected draws) and the logged advantages, reproduces all {replay["snapshots"]} saved parameter sets to within '
-              f'1e-14 (largest {replay["largest_difference"]:.0e} here, and {replay["unfinished_difference"]:.0e} for the '
-              'unfinished save; this is floating-point rounding), and every logged advantage equals that update\'s reward minus '
+              f'rejected draws) and the logged advantages, reproduces all {replay["snapshots"]} saved parameter sets of the '
+              f'completed run to within 1e-14 (largest {replay["largest_difference"]:.0e}; this is floating-point rounding). '
+              f'The replay runs straight through the {words(len(restarts))} restarts (from the full restarts at '
+              f'{and_list(f"{step:,}" for step in restarts)}) and matches the save written after each of them, so every '
+              'resume restored the policy\'s parameters and its Adam state. Continued from update '
+              f'{restarts[0]:,} along the first pass\'s own updates instead, it reproduces the first pass\'s saves at '
+              + and_list(f'{int(step):,}' for step in sorted(first_replay['first_pass_snapshots'], key=int))
+              + f' and its unfinished save (largest difference '
+              f'{max(list(first_replay["first_pass_snapshots"].values()) + [first_replay["unfinished_difference"]]):.0e}). '
+              'In both passes every logged advantage equals that update\'s reward minus '
               f'the EMA (decay {design["baseline_decay"]}) of the earlier rewards'
-              + (', exactly' if replay['advantage_minus_baseline_difference'] == 0 else
-                 f' to within {replay["advantage_minus_baseline_difference"]:.0e}')
-              + '. So nothing was scheduled, there was no restart, and the reward did not change. The policy is converging: '
+              + (', exactly' if max(replay['advantage_minus_baseline_difference'],
+                                    first_replay['first_pass_advantage_difference']) == 0 else
+                 f' to within {max(replay["advantage_minus_baseline_difference"], first_replay["first_pass_advantage_difference"]):.0e}')
+              + ', so the baseline was restored too, and the policy was rewarded with the logged gap throughout. The policy '
+              'was still narrowing at the end: '
               f'P(web only) was {pol["previous"]["p_web_only"]:.3f} at the {pol["previous"]["update"]:,} save and '
               f'{final["p_web_only"]:.3f} at {final["update"]:,}, and it was still moving toward Arabic (web only, Arabic only: '
               f'{pol["previous"]["p_web_only_ar"]:.3f} to {final["p_web_only_ar"]:.3f}) and smaller vocabularies (mean '
@@ -1773,8 +2761,9 @@ def readme(a, source, jobs, receipts, checkpoints):
               f'{outlook["parity"]["one_other_per_byte"]:.3f} ({span_text(outlook["parity"]["first"], outlook["parity"]["last"])}), '
               'so the policy has no reason to leave; this is an extrapolation.', '',
               "## The pilot's +0.255", '',
-              f'The write-up\'s frozen direct-policy search froze {prov["start"]["run"]}, let the same policy propose '
-              f'{pilot["unique_tokenizers"]:,} tokenizers and reported the held-out gap of the best setting so far. Its winning '
+              f'The upstream author\'s write-up (`docs/online-tokenizer-handoff/README.md` at `{code["commit"]}`) describes '
+              f'a frozen direct-policy search: with {prov["start"]["run"]} frozen, the same policy proposed '
+              f'{pilot["unique_tokenizers"]:,} tokenizers, and the held-out gap of the best setting so far was reported. Its winning '
               'updates, set against this run\'s batches of the same update numbers:', '',
               '| Search prefix | Pilot winner (update) | Pilot held-out gap | Rank of this run\'s batch at that update, by '
               'own-tokenizer BPB | '
@@ -1815,7 +2804,8 @@ def readme(a, source, jobs, receipts, checkpoints):
               f'| Standard deviation from dropout alone (write-up, one tokenizer, same text) | {n["dropout_sd"]:.5f} |',
               f'| Proposals of each needed to tell web-ar from web-hi at 2 standard errors, '
               f'{span_text(n["late"]["first"], n["late"]["last"])} | '
-              f'{math.ceil(n["late"]["samples_for_two_se"])}–{math.ceil(n["late"]["samples_for_two_se_each_sd"])} |',
+              f'{min(math.ceil(n["late"]["samples_for_two_se"]), math.ceil(n["late"]["samples_for_two_se_each_sd"]))}–'
+              f'{max(math.ceil(n["late"]["samples_for_two_se"]), math.ceil(n["late"]["samples_for_two_se_each_sd"]))} |',
               '', 'Large effects show in single draws; a difference such as Arabic against Hindi only after many. The six '
               'tokenizer features are: ' + ', '.join(n['early']['feature_names'][:-1]) + ' and '
               + n['early']['feature_names'][-1] + '. The web-ar against web-hi count uses the raw difference of the two kinds\' '
@@ -1836,41 +2826,45 @@ def readme(a, source, jobs, receipts, checkpoints):
     lines += [f'| {span_text(row["first"], row["last"])} | {row["one-other"]["lexical_loss"]:.4f} ({row["one-other"]["proposals"]}) | '
               + (f'{row["web-ar"]["lexical_loss"]:.4f} ({row["web-ar"]["proposals"]})' if row['web-ar']['proposals'] else '–')
               + ' |' for row in o['lexical'] if row['first'] > 8000]
-    middle = [row['regret_per_byte'] for row in o['by2000'] if row['first'] > 8000 and row['last'] <= 16000]
-    after = [row['regret_per_byte'] for row in outside_late]
-    multi_lexical = [row['lexical_loss'] for row in multi]
-    if multi_lexical[-1] > multi_lexical[0] or min(after) < max(middle):
+    multi_lexical = [row for row in multi if row['proposals'] >= FEW]
+    multi_lexical_few = [row for row in multi if row['proposals'] < FEW]
+    low_lex, high_lex = min(row['lexical_loss'] for row in multi_lexical), max(row['lexical_loss'] for row in multi_lexical)
+    # The README says: multi's lexical loss stayed in one band in every block with at least FEW proposals, which come
+    # before the blocks with fewer, and those are given with their counts.
+    if not (multi_lexical and all(row['last'] < few['first'] for row in multi_lexical for few in multi_lexical_few)
+            and high_lex - low_lex < .015):
         raise ValueError('The non-web paragraph no longer describes the numbers')
+    first_tail, second_tail = tail_outside['first'], tail_outside['second']
     lines += ['', f'Their regret per byte went from {o["by2000"][0]["regret_per_byte"]:.4f} to '
-              f'{o["by2000"][3]["regret_per_byte"]:.3f} by update 8,000, stayed at {min(middle):.3f}–{max(middle):.3f} through '
-              f'16,000, and was {min(after):.3f}–{max(after):.3f} after that, on {outside_late_count} proposals. With '
-              'vocabulary, splitting '
+              f'{o["by2000"][3]["regret_per_byte"]:.4f} by update 8,000 and stayed between {min(steady):.4f} and '
+              f'{max(steady):.4f} in every block of 2,000 updates through {o["by2000"][-1]["last"]:,} (' + ' and '.join(
+                  f'{row["regret_per_byte"]:.4f} on {row["proposals"]} proposals in {span_text(row["first"], row["last"])}'
+                  for row in outside_late) + '). With vocabulary, splitting '
               f'rule and domain held fixed, its trend after update 8,000 is {o["trend"]["slope_per_1000"]:+.5f} per 1,000 updates '
-              f'(standard error {o["trend"]["se"]:.5f}; {o["trend"]["raw_slope_per_1000"]:+.5f} without the controls). The '
+              f'(standard error {o["trend"]["se"]:.5f}; {o["trend"]["raw_slope_per_1000"]:+.5f} without the controls). '
+              f'The first pass\'s own updates {span_text(tail_outside["first_update"], tail_outside["last_update"])} gave '
+              f'{first_tail["regret_per_byte"]:.4f} on {first_tail["proposals"]} such proposals (the second pass, '
+              f'{second_tail["regret_per_byte"]:.4f} on {second_tail["proposals"]}); an earlier version of this report, built '
+              f'on the first job alone, read that as a slight rise after update 16,000. In the completed run the '
+              f'{words(len(outside_before))} blocks from {outside_before[0]["first"]:,} to {outside_before[-1]["last"]:,} gave '
+              f'{before_range[0]:.4f}–{before_range[1]:.4f}; {span_text(outside_late[0]["first"], outside_late[0]["last"])} '
+              f'({outside_late[0]["regret_per_byte"]:.4f}) is the highest block since {outside_before[0]["first"]:,}, and '
+              f'{span_text(outside_late[1]["first"], outside_late[1]["last"])} ({outside_late[1]["regret_per_byte"]:.4f}) is '
+              'inside that earlier range. The '
               'lexical loss on one-other tokenizers fell until '
               f'{span_text(o["lexical_trough"]["first"], o["lexical_trough"]["last"])} ({o["lexical_trough"]["value"]:.3f}) and '
               f'has risen since ({lex_late["one-other"]["lexical_loss"]:.3f} in {L}), while for web-ar it fell from '
               f'{lex_web_ar_start["web-ar"]["lexical_loss"]:.3f} ({span_text(lex_web_ar_start["first"], lex_web_ar_start["last"])}) '
-              f'to {lex_late["web-ar"]["lexical_loss"]:.3f}. For multi tokenizers it has not risen: it stayed between '
-              f'{min(multi_lexical):.3f} and {max(multi_lexical):.3f} in every block of 2,000 updates from '
-              f'{multi[0]["first"]:,} (on few proposals late: '
-              + ' and '.join(f'{row["proposals"]}' for row in multi if row['first'] > 16000)
-              + '). Held-out own-tokenizer BPB on legal-en rose by '
+              f'to {lex_late["web-ar"]["lexical_loss"]:.3f}. For multi tokenizers it stayed between '
+              f'{low_lex:.3f} and {high_lex:.3f} in every block of 2,000 updates from {multi_lexical[0]["first"]:,} to '
+              f'{multi_lexical[-1]["last"]:,} (the last with {multi_lexical[-1]["proposals"]} proposals)'
+              + ''.join(f'; in {span_text(row["first"], row["last"])} it was {row["lexical_loss"]:.3f}, on only '
+                        f'{row["proposals"]} proposals' for row in multi_lexical_few)
+              + '. Held-out own-tokenizer BPB on legal-en rose by '
               f'{m["legal"]["rise_since_5000"]:.3f} from the 5,000 check to the {m["last"]:,} check.', '',
-              '## Jobs and cost', '',
-              f'The experiment ran {len(jobs["jobs"])} jobs, each with one H200 and the default {run_job["allocation"]["cpu"]} CPUs '
-              f'and {run_job["allocation"]["mem"]}, costed at ${jobs["usd_per_gpu_hour"]:.2f} per H200-hour:', '',
-              '| Job | Part | State | Elapsed | Start | End | Node | H200-hours | Cost |',
-              '| --- | --- | --- | --- | --- | --- | --- | ---: | ---: |']
-    lines += [f'| {job["job"]} | {job["part"]} | {job["state"]} ({job["exit"]}) | {job["elapsed"]} | {clock(job["start"])} | '
-              f'{clock(job["end"])} | {job["node"]} | {job["gpu_hours"]:.2f} | ${job["cost_usd"]:.2f} |' for job in jobs['jobs']]
-    usage = a['jobs']['hyakusage']
-    lines += [f'| **Total** | | | | | | | **{a["jobs"]["total_gpu_hours"]:.2f}** | **${a["jobs"]["total_cost"]:.2f}** |', '',
-              f'Times are cluster time ({zone}), from `sacct`. The account\'s usage report (`hyakusage`, '
-              f'{usage["period"][0]} to {usage["period"][1]}) lists {usage["jobs"]} jobs, {usage["billable_gpu_hours"]:.2f} '
-              f'billable GPU-hours and ${usage["cost_usd"]:.2f}. The run took {run["seconds_per_update"]:.2f} s per update with '
-              f'checks, saves and start-up included (logged update times average {run["mean_logged_seconds"]:.2f} s).', '',
-              '## What is not established', '',
+              ]
+    lines += cost_text(a, jobs, run_jobs, zone)
+    lines += ['## What is not established', '',
               '- Whether narrow tokenizers are harder per byte than broad ones when scored on identical text. A test on one '
               'saved checkpoint would settle it: regenerate logged narrow, non-web and web-mixed tokenizers from their settings '
               "and seed, score them and the model's own tokenizer on identical prefixes and continuations with dropout off, "
@@ -1880,16 +2874,20 @@ def readme(a, source, jobs, receipts, checkpoints):
               f'{prov["start"]["run"]} run continued over the same {a["planned"]:,} updates to compare with.',
               "- The pilot's exact reward, batches and selection rule (inferred from the write-up, the "
               f'{prov["code"]["commit"]} code and the rank coincidences).',
-              '- Why the stop signal had no effect.',
-              f'- What the last {run["missing"]:,} updates would have shown.', '',
+              '- Why the stop signal had no effect on the first job.',
+              f'- Why the two passes first differ at update {ex["first_difference"]:,}. The logs show where, not why.',
+              f'- How much an independent repeat of the run would differ. The two passes share their first {resumed:,} '
+              'updates, their text draws and many of their proposal draws, so the differences between them likely '
+              'understate it; they say nothing about a run from another seed.', '',
               '---', '',
               '[Blocks per 500 updates](blocks.csv) · [Kinds per 2,000 updates](kinds.csv) · [Policy per save](policy.csv) · '
               '[Held-out checks](milestones.csv) · [Analysis](analysis.json) · [Inputs](data/) · [Manifest](manifest.json) · '
               'PDFs: ' + ' · '.join(f'[{name.replace("_", " ")}]({name}.pdf)' for name in FIGURES.values()), '',
               '`data/` holds the compact inputs that `scripts/extract_online_tokenizer_regret.py` read from the run\'s records '
-              f'(events.jsonl SHA-256 {short(source["events"]["sha256"])}, {source["events"]["bytes"]:,} bytes; every input\'s '
-              'hash is in `data/source.json`). `scripts/report_online_tokenizer_regret.py` builds the rest of this folder from '
-              'them alone.']
+              f'(the completed run\'s events.jsonl, SHA-256 {short(source["events"]["sha256"])}, {source["events"]["bytes"]:,} '
+              f'bytes, and the first job\'s, SHA-256 {short(first_log["log"]["sha256"])}, {first_log["log"]["bytes"]:,} bytes; '
+              'every input\'s hash is in `data/source.json`). `scripts/report_online_tokenizer_regret.py` builds the rest of '
+              'this folder from them alone.']
     return '\n'.join(lines) + '\n'
 
 

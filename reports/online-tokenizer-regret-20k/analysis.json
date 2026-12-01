@@ -1,9 +1,67 @@
 {
   "checkpoints": {
-    "bytes": 461276486745,
-    "files": 170,
+    "bytes": 537868386723,
+    "files": 186,
+    "first_pass": [
+      {
+        "archived_at": "superseded/after-018000-it45s6q6/step-018500",
+        "bytes": 8625165655,
+        "files": 4,
+        "kind": "weights_only_checkpoint",
+        "manifest_sha256": "b46f1cacd3ce5c2ec29b262161e351e869af6efe2bb486013512ac2690ebbba0",
+        "receipts": [
+          {
+            "commit": "d0b3277aab56f975e23a58e86912526bdb5658f0",
+            "path_in_repo": "online-regret-20k/step-018500",
+            "replaced_by": [
+              {
+                "commit": "1f7107bc13fde38316b7aa9907c9471f1fe35a44",
+                "item": "step-018500",
+                "path_in_repo": "online-regret-20k/step-018500"
+              }
+            ],
+            "verified_at_utc": "2026-11-29T06:38:54+00:00"
+          },
+          {
+            "commit": "9a7008a401481f176b59538d05c5483cddf7aa6c",
+            "path_in_repo": "online-regret-20k/first-pass-tail/step-018500",
+            "replaced_by": [],
+            "verified_at_utc": "2026-12-01T06:02:57+00:00"
+          }
+        ],
+        "step": 18500
+      },
+      {
+        "archived_at": "superseded/after-018000-it45s6q6/step-019000",
+        "bytes": 8625165655,
+        "files": 4,
+        "kind": "weights_only_checkpoint",
+        "manifest_sha256": "df5264dc97fccb41718b8d26fa87922849150001e5f7008b0c5fe965dbef59a8",
+        "receipts": [
+          {
+            "commit": "d64bced1e7fc530e3b6a881dda21efc5617a465d",
+            "path_in_repo": "online-regret-20k/step-019000",
+            "replaced_by": [
+              {
+                "commit": "50b15fc1cd8956850668a45c8d4b507ef78af322",
+                "item": "step-019000",
+                "path_in_repo": "online-regret-20k/step-019000"
+              }
+            ],
+            "verified_at_utc": "2026-11-29T06:39:31+00:00"
+          },
+          {
+            "commit": "161a517c4b52e67be2fecc2c13481c0d20c3ff31",
+            "path_in_repo": "online-regret-20k/first-pass-tail/step-019000",
+            "replaced_by": [],
+            "verified_at_utc": "2026-12-01T06:03:17+00:00"
+          }
+        ],
+        "step": 19000
+      }
+    ],
     "first_verified": "2026-11-28T08:40:04+00:00",
-    "folders": 38,
+    "folders": 40,
     "full_restarts": [
       2000,
       4000,
@@ -13,51 +71,42 @@
       12000,
       14000,
       16000,
-      18000
+      18000,
+      18500,
+      19000,
+      19500,
+      20000
     ],
-    "last_verified": "2026-11-29T06:39:31+00:00",
-    "latest_commit": "1834f6570ec324a7e06e1836849beb722475daa7",
-    "latest_full": 18000,
+    "last_verified": "2026-12-01T06:13:05+00:00",
+    "latest_commit": "14de5b615c0d7aace2d517a396b068f8945ad3be",
+    "latest_full": 20000,
     "other_receipts": [
-      {
-        "commit": "1834f6570ec324a7e06e1836849beb722475daa7",
-        "files": [
-          "README.md",
-          "records/code/online-regret.patch",
-          "records/code/online-regret.sha256",
-          "records/code/publish_online_run_tail.py",
-          "records/code/run_publish_tail.sh",
-          "records/code/start_upload_regret_run.sh",
-          "records/code/submit-record.jsonl",
-          "records/code/upload_online_run_checkpoints.py",
-          "records/hf-upload/publish-tail-regret-run.log",
-          "records/hf-upload/receipts.json",
-          "records/hf-upload/upload-regret-run.log",
-          "records/jobs/regret-rehearsal1-535994.log",
-          "records/jobs/regret-rehearsal2-535995.log",
-          "records/jobs/regret-smoke-535993.log",
-          "records/jobs/regret-train-536061.log",
-          "records/jobs/rehearsal1-535395.log",
-          "records/jobs/rehearsal2-535396.log",
-          "records/jobs/sacct.txt",
-          "records/jobs/smoke-535394.log",
-          "requirements-freeze.txt"
-        ],
-        "item": "extra-5f7acb1e54fd",
-        "same_as_copy": {},
-        "stage": null,
-        "step": null,
-        "verified_at_utc": "2026-11-29T06:41:58+00:00"
-      },
       {
         "commit": "ecf3a549d5faf2a1bee857108da468792c27c7c6",
         "files": [
-          "events.jsonl",
-          "milestones.json",
-          "run-config.json",
-          "status.json"
+          "online-regret-20k/events.jsonl",
+          "online-regret-20k/milestones.json",
+          "online-regret-20k/run-config.json",
+          "online-regret-20k/status.json"
         ],
         "item": "records-ended-019187",
+        "kind": "records",
+        "note": "published after the run ended",
+        "pass": "first pass",
+        "path_in_repo": "online-regret-20k",
+        "replaced_by": [
+          {
+            "commit": "0dc7557f8a872eda837542241504ace52b3b6ac7",
+            "item": "records-ended-020000",
+            "path_in_repo": "online-regret-20k"
+          }
+        ],
+        "replaced_files": [
+          "online-regret-20k/events.jsonl",
+          "online-regret-20k/milestones.json",
+          "online-regret-20k/run-config.json",
+          "online-regret-20k/status.json"
+        ],
         "same_as_copy": {
           "events.jsonl": true,
           "milestones.json": true,
@@ -67,10 +116,182 @@
         "stage": "train",
         "step": 19187,
         "verified_at_utc": "2026-11-29T06:39:35+00:00"
+      },
+      {
+        "commit": "1834f6570ec324a7e06e1836849beb722475daa7",
+        "files": [
+          "online-regret-20k/README.md",
+          "online-regret-20k/records/code/online-regret.patch",
+          "online-regret-20k/records/code/online-regret.sha256",
+          "online-regret-20k/records/code/publish_online_run_tail.py",
+          "online-regret-20k/records/code/run_publish_tail.sh",
+          "online-regret-20k/records/code/start_upload_regret_run.sh",
+          "online-regret-20k/records/code/submit-record.jsonl",
+          "online-regret-20k/records/code/upload_online_run_checkpoints.py",
+          "online-regret-20k/records/hf-upload/publish-tail-regret-run.log",
+          "online-regret-20k/records/hf-upload/receipts.json",
+          "online-regret-20k/records/hf-upload/upload-regret-run.log",
+          "online-regret-20k/records/jobs/regret-rehearsal1-535994.log",
+          "online-regret-20k/records/jobs/regret-rehearsal2-535995.log",
+          "online-regret-20k/records/jobs/regret-smoke-535993.log",
+          "online-regret-20k/records/jobs/regret-train-536061.log",
+          "online-regret-20k/records/jobs/rehearsal1-535395.log",
+          "online-regret-20k/records/jobs/rehearsal2-535396.log",
+          "online-regret-20k/records/jobs/sacct.txt",
+          "online-regret-20k/records/jobs/smoke-535394.log",
+          "online-regret-20k/requirements-freeze.txt"
+        ],
+        "item": "extra-5f7acb1e54fd",
+        "kind": "extra",
+        "note": null,
+        "pass": null,
+        "path_in_repo": "online-regret-20k",
+        "replaced_by": [
+          {
+            "commit": "d8774ecea022eae62dfaeb28001678621c152bd2",
+            "item": "extra-d94fb052857a",
+            "path_in_repo": "online-regret-20k"
+          }
+        ],
+        "replaced_files": [
+          "online-regret-20k/README.md",
+          "online-regret-20k/records/code/submit-record.jsonl",
+          "online-regret-20k/records/hf-upload/receipts.json",
+          "online-regret-20k/records/jobs/sacct.txt"
+        ],
+        "same_as_copy": {},
+        "stage": null,
+        "step": null,
+        "verified_at_utc": "2026-11-29T06:41:58+00:00"
+      },
+      {
+        "commit": "e8e958aba4cc38c05f88819108e143576966eace",
+        "files": [
+          "README.md"
+        ],
+        "item": "root-readme-c78497265f09",
+        "kind": "root README",
+        "note": null,
+        "pass": null,
+        "path_in_repo": "README.md",
+        "replaced_by": [
+          {
+            "commit": "14de5b615c0d7aace2d517a396b068f8945ad3be",
+            "item": "root-readme-4679671e6989",
+            "path_in_repo": "README.md"
+          }
+        ],
+        "replaced_files": [
+          "README.md"
+        ],
+        "same_as_copy": {},
+        "stage": null,
+        "step": null,
+        "verified_at_utc": "2026-11-29T07:27:38+00:00"
+      },
+      {
+        "commit": "327b786e3c9821f9ae3f85079edfe9cddc77a99d",
+        "files": [
+          "online-regret-20k/first-pass-tail/events.jsonl",
+          "online-regret-20k/first-pass-tail/milestones.json",
+          "online-regret-20k/first-pass-tail/run-config.json",
+          "online-regret-20k/first-pass-tail/status.json"
+        ],
+        "item": "records-ended-019187",
+        "kind": "records",
+        "note": "published after the run ended",
+        "pass": "first pass",
+        "path_in_repo": "online-regret-20k/first-pass-tail",
+        "replaced_by": [],
+        "replaced_files": [],
+        "same_as_copy": {
+          "events.jsonl": true,
+          "milestones.json": true,
+          "run-config.json": true,
+          "status.json": true
+        },
+        "stage": "train",
+        "step": 19187,
+        "verified_at_utc": "2026-12-01T06:03:19+00:00"
+      },
+      {
+        "commit": "0dc7557f8a872eda837542241504ace52b3b6ac7",
+        "files": [
+          "online-regret-20k/events.jsonl",
+          "online-regret-20k/milestones.json",
+          "online-regret-20k/run-config.json",
+          "online-regret-20k/status.json"
+        ],
+        "item": "records-ended-020000",
+        "kind": "records",
+        "note": "published after the run ended",
+        "pass": "completed run",
+        "path_in_repo": "online-regret-20k",
+        "replaced_by": [],
+        "replaced_files": [],
+        "same_as_copy": {
+          "events.jsonl": true,
+          "milestones.json": true,
+          "run-config.json": true,
+          "status.json": true
+        },
+        "stage": "complete",
+        "step": 20000,
+        "verified_at_utc": "2026-12-01T06:13:11+00:00"
+      },
+      {
+        "commit": "d8774ecea022eae62dfaeb28001678621c152bd2",
+        "files": [
+          "online-regret-20k/README.md",
+          "online-regret-20k/first-pass-tail/README.md",
+          "online-regret-20k/records/code/publish_final_run.sh",
+          "online-regret-20k/records/code/resume-record.jsonl",
+          "online-regret-20k/records/code/resume_regret_gates.py",
+          "online-regret-20k/records/code/resume_regret_run.sh",
+          "online-regret-20k/records/code/stage_final_extras.sh",
+          "online-regret-20k/records/code/submit-record.jsonl",
+          "online-regret-20k/records/hf-upload/publish-final-final-run-records.log",
+          "online-regret-20k/records/hf-upload/publish-final-final-run-steps.log",
+          "online-regret-20k/records/hf-upload/publish-final-first-pass-tail.log",
+          "online-regret-20k/records/hf-upload/receipts.json",
+          "online-regret-20k/records/jobs/regret-train-545539.log",
+          "online-regret-20k/records/jobs/regret-train-545655.log",
+          "online-regret-20k/records/jobs/regret-train-545788.log",
+          "online-regret-20k/records/jobs/regret-train-545935.log",
+          "online-regret-20k/records/jobs/sacct.txt"
+        ],
+        "item": "extra-d94fb052857a",
+        "kind": "extra",
+        "note": null,
+        "pass": null,
+        "path_in_repo": "online-regret-20k",
+        "replaced_by": [],
+        "replaced_files": [],
+        "same_as_copy": {},
+        "stage": null,
+        "step": null,
+        "verified_at_utc": "2026-12-01T06:14:38+00:00"
+      },
+      {
+        "commit": "14de5b615c0d7aace2d517a396b068f8945ad3be",
+        "files": [
+          "README.md"
+        ],
+        "item": "root-readme-4679671e6989",
+        "kind": "root README",
+        "note": null,
+        "pass": null,
+        "path_in_repo": "README.md",
+        "replaced_by": [],
+        "replaced_files": [],
+        "same_as_copy": {},
+        "stage": null,
+        "step": null,
+        "verified_at_utc": "2026-12-01T06:14:39+00:00"
       }
     ],
-    "published": 38,
-    "published_bytes": 461276486745,
+    "published": 40,
+    "published_bytes": 537868386723,
     "published_steps": [
       500,
       1000,
@@ -109,9 +330,10 @@
       17500,
       18000,
       18500,
-      19000
+      19000,
+      19500,
+      20000
     ],
-    "records_unpublished": [],
     "unpublished_steps": []
   },
   "constants": {
@@ -158,24 +380,24 @@
     },
     {
       "after": [
-        18001,
-        19000
+        19001,
+        20000
       ],
       "before": [
         8001,
         10000
       ],
-      "change": 0.023492935235597097,
+      "change": 0.02256432446803406,
       "kinds_missing_before": [],
-      "mean_after": 0.06807135513724169,
+      "mean_after": 0.06714274436967865,
       "mean_before": 0.04457841990164459,
-      "mix": 0.033682805073180735,
-      "mix_only": 0.07826122497482532,
-      "reverse_mix": 0.018784755595982885,
-      "reverse_within": 0.004708179639614216,
-      "symmetric_mix": 0.026233780334581812,
-      "symmetric_within": -0.002740845098984708,
-      "within": -0.010189869837583633
+      "mix": 0.033828767705865036,
+      "mix_only": 0.07840718760750963,
+      "reverse_mix": 0.020165266297636528,
+      "reverse_within": 0.0023990581703975697,
+      "symmetric_mix": 0.026997017001750775,
+      "symmetric_within": -0.004432692533716691,
+      "within": -0.011264443237830948
     }
   ],
   "design": {
@@ -195,9 +417,231 @@
     "vocab_min": 32000,
     "window_characters": 512
   },
+  "finish": {
+    "first_job": {
+      "seconds_per_update": 4.497820610132388,
+      "start_up_seconds": 139.442002
+    },
+    "later": {
+      "cost_usd": 2.02925,
+      "elapsed_seconds": [
+        1973,
+        2072
+      ],
+      "first": 18001,
+      "gpu_hours": 2.254722222222222,
+      "jobs": 4,
+      "last": 20000,
+      "seconds_per_update": [
+        3.508839382765531,
+        3.727659907815631
+      ],
+      "start_up_seconds": [
+        183.163461,
+        195.723684
+      ],
+      "to_end_row": [
+        27.090402,
+        28.816848
+      ]
+    },
+    "resumed_from": 18000,
+    "retrained": {
+      "count": 1187,
+      "first": 18001,
+      "last": 19187
+    },
+    "rows": [
+      {
+        "cost_usd": 21.60725,
+        "elapsed_seconds": 86429,
+        "ended": "2026-11-28T22:01:17",
+        "first": 1,
+        "gpu_hours": 24.008055555555554,
+        "heldout_checks": [
+          100,
+          250,
+          500,
+          1000,
+          2000,
+          3000,
+          4000,
+          5000,
+          6000,
+          7000,
+          8000,
+          9000,
+          10000,
+          11000,
+          12000,
+          13000,
+          14000,
+          15000,
+          16000,
+          17000,
+          18000,
+          19000
+        ],
+        "how_it_ended": "killed at its time limit",
+        "job": "536061",
+        "kept": 18000,
+        "last": 19187,
+        "node": "g001",
+        "qos": "normal",
+        "restart_saved": null,
+        "resumed_from": null,
+        "seconds_per_update": 4.497820610132388,
+        "seconds_to_end_row": null,
+        "segment": 1,
+        "start_up_seconds": 139.442002,
+        "started": "2026-11-27T22:00:48",
+        "state": "TIMEOUT",
+        "stop_after": null,
+        "stop_flag": null,
+        "stop_flag_from": "the submit record",
+        "time_limit": "1-00:00:00",
+        "updates": 19187
+      },
+      {
+        "cost_usd": 0.51775,
+        "elapsed_seconds": 2071,
+        "ended": "2026-11-30T20:12:34",
+        "first": 18001,
+        "gpu_hours": 0.5752777777777778,
+        "heldout_checks": [],
+        "how_it_ended": "stopped",
+        "job": "545539",
+        "kept": 500,
+        "last": 18500,
+        "node": "g015",
+        "qos": "debug",
+        "restart_saved": 18500,
+        "resumed_from": 18000,
+        "seconds_per_update": 3.7127038136272543,
+        "seconds_to_end_row": 28.417185,
+        "segment": 2,
+        "start_up_seconds": 189.008166,
+        "started": "2026-11-30T19:38:03",
+        "state": "COMPLETED",
+        "stop_after": 18500,
+        "stop_flag": 18500,
+        "stop_flag_from": "the resume helper's rule",
+        "time_limit": "01:00:00",
+        "updates": 500
+      },
+      {
+        "cost_usd": 0.518,
+        "elapsed_seconds": 2072,
+        "ended": "2026-11-30T20:49:23",
+        "first": 18501,
+        "gpu_hours": 0.5755555555555556,
+        "heldout_checks": [
+          19000
+        ],
+        "how_it_ended": "stopped",
+        "job": "545655",
+        "kept": 500,
+        "last": 19000,
+        "node": "g015",
+        "qos": "debug",
+        "restart_saved": 19000,
+        "resumed_from": 18500,
+        "seconds_per_update": 3.727659907815631,
+        "seconds_to_end_row": 28.13561,
+        "segment": 3,
+        "start_up_seconds": 183.163461,
+        "started": "2026-11-30T20:14:51",
+        "state": "COMPLETED",
+        "stop_after": 19000,
+        "stop_flag": 19000,
+        "stop_flag_from": "SubmitLine",
+        "time_limit": "01:00:00",
+        "updates": 500
+      },
+      {
+        "cost_usd": 0.50025,
+        "elapsed_seconds": 2001,
+        "ended": "2026-11-30T21:24:43",
+        "first": 19001,
+        "gpu_hours": 0.5558333333333333,
+        "heldout_checks": [],
+        "how_it_ended": "stopped",
+        "job": "545788",
+        "kept": 500,
+        "last": 19500,
+        "node": "g012",
+        "qos": "debug",
+        "restart_saved": 19500,
+        "resumed_from": 19000,
+        "seconds_per_update": 3.5622913406813628,
+        "seconds_to_end_row": 27.090402,
+        "segment": 4,
+        "start_up_seconds": 195.723684,
+        "started": "2026-11-30T20:51:22",
+        "state": "COMPLETED",
+        "stop_after": 19500,
+        "stop_flag": 19500,
+        "stop_flag_from": "SubmitLine",
+        "time_limit": "01:00:00",
+        "updates": 500
+      },
+      {
+        "cost_usd": 0.49324999999999997,
+        "elapsed_seconds": 1973,
+        "ended": "2026-11-30T22:00:01",
+        "first": 19501,
+        "gpu_hours": 0.5480555555555555,
+        "heldout_checks": [
+          20000
+        ],
+        "how_it_ended": "complete",
+        "job": "545935",
+        "kept": 500,
+        "last": 20000,
+        "node": "g015",
+        "qos": "debug",
+        "restart_saved": 20000,
+        "resumed_from": 19500,
+        "seconds_per_update": 3.508839382765531,
+        "seconds_to_end_row": 28.816848,
+        "segment": 5,
+        "start_up_seconds": 192.332064,
+        "started": "2026-11-30T21:27:08",
+        "state": "COMPLETED",
+        "stop_after": 20000,
+        "stop_flag": null,
+        "stop_flag_from": "SubmitLine",
+        "time_limit": "01:00:00",
+        "updates": 500
+      }
+    ],
+    "updates_trained": 21187
+  },
   "jobs": {
     "hyakusage": {
+      "billable_gpu_hours": 27.19,
+      "budget": {
+        "budget_usd": 250.0,
+        "end": "2027-04-19",
+        "type": "total",
+        "used_usd": 107.66
+      },
+      "cost_usd": 24.47,
+      "excess_cpu_hours": 0.0,
+      "jobs": 11,
+      "period": [
+        "2026-11-26",
+        "2026-11-30"
+      ]
+    },
+    "hyakusage_before_resume": {
       "billable_gpu_hours": 24.93,
+      "budget": {
+        "budget_usd": 250.0,
+        "end": "2027-04-19",
+        "type": "total",
+        "used_usd": 105.63
+      },
       "cost_usd": 22.44,
       "excess_cpu_hours": 0.0,
       "jobs": 7,
@@ -206,30 +650,32 @@
         "2026-11-28"
       ]
     },
-    "run_cost": 21.60725,
-    "run_gpu_hours": 24.008055555555554,
-    "total_cost": 22.441,
-    "total_gpu_hours": 24.93444444444444
+    "resume_cost": 2.02925,
+    "resume_gpu_hours": 2.254722222222222,
+    "run_cost": 23.6365,
+    "run_gpu_hours": 26.262777777777778,
+    "total_cost": 24.47025,
+    "total_gpu_hours": 27.189166666666665
   },
   "kinds": {
     "narrow_slopes": [
       {
         "kind": "web-ar",
-        "proposals": 2920,
-        "se": 0.0001029948386762226,
-        "slope_per_1000": -0.0022761747671255
+        "proposals": 3484,
+        "se": 9.00465413420717e-05,
+        "slope_per_1000": -0.002237218677312588
       },
       {
         "kind": "web-hi",
-        "proposals": 1035,
-        "se": 0.00016545311823673012,
-        "slope_per_1000": -0.0019207072695332646
+        "proposals": 1109,
+        "se": 0.0001494304297132468,
+        "slope_per_1000": -0.0019194137742082832
       },
       {
         "kind": "web-ru",
-        "proposals": 807,
-        "se": 0.00016957973629090379,
-        "slope_per_1000": -0.001792646249025371
+        "proposals": 853,
+        "se": 0.00015716058869187812,
+        "slope_per_1000": -0.0017698401354879593
       }
     ],
     "rows": [
@@ -1405,146 +1851,146 @@
       },
       {
         "arhiru_share": null,
-        "bytes_per_example": 98.99386160714286,
+        "bytes_per_example": 98.4736446496212,
         "first": 18001,
         "kind": "web-ar",
-        "last": 19187,
-        "lexical_loss": 0.10309871105802437,
-        "mean_vocab": 57836.137566137564,
-        "own_bpb": 0.9672828884048987,
-        "proposals": 756,
-        "regret_per_byte": 0.07129386402870172,
-        "regret_per_example": 4.868517351556057
+        "last": 20000,
+        "lexical_loss": 0.09946253887293013,
+        "mean_vocab": 55631.375,
+        "own_bpb": 0.9691089270362447,
+        "proposals": 1320,
+        "regret_per_byte": 0.07084882366069843,
+        "regret_per_example": 4.813051510735584
       },
       {
         "arhiru_share": null,
-        "bytes_per_example": 103.39011177007299,
+        "bytes_per_example": 103.27332642180095,
         "first": 18001,
         "kind": "web-hi",
-        "last": 19187,
-        "lexical_loss": 0.11620664629187898,
-        "mean_vocab": 57155.34306569343,
-        "own_bpb": 0.9484652975400768,
-        "proposals": 137,
-        "regret_per_byte": 0.06969501153035822,
-        "regret_per_example": 4.967384391688626
+        "last": 20000,
+        "lexical_loss": 0.11377461561800745,
+        "mean_vocab": 54872.14691943128,
+        "own_bpb": 0.9555904689540985,
+        "proposals": 211,
+        "regret_per_byte": 0.06904693791714704,
+        "regret_per_example": 4.9042417530094
       },
       {
         "arhiru_share": null,
-        "bytes_per_example": 103.17110148514851,
+        "bytes_per_example": 102.94557823129252,
         "first": 18001,
         "kind": "web-ru",
-        "last": 19187,
-        "lexical_loss": 0.12206220302251305,
-        "mean_vocab": 53147.762376237624,
-        "own_bpb": 0.952460384232995,
-        "proposals": 101,
-        "regret_per_byte": 0.06842758023626247,
-        "regret_per_example": 4.866738372261055
+        "last": 20000,
+        "lexical_loss": 0.11975831305291378,
+        "mean_vocab": 52293.30612244898,
+        "own_bpb": 0.9536445109067319,
+        "proposals": 147,
+        "regret_per_byte": 0.06768918320965898,
+        "regret_per_example": 4.808151265232488
       },
       {
         "arhiru_share": null,
-        "bytes_per_example": 169.890625,
+        "bytes_per_example": 168.96540178571428,
         "first": 18001,
         "kind": "web-en",
-        "last": 19187,
-        "lexical_loss": 0.2795451283454895,
-        "mean_vocab": 36936.5,
-        "own_bpb": 0.8747728136412019,
-        "proposals": 4,
-        "regret_per_byte": 0.02454675966398261,
-        "regret_per_example": 2.9291253436822444
+        "last": 20000,
+        "lexical_loss": 0.2991299309900829,
+        "mean_vocab": 57873.357142857145,
+        "own_bpb": 0.8700075323607142,
+        "proposals": 14,
+        "regret_per_byte": 0.03422638785295857,
+        "regret_per_example": 4.023514312359372
       },
       {
         "arhiru_share": null,
-        "bytes_per_example": 149.38560267857142,
+        "bytes_per_example": 149.66222426470588,
         "first": 18001,
         "kind": "web-es",
-        "last": 19187,
-        "lexical_loss": 0.2757606655359268,
-        "mean_vocab": 51039.57142857143,
-        "own_bpb": 0.8906033185909026,
-        "proposals": 14,
-        "regret_per_byte": 0.04500252462434705,
-        "regret_per_example": 4.6663276875790745
+        "last": 20000,
+        "lexical_loss": 0.27736570905236635,
+        "mean_vocab": 52317.76470588235,
+        "own_bpb": 0.8869363084903443,
+        "proposals": 17,
+        "regret_per_byte": 0.04851459449451544,
+        "regret_per_example": 5.028127382399843
       },
       {
         "arhiru_share": null,
-        "bytes_per_example": 151.17116477272728,
+        "bytes_per_example": 153.71180555555554,
         "first": 18001,
         "kind": "web-fr",
-        "last": 19187,
-        "lexical_loss": 0.27202255346558313,
-        "mean_vocab": 54645.63636363636,
-        "own_bpb": 0.8899793487782435,
-        "proposals": 11,
-        "regret_per_byte": 0.04529925456346798,
-        "regret_per_example": 4.744620045393028
+        "last": 20000,
+        "lexical_loss": 0.27641840279102325,
+        "mean_vocab": 53859.555555555555,
+        "own_bpb": 0.8762868737663818,
+        "proposals": 18,
+        "regret_per_byte": 0.047737458783145344,
+        "regret_per_example": 5.077209028208421
       },
       {
         "arhiru_share": null,
-        "bytes_per_example": 126.93462171052632,
+        "bytes_per_example": 128.91919642857144,
         "first": 18001,
         "kind": "web-zh",
-        "last": 19187,
-        "lexical_loss": 0.1844167693665153,
-        "mean_vocab": 48798.89473684211,
-        "own_bpb": 0.9215839647037584,
-        "proposals": 19,
-        "regret_per_byte": 0.05219688652006892,
-        "regret_per_example": 4.587716529832075
+        "last": 20000,
+        "lexical_loss": 0.18728509502751486,
+        "mean_vocab": 53026.54285714286,
+        "own_bpb": 0.9207403390628178,
+        "proposals": 35,
+        "regret_per_byte": 0.05099619069498767,
+        "regret_per_example": 4.546585217118263
       },
       {
         "arhiru_share": null,
-        "bytes_per_example": 118.78882575757575,
+        "bytes_per_example": 118.68929036458333,
         "first": 18001,
         "kind": "web-ja",
-        "last": 19187,
-        "lexical_loss": 0.16860982143517697,
-        "mean_vocab": 59055.21212121212,
-        "own_bpb": 0.9378044059928247,
-        "proposals": 33,
-        "regret_per_byte": 0.0560724579056586,
-        "regret_per_example": 4.593949324592496
+        "last": 20000,
+        "lexical_loss": 0.16611641055593887,
+        "mean_vocab": 54802.041666666664,
+        "own_bpb": 0.937012076103112,
+        "proposals": 48,
+        "regret_per_byte": 0.05393927739244599,
+        "regret_per_example": 4.419375406985637
       },
       {
-        "arhiru_share": 0.8110732664722247,
-        "bytes_per_example": 118.00031672297297,
+        "arhiru_share": 0.801977661763803,
+        "bytes_per_example": 118.68642893145162,
         "first": 18001,
         "kind": "web-mixed",
-        "last": 19187,
-        "lexical_loss": 0.14504022372735514,
-        "mean_vocab": 58868.64864864865,
-        "own_bpb": 0.9197935850882594,
-        "proposals": 74,
-        "regret_per_byte": 0.061537626616499135,
-        "regret_per_example": 4.914466817598991
+        "last": 20000,
+        "lexical_loss": 0.14805777653330757,
+        "mean_vocab": 56542.75806451613,
+        "own_bpb": 0.9277743206442374,
+        "proposals": 124,
+        "regret_per_byte": 0.061020817669447155,
+        "regret_per_example": 4.898705370521413
       },
       {
         "arhiru_share": null,
-        "bytes_per_example": 167.78376116071428,
+        "bytes_per_example": 166.71637834821428,
         "first": 18001,
         "kind": "one-other",
-        "last": 19187,
-        "lexical_loss": 0.28019165034805027,
-        "mean_vocab": 58996.21428571428,
-        "own_bpb": 0.8688256719887024,
-        "proposals": 28,
-        "regret_per_byte": 0.04540627911855163,
-        "regret_per_example": 5.2732838010415435
+        "last": 20000,
+        "lexical_loss": 0.2856903166643211,
+        "mean_vocab": 57722.75,
+        "own_bpb": 0.8690101689987058,
+        "proposals": 56,
+        "regret_per_byte": 0.04210378620631789,
+        "regret_per_example": 4.847426202331137
       },
       {
         "arhiru_share": null,
-        "bytes_per_example": 157.47421875,
+        "bytes_per_example": 164.46484375,
         "first": 18001,
         "kind": "multi",
-        "last": 19187,
-        "lexical_loss": 0.2397968053817749,
-        "mean_vocab": 65579.9,
-        "own_bpb": 0.8789369794624886,
+        "last": 20000,
+        "lexical_loss": 0.2579901784658432,
+        "mean_vocab": 51136.9,
+        "own_bpb": 0.8896900447206008,
         "proposals": 10,
-        "regret_per_byte": 0.043034818631924716,
-        "regret_per_example": 4.598108447343111
+        "regret_per_byte": 0.03749989115516879,
+        "regret_per_example": 4.2537847649306055
       }
     ],
     "slopes_after": 9000,
@@ -1552,58 +1998,58 @@
     "trends": {
       "multi": {
         "proposals": 620,
-        "se": 0.00016151520156526907,
-        "slope_per_1000": 0.0004226232262825366
+        "se": 0.00016089897487104235,
+        "slope_per_1000": 0.000306675684433867
       },
       "one-other": {
-        "proposals": 2453,
-        "se": 7.899357692837275e-05,
-        "slope_per_1000": 0.00014269513042874615
+        "proposals": 2481,
+        "se": 7.419088515951493e-05,
+        "slope_per_1000": 9.17420618117614e-05
       },
       "web-ar": {
-        "proposals": 2928,
-        "se": 0.00011139805242526161,
-        "slope_per_1000": -0.0012759173525124412
+        "proposals": 3492,
+        "se": 9.522827707846896e-05,
+        "slope_per_1000": -0.001225703550066258
       },
       "web-en": {
-        "proposals": 225,
-        "se": 0.0002830860687145213,
-        "slope_per_1000": -0.0004396595703425514
+        "proposals": 235,
+        "se": 0.00024515417036793496,
+        "slope_per_1000": -0.00030684309344350245
       },
       "web-es": {
-        "proposals": 293,
-        "se": 0.00020134729755926347,
-        "slope_per_1000": -0.0001394318180072112
+        "proposals": 296,
+        "se": 0.00019409141980979914,
+        "slope_per_1000": 3.081167650658121e-06
       },
       "web-fr": {
-        "proposals": 304,
-        "se": 0.0002271807853495319,
-        "slope_per_1000": -0.0002949313017069489
+        "proposals": 311,
+        "se": 0.00020828323608116766,
+        "slope_per_1000": -0.00016485765163007707
       },
       "web-hi": {
-        "proposals": 1043,
-        "se": 0.00018324127827445952,
-        "slope_per_1000": -0.0009873343170080497
+        "proposals": 1117,
+        "se": 0.00016456260517420666,
+        "slope_per_1000": -0.0009128038633533474
       },
       "web-ja": {
-        "proposals": 406,
-        "se": 0.00020162548901082877,
-        "slope_per_1000": -0.00035640048287058536
+        "proposals": 421,
+        "se": 0.00018642859101537714,
+        "slope_per_1000": -0.00046036090932539687
       },
       "web-mixed": {
-        "proposals": 1736,
-        "se": 0.00012507616251455054,
-        "slope_per_1000": 0.0014198789172009168
+        "proposals": 1786,
+        "se": 0.0001156691231171216,
+        "slope_per_1000": 0.0013467495124287964
       },
       "web-ru": {
-        "proposals": 816,
-        "se": 0.00018420073695382222,
-        "slope_per_1000": -0.0009408697294488467
+        "proposals": 862,
+        "se": 0.00016850116912311134,
+        "slope_per_1000": -0.0008814215347488873
       },
       "web-zh": {
-        "proposals": 363,
-        "se": 0.00023036477298509324,
-        "slope_per_1000": -0.00042204277507720524
+        "proposals": 379,
+        "se": 0.00020667440873116448,
+        "slope_per_1000": -0.0003813888572531238
       }
     },
     "web_ar_fixed_vocab": [
@@ -1620,50 +2066,50 @@
         "regret_per_example": 4.8887143563479185
       },
       {
-        "first": 18001,
-        "last": 19000,
-        "proposals": 84,
-        "regret_per_example": 4.651752544866342
+        "first": 19001,
+        "last": 20000,
+        "proposals": 77,
+        "regret_per_example": 4.476813398301601
       }
     ],
     "within_after": 13000,
     "within_kind": [
       {
         "kind": "web-ar",
-        "nats_per_10_bytes": -0.16075167633173604,
-        "proposals": 2629,
-        "se": 0.025692640088465273
+        "nats_per_10_bytes": -0.12262964921164096,
+        "proposals": 3193,
+        "se": 0.023515471445124874
       },
       {
         "kind": "web-hi",
-        "nats_per_10_bytes": -0.21693516270403276,
-        "proposals": 807,
-        "se": 0.03656920271109392
+        "nats_per_10_bytes": -0.20967923059741805,
+        "proposals": 881,
+        "se": 0.03408034770984495
       },
       {
         "kind": "web-ru",
-        "nats_per_10_bytes": -0.15359121931012226,
-        "proposals": 632,
-        "se": 0.0438881605403204
+        "nats_per_10_bytes": -0.1301667359758987,
+        "proposals": 678,
+        "se": 0.04300821497941184
       },
       {
         "kind": "one-other",
-        "nats_per_10_bytes": 0.025770873057315968,
-        "proposals": 411,
-        "se": 0.05546890225482061
+        "nats_per_10_bytes": 0.016993448404657076,
+        "proposals": 439,
+        "se": 0.05539078602267958
       }
     ]
   },
   "milestones": {
-    "last": 19000,
+    "last": 20000,
     "last_broad": 500,
     "legal": {
       "at_5000": 0.8284800061747507,
       "first": 1.0284711637154507,
-      "last": 0.8648198702379623,
+      "last": 0.8652438806930607,
       "low": 0.8284800061747507,
       "low_update": 5000,
-      "rise_since_5000": 0.03633986406321155
+      "rise_since_5000": 0.03676387451830998
     },
     "narrow_winners": {
       "5335": {
@@ -1684,16 +2130,16 @@
       }
     },
     "others_change": {
-      "code": -0.00033249616429598117,
-      "math-en": 0.00626548123459858,
-      "medical-en": -0.015520889652679837,
-      "web-ar": -0.015534361073983094,
-      "web-en": 0.0009720805035080549,
-      "web-hi": -0.008476138941225009,
-      "web-ja": -0.02007650394052729,
-      "web-zh": -0.017477999734250682
+      "code": -0.0012094361109180607,
+      "math-en": 0.006707688340422346,
+      "medical-en": -0.015225758110409382,
+      "web-ar": -0.015661762762801734,
+      "web-en": 0.0014589465936609702,
+      "web-hi": -0.004359977245135038,
+      "web-ja": -0.024539868816995325,
+      "web-zh": -0.019078405509207474
     },
-    "others_largest_change": 0.02007650394052729,
+    "others_largest_change": 0.024539868816995325,
     "own_at_4000": 0.9929518762725684,
     "own_first": 1.018838569111882,
     "own_since_4000": [
@@ -2416,18 +2862,18 @@
         "winner_update": 5335
       },
       {
-        "heldout_gap": 0.09103071906089191,
-        "own_bpb": 0.9928572223067328,
+        "heldout_gap": 0.08834575243140191,
+        "own_bpb": 0.9924468772988752,
         "own_by_domain": {
-          "code": 0.6421546166434382,
-          "legal-en": 0.8648198702379623,
-          "math-en": 0.7280577020101504,
-          "medical-en": 0.6399264047858966,
-          "web-ar": 1.1865993557485288,
-          "web-en": 0.9183504512904406,
-          "web-hi": 0.7569558861858009,
-          "web-ja": 1.2457891905045213,
-          "web-zh": 1.9530615233538555
+          "code": 0.6404491061096096,
+          "legal-en": 0.8647310773875704,
+          "math-en": 0.7274768993169286,
+          "medical-en": 0.6407089970087982,
+          "web-ar": 1.1878277538021988,
+          "web-en": 0.9180406419706427,
+          "web-hi": 0.7568152505265723,
+          "web-ja": 1.2456665613692304,
+          "web-zh": 1.950305608198326
         },
         "split": "line256",
         "tokenizer": "925c8ec0bf729cd2df834a4b6f9bdca7ce9d03ea3e69f97c483d6f067a85d703",
@@ -2446,7 +2892,41 @@
         "update": 19000,
         "vocab": 37039,
         "winner": "Hindi web text only",
-        "winner_bpb": 1.0838879413676246,
+        "winner_bpb": 1.0807926297302772,
+        "winner_update": 5335
+      },
+      {
+        "heldout_gap": 0.0878278926153043,
+        "own_bpb": 0.9927123628181292,
+        "own_by_domain": {
+          "code": 0.6412776766968161,
+          "legal-en": 0.8652438806930607,
+          "math-en": 0.7284999091159742,
+          "medical-en": 0.640221536328167,
+          "web-ar": 1.1864719540597102,
+          "web-en": 0.9188373173805935,
+          "web-hi": 0.7610720478818909,
+          "web-ja": 1.2413258256280533,
+          "web-zh": 1.9514611175788987
+        },
+        "split": "line256",
+        "tokenizer": "925c8ec0bf729cd2df834a4b6f9bdca7ce9d03ea3e69f97c483d6f067a85d703",
+        "tokens_per_prefix_byte": {
+          "code": 0.9671826625386997,
+          "legal-en": 0.9,
+          "math-en": 0.9052631578947369,
+          "medical-en": 0.9332036316472114,
+          "web-ar": 0.9588719153936546,
+          "web-en": 0.9120743034055727,
+          "web-hi": 0.14455569461827283,
+          "web-ja": 0.9909659485753995,
+          "web-zh": 0.9907407407407407
+        },
+        "training_gap": 0.14283348567883603,
+        "update": 20000,
+        "vocab": 37039,
+        "winner": "Hindi web text only",
+        "winner_bpb": 1.0805402554334336,
         "winner_update": 5335
       }
     ],
@@ -2455,10 +2935,10 @@
       "5335": {
         "first": 6000,
         "gap_first": 0.10868892466956773,
-        "gap_last": 0.09103071906089191,
-        "last": 19000,
-        "slope_per_1000": -0.0010971927806116577,
-        "slope_se": 0.00022448057482019946,
+        "gap_last": 0.0878278926153043,
+        "last": 20000,
+        "slope_per_1000": -0.0011745065165261362,
+        "slope_se": 0.00019319885905975245,
         "split": "line256",
         "vocab": 37039,
         "winner": "Hindi web text only"
@@ -2502,44 +2982,44 @@
       "updates": 2000
     },
     "late": {
-      "ar": 1178,
-      "ar_minus_hi": 0.004014575144073232,
-      "ar_sd": 0.013425177601626087,
-      "first": 17001,
+      "ar": 1320,
+      "ar_minus_hi": 0.0018018857435513902,
+      "ar_sd": 0.013111505635923785,
+      "first": 18001,
       "groups": [
         {
           "kind": "web-ar",
-          "proposals": 278,
-          "sd": 0.012107164799081036,
+          "proposals": 454,
+          "sd": 0.013074301197733736,
           "split": "no-regex"
         },
         {
           "kind": "web-ar",
-          "proposals": 119,
-          "sd": 0.013892001525056286,
+          "proposals": 128,
+          "sd": 0.012938758963659213,
           "split": "line256"
         },
         {
           "kind": "web-hi",
-          "proposals": 54,
-          "sd": 0.01149128898450714,
+          "proposals": 66,
+          "sd": 0.010720366504591879,
           "split": "no-regex"
         },
         {
           "kind": "web-ru",
-          "proposals": 39,
-          "sd": 0.009254924598569202,
+          "proposals": 72,
+          "sd": 0.010635425275502685,
           "split": "no-regex"
         }
       ],
-      "hi": 234,
-      "hi_sd": 0.014447883911105555,
-      "last": 19000,
-      "samples_for_two_se": 89.46452977578186,
-      "samples_for_two_se_each_sd": 96.53936642856712,
+      "hi": 211,
+      "hi_sd": 0.012978016640125304,
+      "last": 20000,
+      "samples_for_two_se": 423.5850469357038,
+      "samples_for_two_se_each_sd": 419.294456248324,
       "sd_range": [
-        0.009254924598569202,
-        0.013892001525056286
+        0.010635425275502685,
+        0.013074301197733736
       ]
     },
     "narrow_effect": 0.04724324386401077
@@ -2597,22 +3077,22 @@
         "last": 18000
       },
       {
-        "advantage": 0.002944405894695456,
+        "advantage": 0.0030862140352865743,
         "first": 18001,
         "last": 19000
       },
       {
-        "advantage": 0.0011216062355072288,
+        "advantage": 0.002689217543529674,
         "first": 19001,
-        "last": 19187
+        "last": 20000
       }
     ],
     "parity": {
-      "first": 17001,
-      "last": 19000,
-      "narrow_at_parity": 0.07439623995817611,
-      "one_other": 66,
-      "one_other_per_byte": 0.044674327595147965
+      "first": 18001,
+      "last": 20000,
+      "narrow_at_parity": 0.07030694888920819,
+      "one_other": 56,
+      "one_other_per_byte": 0.04210378620631789
     }
   },
   "outside": {
@@ -2673,9 +3153,9 @@
       },
       {
         "first": 18001,
-        "last": 19187,
-        "proposals": 38,
-        "regret_per_byte": 0.04478221056943928
+        "last": 20000,
+        "proposals": 66,
+        "regret_per_byte": 0.04140622635008318
       }
     ],
     "lexical": [
@@ -2899,24 +3379,24 @@
         "first": 18001,
         "last": 19000,
         "one-other": {
-          "lexical_loss": 0.2788540640702614,
+          "lexical_loss": 0.2786347195506096,
           "proposals": 26
         },
         "web-ar": {
-          "lexical_loss": 0.10387603090958128,
-          "proposals": 632
+          "lexical_loss": 0.10399160351940775,
+          "proposals": 642
         }
       },
       {
         "first": 19001,
-        "last": 19187,
+        "last": 20000,
         "one-other": {
-          "lexical_loss": 0.2975802719593048,
-          "proposals": 2
+          "lexical_loss": 0.2918051674962044,
+          "proposals": 30
         },
         "web-ar": {
-          "lexical_loss": 0.0991368872984763,
-          "proposals": 124
+          "lexical_loss": 0.09517395553511504,
+          "proposals": 678
         }
       }
     ],
@@ -2937,11 +3417,11 @@
         "qa",
         "wikipedia"
       ],
-      "proposals": 3073,
-      "raw_se": 7.100019453326721e-05,
-      "raw_slope_per_1000": 0.000204171410660497,
-      "se": 6.941964523936477e-05,
-      "slope_per_1000": 0.0002726439260983756
+      "proposals": 3101,
+      "raw_se": 6.74446350803397e-05,
+      "raw_slope_per_1000": 0.00013528449596783345,
+      "se": 6.629717229383459e-05,
+      "slope_per_1000": 0.0002100592055457383
     }
   },
   "pilot": {
@@ -3331,22 +3811,40 @@
           "web_given_one_domain": 0.9644632957984051
         },
         {
-          "arabic_given_one_language": 0.7009681585174676,
-          "hindi_given_one_language": 0.12824499576412007,
-          "one_domain": 0.9929086834691314,
-          "one_language": 0.9182268218606465,
-          "russian_given_one_language": 0.0806192498131282,
+          "arabic_given_one_language": 0.7017642272184288,
+          "hindi_given_one_language": 0.12805821401523595,
+          "one_domain": 0.9928104496668935,
+          "one_language": 0.9151647415541957,
+          "russian_given_one_language": 0.08025679728978725,
           "update": 18500,
-          "web_given_one_domain": 0.9675461611954895
+          "web_given_one_domain": 0.9680350495832247
         },
         {
-          "arabic_given_one_language": 0.7218079087657525,
-          "hindi_given_one_language": 0.1205292076277455,
-          "one_domain": 0.9939200795958956,
-          "one_language": 0.9216536395608527,
-          "russian_given_one_language": 0.0750908512850878,
+          "arabic_given_one_language": 0.7199071717042127,
+          "hindi_given_one_language": 0.12211112600703518,
+          "one_domain": 0.993927627795078,
+          "one_language": 0.9223094144041731,
+          "russian_given_one_language": 0.07611340881080697,
           "update": 19000,
-          "web_given_one_domain": 0.9701801475064135
+          "web_given_one_domain": 0.9705738699917486
+        },
+        {
+          "arabic_given_one_language": 0.7433744985533453,
+          "hindi_given_one_language": 0.11326760405058206,
+          "one_domain": 0.9941650074869879,
+          "one_language": 0.9331049778722972,
+          "russian_given_one_language": 0.07031858277581939,
+          "update": 19500,
+          "web_given_one_domain": 0.9732112619128928
+        },
+        {
+          "arabic_given_one_language": 0.7674065895236895,
+          "hindi_given_one_language": 0.10516912474041681,
+          "one_domain": 0.9944552479071102,
+          "one_language": 0.93671125333471,
+          "russian_given_one_language": 0.06341316345999598,
+          "update": 20000,
+          "web_given_one_domain": 0.9761347520257989
         }
       ],
       "start": {
@@ -3359,13 +3857,13 @@
     },
     "concentrations": {
       "domains": [
-        0.8939732466455611,
-        1.077990716052185
+        0.8940425119899971,
+        1.076661264365433
       ],
-      "update": 19000,
+      "update": 20000,
       "web": [
-        0.7730066450477296,
-        1.1253888255234008
+        0.7782504366095383,
+        1.1272838176222726
       ]
     },
     "crossings": {
@@ -3379,27 +3877,27 @@
       "proposals": 36
     },
     "previous": {
-      "mean_vocab": 57446.92418863416,
-      "p_web_only": 0.9606849851082255,
-      "p_web_only_ar": 0.6183427429777351,
-      "update": 18500
+      "mean_vocab": 53358.77619024939,
+      "p_web_only": 0.9675325814860519,
+      "p_web_only_ar": 0.6711255355921606,
+      "update": 19500
     },
     "replay": {
       "adam_steps": {
         "domains.relative_share_shapes": 4866,
-        "domains.size_preferences": 19187,
-        "domains.source_preferences": 19187,
-        "split_logits": 19187,
-        "vocab_preferences": 19187,
-        "web.relative_share_shapes": 5251,
-        "web.size_preferences": 11888,
-        "web.source_preferences": 11888,
-        "wikipedia.relative_share_shapes": 3938,
-        "wikipedia.size_preferences": 4032,
-        "wikipedia.source_preferences": 4032
+        "domains.size_preferences": 20000,
+        "domains.source_preferences": 20000,
+        "split_logits": 20000,
+        "vocab_preferences": 20000,
+        "web.relative_share_shapes": 5316,
+        "web.size_preferences": 12673,
+        "web.source_preferences": 12673,
+        "wikipedia.relative_share_shapes": 3943,
+        "wikipedia.size_preferences": 4037,
+        "wikipedia.source_preferences": 4037
       },
       "advantage_minus_baseline_difference": 0.0,
-      "cells": 69,
+      "cells": 71,
       "checks": [
         {
           "draws": 1001,
@@ -3711,35 +4209,35 @@
           "draws": 1000,
           "first": 18001,
           "last": 19000,
-          "one_domain_expected": 993.0880498551131,
-          "one_domain_observed": 991.0,
-          "one_domain_z": -0.7969950905849487,
-          "regex_expected": 8.903077864133195,
-          "regex_observed": 12.0,
-          "regex_z": 1.0425677575456185,
-          "web_only_ar_expected": 617.1552601470968,
-          "web_only_ar_observed": 632.0,
-          "web_only_ar_z": 0.9662425225434829,
-          "web_only_expected": 960.9069443683758,
-          "web_only_observed": 965.0,
-          "web_only_z": 0.6678630052009815
+          "one_domain_expected": 992.9601320206696,
+          "one_domain_observed": 992.0,
+          "one_domain_z": -0.36315261855725456,
+          "regex_expected": 8.873579879606446,
+          "regex_observed": 14.0,
+          "regex_z": 1.7286337772936524,
+          "web_only_ar_expected": 617.8664932452099,
+          "web_only_ar_observed": 641.0,
+          "web_only_ar_z": 1.5063559828689492,
+          "web_only_expected": 960.99270428131,
+          "web_only_observed": 966.0,
+          "web_only_z": 0.8179023779975858
         },
         {
-          "draws": 187,
+          "draws": 1000,
           "first": 19001,
-          "last": 19187,
-          "one_domain_expected": 185.86683111599206,
-          "one_domain_observed": 186.0,
-          "one_domain_z": 0.12548023366422464,
-          "regex_expected": 1.5738865137190972,
-          "regex_observed": 2.0,
-          "regex_z": 0.34109393852003017,
-          "web_only_ar_expected": 120.34894875392699,
-          "web_only_ar_observed": 123.0,
-          "web_only_ar_z": 0.4047799869783782,
-          "web_only_expected": 180.36914025282906,
-          "web_only_observed": 184.0,
-          "web_only_z": 1.4357029094367713
+          "last": 20000,
+          "one_domain_expected": 994.174509377914,
+          "one_domain_observed": 998.0,
+          "one_domain_z": 1.5896117101949496,
+          "regex_expected": 8.043562741643626,
+          "regex_observed": 7.0,
+          "regex_z": -0.3694441164205091,
+          "web_only_ar_expected": 668.4862813053919,
+          "web_only_ar_observed": 669.0,
+          "web_only_ar_z": 0.03453445135060658,
+          "web_only_expected": 967.4681295344777,
+          "web_only_observed": 968.0,
+          "web_only_z": 0.094810911228144
         }
       ],
       "largest_difference": 2.9282132274488504e-15,
@@ -3754,7 +4252,7 @@
           "observed": 1.0
         }
       ],
-      "snapshots": 38,
+      "snapshots": 40,
       "unfinished_difference": 1.6653345369377348e-15
     },
     "signal": {
@@ -3886,8 +4384,8 @@
     "singles": {
       "peaks": {
         "ar": {
-          "update": 19000,
-          "value": 0.6414949276686188
+          "update": 20000,
+          "value": 0.6977924728859846
         },
         "hi": {
           "update": 15500,
@@ -5461,84 +5959,166 @@
       },
       {
         "domain_concentrations": [
-          1.078995332640336,
-          1.0164978354747893,
-          0.9252863156624217,
-          0.9201145479718794,
-          0.9918018096520885,
-          0.9644822106708233,
-          0.9812982876337276,
-          0.8938846891713735,
-          1.070975463214114
+          1.0787843433840765,
+          1.0166361667170345,
+          0.9257956790912596,
+          0.9201294191886729,
+          0.9920363556922873,
+          0.964706004234368,
+          0.9811545886085634,
+          0.8938495128331019,
+          1.0713926763929775
         ],
-        "ln_p_web_only_ar": -0.48071237497075064,
-        "mean_vocab": 57446.92418863416,
-        "p_line256": 0.21921036586551618,
-        "p_no_regex": 0.7719387852119076,
-        "p_one_domain": 0.9929086834691314,
-        "p_regex": 0.00885084892257619,
-        "p_web_in": 0.96768705820897,
-        "p_web_one_language": 0.9182268218606465,
-        "p_web_only": 0.9606849851082255,
-        "p_web_only_ar": 0.6183427429777351,
-        "p_web_only_en": 0.010694538884670297,
-        "p_web_only_es": 0.013725347263980048,
-        "p_web_only_fr": 0.012774078561448092,
-        "p_web_only_hi": 0.11312833755768657,
-        "p_web_only_ja": 0.02249197407201863,
-        "p_web_only_ru": 0.07111639446175316,
-        "p_web_only_zh": 0.01985330690587652,
+        "ln_p_web_only_ar": -0.48251147834203695,
+        "mean_vocab": 57373.0136987929,
+        "p_line256": 0.22308485057410377,
+        "p_no_regex": 0.7680267538225724,
+        "p_one_domain": 0.9928104496668935,
+        "p_regex": 0.008888395603323843,
+        "p_web_in": 0.9681756386658581,
+        "p_web_one_language": 0.9151647415541957,
+        "p_web_only": 0.9610753128700349,
+        "p_web_only_ar": 0.617231280581901,
+        "p_web_only_en": 0.010676732849538783,
+        "p_web_only_es": 0.013535860170846277,
+        "p_web_only_fr": 0.012712546735368138,
+        "p_web_only_hi": 0.11263260844593184,
+        "p_web_only_ja": 0.02264882501870768,
+        "p_web_only_ru": 0.07058924328891263,
+        "p_web_only_zh": 0.019515143225616826,
         "update": 18500,
         "web_concentrations": [
-          0.7746338870857727,
-          0.9231063925001279,
-          0.9338279883174619,
-          1.068960975224563,
-          0.9533136403124823,
-          0.9711524843765695,
-          1.12617566355992,
-          1.1256944502116475
+          0.774804787320195,
+          0.9231264368366487,
+          0.9335696720390855,
+          1.0691100112800647,
+          0.9537296259926521,
+          0.9717017139587868,
+          1.127071551317277,
+          1.1245389543573545
         ]
       },
       {
         "domain_concentrations": [
-          1.077990716052185,
-          1.0159117415717327,
-          0.9242674870129324,
-          0.9198856794782555,
-          0.9911158223753238,
-          0.9649148422172125,
-          0.9815859117465148,
-          0.8939732466455611,
-          1.0700825140926116
+          1.077319244032579,
+          1.0168192316246671,
+          0.9242515204110876,
+          0.9194752280459484,
+          0.9913114293059536,
+          0.9640909371484079,
+          0.9817134082320803,
+          0.8940138185423518,
+          1.070029084497309
         ],
-        "ln_p_web_only_ar": -0.4439540019434915,
-        "mean_vocab": 55206.96392670038,
-        "p_line256": 0.21409138876567557,
-        "p_no_regex": 0.7773861324602145,
-        "p_one_domain": 0.9939200795958956,
-        "p_regex": 0.008522478774110043,
-        "p_web_in": 0.970291225802177,
-        "p_web_one_language": 0.9216536395608527,
-        "p_web_only": 0.9642815294319321,
-        "p_web_only_ar": 0.6414949276686188,
-        "p_web_only_en": 0.010014495075237956,
-        "p_web_only_es": 0.012494511241129465,
-        "p_web_only_fr": 0.012119858755081215,
-        "p_web_only_hi": 0.10711835432965412,
-        "p_web_only_ja": 0.02045348144116333,
-        "p_web_only_ru": 0.0667357611751177,
-        "p_web_only_zh": 0.018302191476243,
+        "ln_p_web_only_ar": -0.4454661726452742,
+        "mean_vocab": 55131.37195468765,
+        "p_line256": 0.222832901727184,
+        "p_no_regex": 0.7687237155227594,
+        "p_one_domain": 0.993927627795078,
+        "p_regex": 0.008443382750056717,
+        "p_web_in": 0.9706831101231036,
+        "p_web_one_language": 0.9223094144041731,
+        "p_web_only": 0.9646801842007872,
+        "p_web_only_ar": 0.6405256109045699,
+        "p_web_only_en": 0.010014556997659317,
+        "p_web_only_es": 0.012520693014741154,
+        "p_web_only_fr": 0.011978529727101743,
+        "p_web_only_hi": 0.10864637366890595,
+        "p_web_only_ja": 0.020384068413875304,
+        "p_web_only_ru": 0.0677206584303932,
+        "p_web_only_zh": 0.017943124620291222,
         "update": 19000,
         "web_concentrations": [
-          0.7730066450477296,
-          0.9233832850616295,
-          0.933842473631925,
-          1.0688379223628985,
-          0.9534537769201366,
-          0.9698931823960512,
-          1.1253888255234008,
-          1.1241727748697063
+          0.7732335704797841,
+          0.9239769958973085,
+          0.9316517718519174,
+          1.0692197307482947,
+          0.9534896530506424,
+          0.9706859133663942,
+          1.1243053485728969,
+          1.1254946123909961
+        ]
+      },
+      {
+        "domain_concentrations": [
+          1.076977127342209,
+          1.0168360534407483,
+          0.9239212938465087,
+          0.9193063645289714,
+          0.9913073061543966,
+          0.9640344348539125,
+          0.981897224279356,
+          0.894028916673181,
+          1.0699038444092146
+        ],
+        "ln_p_web_only_ar": -0.39879907218844896,
+        "mean_vocab": 53358.77619024939,
+        "p_line256": 0.2130988141175948,
+        "p_no_regex": 0.7789356380104998,
+        "p_one_domain": 0.9941650074869879,
+        "p_regex": 0.007965547871905352,
+        "p_web_in": 0.9733067074765074,
+        "p_web_one_language": 0.9331049778722972,
+        "p_web_only": 0.9675325814860519,
+        "p_web_only_ar": 0.6711255355921606,
+        "p_web_only_en": 0.009187966545725762,
+        "p_web_only_es": 0.011334702333853077,
+        "p_web_only_fr": 0.010641483590040093,
+        "p_web_only_hi": 0.10225906535887527,
+        "p_web_only_ja": 0.018700257827094547,
+        "p_web_only_ru": 0.06348428230904249,
+        "p_web_only_zh": 0.016076174481477145,
+        "update": 19500,
+        "web_concentrations": [
+          0.7757901515005117,
+          0.9259886930943979,
+          0.9313909889530319,
+          1.0696145581990553,
+          0.949984391433269,
+          0.9688132762317814,
+          1.121789042597399,
+          1.123213452503757
+        ]
+      },
+      {
+        "domain_concentrations": [
+          1.076661264365433,
+          1.016769646128886,
+          0.9236240068813665,
+          0.9191543283395536,
+          0.9913035934561008,
+          0.9639835589744591,
+          0.9820627609262647,
+          0.8940425119899971,
+          1.069791079061823
+        ],
+        "ln_p_web_only_ar": -0.3598335372094188,
+        "mean_vocab": 51160.08095099237,
+        "p_line256": 0.21122234169695242,
+        "p_no_regex": 0.7808903243834792,
+        "p_one_domain": 0.9944552479071102,
+        "p_regex": 0.007887333919568383,
+        "p_web_in": 0.976215531802187,
+        "p_web_one_language": 0.93671125333471,
+        "p_web_only": 0.9707223268165613,
+        "p_web_only_ar": 0.6977924728859846,
+        "p_web_only_en": 0.007955404389548818,
+        "p_web_only_es": 0.010246854005847603,
+        "p_web_only_fr": 0.009428490915006039,
+        "p_web_only_hi": 0.09562886822410407,
+        "p_web_only_ja": 0.01628741077551036,
+        "p_web_only_ru": 0.057660735193501754,
+        "p_web_only_zh": 0.014286291002823942,
+        "update": 20000,
+        "web_concentrations": [
+          0.7782504366095383,
+          0.9248797582111193,
+          0.931971857654031,
+          1.071439613881757,
+          0.9472382332287896,
+          0.9664964351418239,
+          1.1173815387597466,
+          1.1272838176222726
         ]
       }
     ],
@@ -5598,7 +6178,7 @@
       "16001-17000": 953,
       "17001-18000": 960,
       "18001-19000": 974,
-      "19001-19187": 185,
+      "19001-20000": 970,
       "2001-3000": 427,
       "3001-4000": 289,
       "4001-5000": 274,
@@ -5681,48 +6261,48 @@
         "share_web_only": 0.941,
         "updates": 1000
       },
-      "18001-19000": {
-        "bytes_per_example": 105.5548203125,
-        "first": 18001,
-        "last": 19000,
-        "mean_vocab": 57615.294,
-        "narrow_advantage": 0.002944405894695456,
-        "own_bpb": 0.9508721998843556,
-        "regret_per_byte": 0.06807135513724169,
-        "regret_per_example": 4.879181109678,
-        "share_multi": 0.009,
-        "share_narrow": 0.835,
-        "share_no_regex": 0.776,
-        "share_one_domain": 0.991,
-        "share_one_other": 0.026,
-        "share_other_web": 0.13,
-        "share_regex": 0.012,
-        "share_web-ar": 0.632,
-        "share_web-hi": 0.117,
-        "share_web-ru": 0.086,
-        "share_web_only": 0.965,
+      "19001-20000": {
+        "bytes_per_example": 104.633015625,
+        "first": 19001,
+        "last": 20000,
+        "mean_vocab": 52559.778,
+        "narrow_advantage": 0.002689217543529674,
+        "own_bpb": 0.9632565043867569,
+        "regret_per_byte": 0.06714274436967865,
+        "regret_per_example": 4.7587829509256405,
+        "share_multi": 0.002,
+        "share_narrow": 0.843,
+        "share_no_regex": 0.8,
+        "share_one_domain": 0.998,
+        "share_one_other": 0.03,
+        "share_other_web": 0.125,
+        "share_regex": 0.007,
+        "share_web-ar": 0.678,
+        "share_web-hi": 0.098,
+        "share_web-ru": 0.067,
+        "share_web_only": 0.968,
         "updates": 1000
       },
-      "18501-19000": {
-        "bytes_per_example": 104.482578125,
-        "first": 18501,
-        "last": 19000,
-        "mean_vocab": 57397.77,
-        "narrow_advantage": 0.0022805454006420605,
-        "own_bpb": 0.9585033757704113,
-        "regret_per_byte": 0.0686097138117738,
-        "regret_per_example": 4.876730778187514,
-        "share_multi": 0.012,
-        "share_narrow": 0.856,
-        "share_no_regex": 0.786,
-        "share_one_domain": 0.988,
-        "share_one_other": 0.022,
-        "share_other_web": 0.11,
-        "share_regex": 0.01,
-        "share_web-ar": 0.636,
-        "share_web-hi": 0.126,
-        "share_web-ru": 0.094,
-        "share_web_only": 0.966,
+      "19501-20000": {
+        "bytes_per_example": 104.240640625,
+        "first": 19501,
+        "last": 20000,
+        "mean_vocab": 51847.0,
+        "narrow_advantage": 0.00297298290282971,
+        "own_bpb": 0.9657522655799993,
+        "regret_per_byte": 0.06770416767701536,
+        "regret_per_example": 4.772246502675116,
+        "share_multi": 0.002,
+        "share_narrow": 0.848,
+        "share_no_regex": 0.816,
+        "share_one_domain": 0.998,
+        "share_one_other": 0.034,
+        "share_other_web": 0.116,
+        "share_regex": 0.008,
+        "share_web-ar": 0.692,
+        "share_web-hi": 0.094,
+        "share_web-ru": 0.062,
+        "share_web_only": 0.964,
         "updates": 500
       },
       "5001-6000": {
@@ -5750,15 +6330,15 @@
     },
     "math_only": {
       "highest": 0.0786793841198536,
-      "mean": 0.042080858043255516,
-      "proposals": 611
+      "mean": 0.042013272638446245,
+      "proposals": 614
     },
     "one_domain_above_80": {
       "first": 0.042,
       "later": 0.252
     },
     "regex_since_5000": [
-      0.009,
+      0.007,
       0.029
     ],
     "vocab_until_10000": [
@@ -5772,6 +6352,7 @@
         "bytes": 8625165655,
         "commit": "c504b9b6a8f5ce7eebf1abb008d74406bead19e1",
         "files": 4,
+        "job": "536061",
         "kind": "weights_only_checkpoint",
         "manifest_sha256": "4e28f26ad3b183c84e975378eea7c29280c601614882823ffa7073180f441354",
         "published": "yes",
@@ -5782,6 +6363,7 @@
         "bytes": 8625165655,
         "commit": "599841aef920f59e8a9327108c5bacf1f9a631ca",
         "files": 4,
+        "job": "536061",
         "kind": "weights_only_checkpoint",
         "manifest_sha256": "4d3dfef0e31bf643cf572d0cbed6cbe581e2cfa6d35679a4b5d81ecb0a4b2561",
         "published": "yes",
@@ -5792,6 +6374,7 @@
         "bytes": 8625165655,
         "commit": "0ccf1ac6e8faa356c39f37c383b12b95b96e2416",
         "files": 4,
+        "job": "536061",
         "kind": "weights_only_checkpoint",
         "manifest_sha256": "c8cd99a7a95a9d097585a0b00defe55ddcd143b2d826ac0c21dc0bb4bf8b447d",
         "published": "yes",
@@ -5802,6 +6385,7 @@
         "bytes": 23460375694,
         "commit": "fd0c6d2b45d6ed311bbbd971a986cfff07062ffd",
         "files": 6,
+        "job": "536061",
         "kind": "full_restart_checkpoint",
         "manifest_sha256": "30d2da23c7110b14b0ad92fd1c7e502684add9e87d294896a93e0e34d4f6184b",
         "published": "yes",
@@ -5812,6 +6396,7 @@
         "bytes": 8625165655,
         "commit": "0e3c4af76f3dd0bc5e8c50ef273ccd6496ad1e50",
         "files": 4,
+        "job": "536061",
         "kind": "weights_only_checkpoint",
         "manifest_sha256": "dc42310f222398132ada6896093ad787e932b3979f70e904183320056edd95d9",
         "published": "yes",
@@ -5822,6 +6407,7 @@
         "bytes": 8625165655,
         "commit": "81141a4881ea86a5bc5e8a010063524b194c4aaa",
         "files": 4,
+        "job": "536061",
         "kind": "weights_only_checkpoint",
         "manifest_sha256": "bb7324ec5224ddfa8a5c7097c6d1efa54b61392501a98b3c5cac8f1c79f80bca",
         "published": "yes",
@@ -5832,6 +6418,7 @@
         "bytes": 8625165655,
         "commit": "fddea8c3ba6b5e574b74ee6380c8d4c80a9f8898",
         "files": 4,
+        "job": "536061",
         "kind": "weights_only_checkpoint",
         "manifest_sha256": "c2945ff2d2154efeb0782917716206965d6f310857527c26bff7b4b765044ae6",
         "published": "yes",
@@ -5842,6 +6429,7 @@
         "bytes": 23460631758,
         "commit": "ae3018fa5d06afe2e3ddbc1bcf944a1925af5ce9",
         "files": 6,
+        "job": "536061",
         "kind": "full_restart_checkpoint",
         "manifest_sha256": "7539ae14e4f4ef8b3c547e473714a588ae1f38fcd111cb26c8131ca49063eb0e",
         "published": "yes",
@@ -5852,6 +6440,7 @@
         "bytes": 8625165655,
         "commit": "be2e84e1d052b5182fdf5950e80d181264c6b27f",
         "files": 4,
+        "job": "536061",
         "kind": "weights_only_checkpoint",
         "manifest_sha256": "dc18ee988f1807d314cdb0b29f529fca5d0b5011bf527762e32715d4fbcd423e",
         "published": "yes",
@@ -5862,6 +6451,7 @@
         "bytes": 8625165655,
         "commit": "39a13280021f2ed202ac1adf7059f3dfa3aee7aa",
         "files": 4,
+        "job": "536061",
         "kind": "weights_only_checkpoint",
         "manifest_sha256": "e85df52541b0db62c12608eb01c57e78743faf715598a25703a2c6f9cbc74f53",
         "published": "yes",
@@ -5872,6 +6462,7 @@
         "bytes": 8625165655,
         "commit": "78a0df19c1598a43b83706e491ee0d1c8c4dd6b8",
         "files": 4,
+        "job": "536061",
         "kind": "weights_only_checkpoint",
         "manifest_sha256": "830a8a5b64ba6f333841762d887316aca9486ac38c807f121685a478fd614312",
         "published": "yes",
@@ -5882,6 +6473,7 @@
         "bytes": 23460275854,
         "commit": "dbd236129531d98a986afbea72394e10f42c3983",
         "files": 6,
+        "job": "536061",
         "kind": "full_restart_checkpoint",
         "manifest_sha256": "16b6ea4341c5daa3904a9fd7c8c962ee1fff6112a1b6d7f9a5a0d501354e8777",
         "published": "yes",
@@ -5892,6 +6484,7 @@
         "bytes": 8625165655,
         "commit": "dc706e3dcecb4dd812defc47aa3a221f801cef1d",
         "files": 4,
+        "job": "536061",
         "kind": "weights_only_checkpoint",
         "manifest_sha256": "e68204f36e4316c38976d734ce129caba79b4884c763b5f56141e995dbfefae1",
         "published": "yes",
@@ -5902,6 +6495,7 @@
         "bytes": 8625165655,
         "commit": "bb580d3829fb2deae6ecb0c76e3edc96c8393379",
         "files": 4,
+        "job": "536061",
         "kind": "weights_only_checkpoint",
         "manifest_sha256": "3b526d902103f87b9ce64e4b9cf1b93a78ddec416db51c9c8d5c59f8a2ec877b",
         "published": "yes",
@@ -5912,6 +6506,7 @@
         "bytes": 8625165655,
         "commit": "77f45b65bbc7cdc4e03b30b586b3e144c2d07244",
         "files": 4,
+        "job": "536061",
         "kind": "weights_only_checkpoint",
         "manifest_sha256": "c215f8fe7e6dd64c3d4460beb87c032d777fe2a04a611bc1a4ca79acded33d71",
         "published": "yes",
@@ -5922,6 +6517,7 @@
         "bytes": 23460439886,
         "commit": "0760a7a8e84fae2b317f95da785b9c8ea0eb7edc",
         "files": 6,
+        "job": "536061",
         "kind": "full_restart_checkpoint",
         "manifest_sha256": "50387785eb41fc0b409dba4798ae1cc5af536f0c31ca6862bd36682cd3cd0b48",
         "published": "yes",
@@ -5932,6 +6528,7 @@
         "bytes": 8625165655,
         "commit": "7b2c9af78d9e453a5f113e297b42a609e43c67a9",
         "files": 4,
+        "job": "536061",
         "kind": "weights_only_checkpoint",
         "manifest_sha256": "0b9038d7431b8b17eb440a49becf63d7f806ed7d2c5f4aa8be03f215d73d4f04",
         "published": "yes",
@@ -5942,6 +6539,7 @@
         "bytes": 8625165655,
         "commit": "16aaad16db544dacbb8d469da719e55a3ba87e01",
         "files": 4,
+        "job": "536061",
         "kind": "weights_only_checkpoint",
         "manifest_sha256": "f63cfb8d3606e924bef8def714a51c3eddd3135e477fcec7d7402748e7b31e99",
         "published": "yes",
@@ -5952,6 +6550,7 @@
         "bytes": 8625165655,
         "commit": "0c93d4674484828aaf9a36dfb9ea3a2446d476c0",
         "files": 4,
+        "job": "536061",
         "kind": "weights_only_checkpoint",
         "manifest_sha256": "1aca35d4d08df844dbbba694d08c72cfed349401a919b8f80cde610a6ae7c140",
         "published": "yes",
@@ -5962,6 +6561,7 @@
         "bytes": 23460852302,
         "commit": "69273b9b3f828b8d72c889b8c3d6c58c5c9a19a5",
         "files": 6,
+        "job": "536061",
         "kind": "full_restart_checkpoint",
         "manifest_sha256": "af5e42ea2751464232c13037eb2e71f933bceb4314668ce720675ff534e87f21",
         "published": "yes",
@@ -5972,6 +6572,7 @@
         "bytes": 8625165655,
         "commit": "98745cb020d779d08deb169967f1c7f2e51c0acd",
         "files": 4,
+        "job": "536061",
         "kind": "weights_only_checkpoint",
         "manifest_sha256": "227f314af30f63106ecd4980b8fe00cc0af8c3f96166a2bcbc109c1e3e9562f6",
         "published": "yes",
@@ -5982,6 +6583,7 @@
         "bytes": 8625165655,
         "commit": "5431d99fe6a6937631a6d56014c8332cc5da3e36",
         "files": 4,
+        "job": "536061",
         "kind": "weights_only_checkpoint",
         "manifest_sha256": "110441d005e8268437e4a9db87bfc483e2f1779078456abf32a0dbdd0de50464",
         "published": "yes",
@@ -5992,6 +6594,7 @@
         "bytes": 8625165655,
         "commit": "a33cc73e79ddd65f6a00eb1fc993119eba9e5b8e",
         "files": 4,
+        "job": "536061",
         "kind": "weights_only_checkpoint",
         "manifest_sha256": "78d15fefa4c8f32ee7ad803b50433be06a814bf9562092cc0b7872db68b546bb",
         "published": "yes",
@@ -6002,6 +6605,7 @@
         "bytes": 23460395790,
         "commit": "8e2155f069330c11ff7573b9315a22164d2900fc",
         "files": 6,
+        "job": "536061",
         "kind": "full_restart_checkpoint",
         "manifest_sha256": "9756648b4a1b67d39bcf945e4f4671e0ace7f1871d162f75c0c6c8d173ccbfb3",
         "published": "yes",
@@ -6012,6 +6616,7 @@
         "bytes": 8625165655,
         "commit": "55af3bc906d6dce29d9365498d9b1409f174475d",
         "files": 4,
+        "job": "536061",
         "kind": "weights_only_checkpoint",
         "manifest_sha256": "1dd0384326de38884351d6f543c02c2e4ec46b05d7cb067168c7502dd1e644a5",
         "published": "yes",
@@ -6022,6 +6627,7 @@
         "bytes": 8625165655,
         "commit": "72d189f186136586c245f6c2801e84008f4746b4",
         "files": 4,
+        "job": "536061",
         "kind": "weights_only_checkpoint",
         "manifest_sha256": "3ed009e517355782de5ff8a43c9c93edc920b13c135a63923add1912a740f410",
         "published": "yes",
@@ -6032,6 +6638,7 @@
         "bytes": 8625165655,
         "commit": "f53447bfd6049ef00b7cb603e4d24866447670ca",
         "files": 4,
+        "job": "536061",
         "kind": "weights_only_checkpoint",
         "manifest_sha256": "c97db39fe7628f1f564aac14feb12437caa01ffe1b77777d99c9c098736c33f7",
         "published": "yes",
@@ -6042,6 +6649,7 @@
         "bytes": 23461577102,
         "commit": "a5e56cc4fe63a07f0bba613a5cd671db499283db",
         "files": 6,
+        "job": "536061",
         "kind": "full_restart_checkpoint",
         "manifest_sha256": "6fd5ea6a551509e2df19c92687a25f5e697ea8e62acf50b07c2bd60238c48181",
         "published": "yes",
@@ -6052,6 +6660,7 @@
         "bytes": 8625165655,
         "commit": "fd447f387ce7fb7f33373c7c5964d2b460d68c3c",
         "files": 4,
+        "job": "536061",
         "kind": "weights_only_checkpoint",
         "manifest_sha256": "aa035b8af1dd36be0621097b1867d1862f503fc308b5d1aaaf1066f1652e64fd",
         "published": "yes",
@@ -6062,6 +6671,7 @@
         "bytes": 8625165655,
         "commit": "daae54f3a89169c23f0070a322eb5c08685c0d62",
         "files": 4,
+        "job": "536061",
         "kind": "weights_only_checkpoint",
         "manifest_sha256": "98ab5ab1f31f7bb9df75b2e6728ea3a85958af663980a9d8f5e24a082c8ec1cf",
         "published": "yes",
@@ -6072,6 +6682,7 @@
         "bytes": 8625165655,
         "commit": "891e807b2f14132668329615464dc6b63b9f3e0f",
         "files": 4,
+        "job": "536061",
         "kind": "weights_only_checkpoint",
         "manifest_sha256": "756bd94d47736c4d764f2feaf8334d293312961a8ae715bd2f587e75a0574d3f",
         "published": "yes",
@@ -6082,6 +6693,7 @@
         "bytes": 23460544718,
         "commit": "669d06a6fd7d17cba2c5b751354745b1f9ff3584",
         "files": 6,
+        "job": "536061",
         "kind": "full_restart_checkpoint",
         "manifest_sha256": "ff189e8e105c30a6a442e0001aef5d9fd5fc5842b14993ab7e7d05e0b92926b0",
         "published": "yes",
@@ -6092,6 +6704,7 @@
         "bytes": 8625165655,
         "commit": "922a3d231a3f862f61d9e5dd0eec27bf31bde75e",
         "files": 4,
+        "job": "536061",
         "kind": "weights_only_checkpoint",
         "manifest_sha256": "185317ef9ba354e403185efdb548c108671c1884983ff2f236881eeeb05189db",
         "published": "yes",
@@ -6102,6 +6715,7 @@
         "bytes": 8625165655,
         "commit": "64100fbb66e8abe5deb236b05660d233ace49036",
         "files": 4,
+        "job": "536061",
         "kind": "weights_only_checkpoint",
         "manifest_sha256": "1bfd17f4cfac6ac20771d376ba7518b15cca0b44e3704153ddd8fe086c14dc24",
         "published": "yes",
@@ -6112,6 +6726,7 @@
         "bytes": 8625165655,
         "commit": "86a645bc3f2bea9620e1e4c9a08626edadaf7c65",
         "files": 4,
+        "job": "536061",
         "kind": "weights_only_checkpoint",
         "manifest_sha256": "865c401ec8e1d6d7c74e1f0047d6b58cebc1d995dd65bbc638710d0d3f25c8a2",
         "published": "yes",
@@ -6122,6 +6737,7 @@
         "bytes": 23461589646,
         "commit": "88a0e1bdc90208cafc7c36fc254f2ef6b5a5f814",
         "files": 6,
+        "job": "536061",
         "kind": "full_restart_checkpoint",
         "manifest_sha256": "f4f33c230b23c536187bb6d3a686dfcda2a03c76656bb2e0104e135e79042313",
         "published": "yes",
@@ -6129,29 +6745,179 @@
         "verified_at_utc": "2026-11-29T04:50:59+00:00"
       },
       {
-        "bytes": 8625165655,
-        "commit": "d0b3277aab56f975e23a58e86912526bdb5658f0",
-        "files": 4,
-        "kind": "weights_only_checkpoint",
-        "manifest_sha256": "b46f1cacd3ce5c2ec29b262161e351e869af6efe2bb486013512ac2690ebbba0",
+        "bytes": 23460285582,
+        "commit": "1f7107bc13fde38316b7aa9907c9471f1fe35a44",
+        "files": 6,
+        "job": "545539",
+        "kind": "full_restart_checkpoint",
+        "manifest_sha256": "3073cf1273728fe00a0ea918699a7fe42754db192ee3e5026d0a5e910eea5998",
         "published": "yes",
         "step": 18500,
-        "verified_at_utc": "2026-11-29T06:38:54+00:00"
+        "verified_at_utc": "2026-12-01T06:08:48+00:00"
       },
       {
-        "bytes": 8625165655,
-        "commit": "d64bced1e7fc530e3b6a881dda21efc5617a465d",
-        "files": 4,
-        "kind": "weights_only_checkpoint",
-        "manifest_sha256": "df5264dc97fccb41718b8d26fa87922849150001e5f7008b0c5fe965dbef59a8",
+        "bytes": 23460536462,
+        "commit": "50b15fc1cd8956850668a45c8d4b507ef78af322",
+        "files": 6,
+        "job": "545655",
+        "kind": "full_restart_checkpoint",
+        "manifest_sha256": "de4cdabddb0afa84f7b29832d5dd780a72b30a62f9028fa2515a1ffc2ae6fb9d",
         "published": "yes",
         "step": 19000,
-        "verified_at_utc": "2026-11-29T06:39:31+00:00"
+        "verified_at_utc": "2026-12-01T06:10:10+00:00"
+      },
+      {
+        "bytes": 23460926542,
+        "commit": "b6d15ee6207eca1e90284c5d5bcd71ff90a226ca",
+        "files": 6,
+        "job": "545788",
+        "kind": "full_restart_checkpoint",
+        "manifest_sha256": "1c3c1b65cc36399074bf6c5bdf89128a4d6e3d257bf6bd5c8fa8f00e86b41afb",
+        "published": "yes",
+        "step": 19500,
+        "verified_at_utc": "2026-12-01T06:11:33+00:00"
+      },
+      {
+        "bytes": 23460482702,
+        "commit": "fc6e0e5361756134eb2fbef42d9f79bb5dbd472f",
+        "files": 6,
+        "job": "545935",
+        "kind": "full_restart_checkpoint",
+        "manifest_sha256": "cfa2d04c257f61ae6c023a8209f5cdb20515dbdf85ca27875d198f73957dc300",
+        "published": "yes",
+        "step": 20000,
+        "verified_at_utc": "2026-12-01T06:13:05+00:00"
       }
     ],
+    "first_pass": {
+      "checkpoints": [
+        {
+          "archived_at": "superseded/after-018000-it45s6q6/step-018500",
+          "bytes": 8625165655,
+          "files": 4,
+          "kind": "weights_only_checkpoint",
+          "manifest_sha256": "b46f1cacd3ce5c2ec29b262161e351e869af6efe2bb486013512ac2690ebbba0",
+          "receipts": [
+            {
+              "commit": "d0b3277aab56f975e23a58e86912526bdb5658f0",
+              "path_in_repo": "online-regret-20k/step-018500",
+              "replaced_by": [
+                {
+                  "commit": "1f7107bc13fde38316b7aa9907c9471f1fe35a44",
+                  "item": "step-018500",
+                  "path_in_repo": "online-regret-20k/step-018500"
+                }
+              ],
+              "verified_at_utc": "2026-11-29T06:38:54+00:00"
+            },
+            {
+              "commit": "9a7008a401481f176b59538d05c5483cddf7aa6c",
+              "path_in_repo": "online-regret-20k/first-pass-tail/step-018500",
+              "replaced_by": [],
+              "verified_at_utc": "2026-12-01T06:02:57+00:00"
+            }
+          ],
+          "step": 18500
+        },
+        {
+          "archived_at": "superseded/after-018000-it45s6q6/step-019000",
+          "bytes": 8625165655,
+          "files": 4,
+          "kind": "weights_only_checkpoint",
+          "manifest_sha256": "df5264dc97fccb41718b8d26fa87922849150001e5f7008b0c5fe965dbef59a8",
+          "receipts": [
+            {
+              "commit": "d64bced1e7fc530e3b6a881dda21efc5617a465d",
+              "path_in_repo": "online-regret-20k/step-019000",
+              "replaced_by": [
+                {
+                  "commit": "50b15fc1cd8956850668a45c8d4b507ef78af322",
+                  "item": "step-019000",
+                  "path_in_repo": "online-regret-20k/step-019000"
+                }
+              ],
+              "verified_at_utc": "2026-11-29T06:39:31+00:00"
+            },
+            {
+              "commit": "161a517c4b52e67be2fecc2c13481c0d20c3ff31",
+              "path_in_repo": "online-regret-20k/first-pass-tail/step-019000",
+              "replaced_by": [],
+              "verified_at_utc": "2026-12-01T06:03:17+00:00"
+            }
+          ],
+          "step": 19000
+        }
+      ],
+      "log": {
+        "archive": "superseded/after-018000-it45s6q6",
+        "bytes": 42284595,
+        "first_update": 1,
+        "last_update": 19187,
+        "other_stages": {
+          "Loading Uniform student and optimizer": 1
+        },
+        "rows": 19188,
+        "same_as_cluster_copy": true,
+        "sha256": "02a4323f893c2a921ac3c3b9f5498fbf92693ce7da187a31080cb53df4637cc2",
+        "train_rows": 19187
+      },
+      "prefix": {
+        "identical_leading_rows": 18001,
+        "last_identical_update": 18000,
+        "note": "the start row and updates 1 to the restart are the same bytes in both logs",
+        "resumed_from_update": 18000
+      },
+      "status": {
+        "best_gap_bpb": 0.14283348567883603,
+        "best_step": 5335,
+        "logged": "2026-11-28T22:01:22",
+        "stage": "train",
+        "step": 19187
+      },
+      "tail": {
+        "first_update": 18001,
+        "last_update": 19187,
+        "updates": 1187
+      },
+      "train_checks": {
+        "advantage": {
+          "final_baseline": 0.06637423004917843,
+          "max_abs_difference": 0.0
+        },
+        "bpb_equals_nats_over_scored_bytes": true,
+        "first": 1,
+        "last": 19187,
+        "maximum_positions": 128,
+        "rejected_draws": 86,
+        "updates": 19187,
+        "valid_examples": 128
+      }
+    },
     "jobs": {
       "hyakusage": {
+        "billable_gpu_hours": 27.19,
+        "budget": {
+          "budget_usd": 250.0,
+          "end": "2027-04-19",
+          "type": "total",
+          "used_usd": 107.66
+        },
+        "cost_usd": 24.47,
+        "excess_cpu_hours": 0.0,
+        "jobs": 11,
+        "period": [
+          "2026-11-26",
+          "2026-11-30"
+        ]
+      },
+      "hyakusage_before_resume": {
         "billable_gpu_hours": 24.93,
+        "budget": {
+          "budget_usd": 250.0,
+          "end": "2027-04-19",
+          "type": "total",
+          "used_usd": 105.63
+        },
         "cost_usd": 22.44,
         "excess_cpu_hours": 0.0,
         "jobs": 7,
@@ -6332,19 +7098,151 @@
           "job": "536061",
           "name": "anytok-online-regret",
           "node": "g001",
-          "part": "The run (updates 1-19,187 of 20,000)",
+          "part": "The run, job 1 of 5: updates 1\u201319,187, killed at its time limit",
           "partition": "gpu-h200",
           "qos": "normal",
+          "run_job": 1,
           "start": "2026-11-27T22:00:48",
           "state": "TIMEOUT",
           "submit": "2026-11-27T21:47:25",
           "timelimit": "1-00:00:00"
+        },
+        {
+          "allocation": {
+            "cpu": "4",
+            "gres/gpu:h200": "1",
+            "mem": "120G"
+          },
+          "batch": {
+            "end": "2026-11-30T20:12:34",
+            "exit": "0:0",
+            "state": "COMPLETED"
+          },
+          "cost_usd": 0.51775,
+          "elapsed": "00:34:31",
+          "elapsed_seconds": 2071,
+          "end": "2026-11-30T20:12:34",
+          "exit": "0:0",
+          "gpu_hours": 0.5752777777777778,
+          "gpus": 1,
+          "job": "545539",
+          "name": "anytok-online-regret",
+          "node": "g015",
+          "part": "The run, job 2 of 5: updates 18,001\u201318,500, from the full restart at 18,000",
+          "partition": "gpu-h200",
+          "qos": "debug",
+          "run_job": 2,
+          "start": "2026-11-30T19:38:03",
+          "state": "COMPLETED",
+          "submit": "2026-11-30T19:38:02",
+          "timelimit": "01:00:00"
+        },
+        {
+          "allocation": {
+            "cpu": "4",
+            "gres/gpu:h200": "1",
+            "mem": "120G"
+          },
+          "batch": {
+            "end": "2026-11-30T20:49:23",
+            "exit": "0:0",
+            "state": "COMPLETED"
+          },
+          "cost_usd": 0.518,
+          "elapsed": "00:34:32",
+          "elapsed_seconds": 2072,
+          "end": "2026-11-30T20:49:23",
+          "exit": "0:0",
+          "gpu_hours": 0.5755555555555556,
+          "gpus": 1,
+          "job": "545655",
+          "name": "anytok-online-regret",
+          "node": "g015",
+          "part": "The run, job 3 of 5: updates 18,501\u201319,000, from the full restart at 18,500",
+          "partition": "gpu-h200",
+          "qos": "debug",
+          "run_job": 3,
+          "start": "2026-11-30T20:14:51",
+          "state": "COMPLETED",
+          "submit": "2026-11-30T20:14:41",
+          "timelimit": "01:00:00"
+        },
+        {
+          "allocation": {
+            "cpu": "4",
+            "gres/gpu:h200": "1",
+            "mem": "120G"
+          },
+          "batch": {
+            "end": "2026-11-30T21:24:43",
+            "exit": "0:0",
+            "state": "COMPLETED"
+          },
+          "cost_usd": 0.50025,
+          "elapsed": "00:33:21",
+          "elapsed_seconds": 2001,
+          "end": "2026-11-30T21:24:43",
+          "exit": "0:0",
+          "gpu_hours": 0.5558333333333333,
+          "gpus": 1,
+          "job": "545788",
+          "name": "anytok-online-regret",
+          "node": "g012",
+          "part": "The run, job 4 of 5: updates 19,001\u201319,500, from the full restart at 19,000",
+          "partition": "gpu-h200",
+          "qos": "debug",
+          "run_job": 4,
+          "start": "2026-11-30T20:51:22",
+          "state": "COMPLETED",
+          "submit": "2026-11-30T20:51:21",
+          "timelimit": "01:00:00"
+        },
+        {
+          "allocation": {
+            "cpu": "4",
+            "gres/gpu:h200": "1",
+            "mem": "120G"
+          },
+          "batch": {
+            "end": "2026-11-30T22:00:01",
+            "exit": "0:0",
+            "state": "COMPLETED"
+          },
+          "cost_usd": 0.49324999999999997,
+          "elapsed": "00:32:53",
+          "elapsed_seconds": 1973,
+          "end": "2026-11-30T22:00:01",
+          "exit": "0:0",
+          "gpu_hours": 0.5480555555555555,
+          "gpus": 1,
+          "job": "545935",
+          "name": "anytok-online-regret",
+          "node": "g015",
+          "part": "The run, job 5 of 5: updates 19,501\u201320,000, from the full restart at 19,500, complete",
+          "partition": "gpu-h200",
+          "qos": "debug",
+          "run_job": 5,
+          "start": "2026-11-30T21:27:08",
+          "state": "COMPLETED",
+          "submit": "2026-11-30T21:27:07",
+          "timelimit": "01:00:00"
         }
       ],
+      "resume_total": {
+        "cost_usd": 2.02925,
+        "gpu_hours": 2.254722222222222,
+        "jobs": 4
+      },
+      "run_total": {
+        "cost_usd": 23.6365,
+        "gpu_hours": 26.262777777777778,
+        "jobs": 5
+      },
       "source": "sacct -P (job rows; batch step for the end state)",
       "total": {
-        "cost_usd": 22.441,
-        "gpu_hours": 24.93444444444444
+        "cost_usd": 24.47025,
+        "gpu_hours": 27.189166666666665,
+        "jobs": 11
       },
       "usd_per_gpu_hour": 0.9,
       "utc_offset_hours": -8
@@ -6358,6 +7256,10 @@
           "item": "step-000500",
           "kind": "weights_only_checkpoint",
           "manifest_sha256": "4e28f26ad3b183c84e975378eea7c29280c601614882823ffa7073180f441354",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-000500",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 500,
           "verified_at_utc": "2026-11-28T08:40:41+00:00"
         },
@@ -6368,6 +7270,10 @@
           "item": "step-001000",
           "kind": "weights_only_checkpoint",
           "manifest_sha256": "4d3dfef0e31bf643cf572d0cbed6cbe581e2cfa6d35679a4b5d81ecb0a4b2561",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-001000",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 1000,
           "verified_at_utc": "2026-11-28T08:41:18+00:00"
         },
@@ -6378,6 +7284,10 @@
           "item": "step-001500",
           "kind": "weights_only_checkpoint",
           "manifest_sha256": "c8cd99a7a95a9d097585a0b00defe55ddcd143b2d826ac0c21dc0bb4bf8b447d",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-001500",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 1500,
           "verified_at_utc": "2026-11-28T08:42:03+00:00"
         },
@@ -6388,6 +7298,10 @@
           "item": "step-002000",
           "kind": "full_restart_checkpoint",
           "manifest_sha256": "30d2da23c7110b14b0ad92fd1c7e502684add9e87d294896a93e0e34d4f6184b",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-002000",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 2000,
           "verified_at_utc": "2026-11-28T08:40:04+00:00"
         },
@@ -6398,6 +7312,10 @@
           "item": "step-002500",
           "kind": "weights_only_checkpoint",
           "manifest_sha256": "dc42310f222398132ada6896093ad787e932b3979f70e904183320056edd95d9",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-002500",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 2500,
           "verified_at_utc": "2026-11-28T11:09:02+00:00"
         },
@@ -6408,6 +7326,10 @@
           "item": "step-003000",
           "kind": "weights_only_checkpoint",
           "manifest_sha256": "bb7324ec5224ddfa8a5c7097c6d1efa54b61392501a98b3c5cac8f1c79f80bca",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-003000",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 3000,
           "verified_at_utc": "2026-11-28T11:09:40+00:00"
         },
@@ -6418,6 +7340,10 @@
           "item": "step-003500",
           "kind": "weights_only_checkpoint",
           "manifest_sha256": "c2945ff2d2154efeb0782917716206965d6f310857527c26bff7b4b765044ae6",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-003500",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 3500,
           "verified_at_utc": "2026-11-28T11:10:17+00:00"
         },
@@ -6428,6 +7354,10 @@
           "item": "step-004000",
           "kind": "full_restart_checkpoint",
           "manifest_sha256": "7539ae14e4f4ef8b3c547e473714a588ae1f38fcd111cb26c8131ca49063eb0e",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-004000",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 4000,
           "verified_at_utc": "2026-11-28T11:08:25+00:00"
         },
@@ -6438,6 +7368,10 @@
           "item": "step-004500",
           "kind": "weights_only_checkpoint",
           "manifest_sha256": "dc18ee988f1807d314cdb0b29f529fca5d0b5011bf527762e32715d4fbcd423e",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-004500",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 4500,
           "verified_at_utc": "2026-11-28T13:47:15+00:00"
         },
@@ -6448,6 +7382,10 @@
           "item": "step-005000",
           "kind": "weights_only_checkpoint",
           "manifest_sha256": "e85df52541b0db62c12608eb01c57e78743faf715598a25703a2c6f9cbc74f53",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-005000",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 5000,
           "verified_at_utc": "2026-11-28T13:47:54+00:00"
         },
@@ -6458,6 +7396,10 @@
           "item": "step-005500",
           "kind": "weights_only_checkpoint",
           "manifest_sha256": "830a8a5b64ba6f333841762d887316aca9486ac38c807f121685a478fd614312",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-005500",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 5500,
           "verified_at_utc": "2026-11-28T13:48:31+00:00"
         },
@@ -6468,6 +7410,10 @@
           "item": "step-006000",
           "kind": "full_restart_checkpoint",
           "manifest_sha256": "16b6ea4341c5daa3904a9fd7c8c962ee1fff6112a1b6d7f9a5a0d501354e8777",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-006000",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 6000,
           "verified_at_utc": "2026-11-28T13:46:38+00:00"
         },
@@ -6478,6 +7424,10 @@
           "item": "step-006500",
           "kind": "weights_only_checkpoint",
           "manifest_sha256": "e68204f36e4316c38976d734ce129caba79b4884c763b5f56141e995dbfefae1",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-006500",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 6500,
           "verified_at_utc": "2026-11-28T16:25:30+00:00"
         },
@@ -6488,6 +7438,10 @@
           "item": "step-007000",
           "kind": "weights_only_checkpoint",
           "manifest_sha256": "3b526d902103f87b9ce64e4b9cf1b93a78ddec416db51c9c8d5c59f8a2ec877b",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-007000",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 7000,
           "verified_at_utc": "2026-11-28T16:26:07+00:00"
         },
@@ -6498,6 +7452,10 @@
           "item": "step-007500",
           "kind": "weights_only_checkpoint",
           "manifest_sha256": "c215f8fe7e6dd64c3d4460beb87c032d777fe2a04a611bc1a4ca79acded33d71",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-007500",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 7500,
           "verified_at_utc": "2026-11-28T16:26:44+00:00"
         },
@@ -6508,6 +7466,10 @@
           "item": "step-008000",
           "kind": "full_restart_checkpoint",
           "manifest_sha256": "50387785eb41fc0b409dba4798ae1cc5af536f0c31ca6862bd36682cd3cd0b48",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-008000",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 8000,
           "verified_at_utc": "2026-11-28T16:24:52+00:00"
         },
@@ -6518,6 +7480,10 @@
           "item": "step-008500",
           "kind": "weights_only_checkpoint",
           "manifest_sha256": "0b9038d7431b8b17eb440a49becf63d7f806ed7d2c5f4aa8be03f215d73d4f04",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-008500",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 8500,
           "verified_at_utc": "2026-11-28T19:08:44+00:00"
         },
@@ -6528,6 +7494,10 @@
           "item": "step-009000",
           "kind": "weights_only_checkpoint",
           "manifest_sha256": "f63cfb8d3606e924bef8def714a51c3eddd3135e477fcec7d7402748e7b31e99",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-009000",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 9000,
           "verified_at_utc": "2026-11-28T19:09:21+00:00"
         },
@@ -6538,6 +7508,10 @@
           "item": "step-009500",
           "kind": "weights_only_checkpoint",
           "manifest_sha256": "1aca35d4d08df844dbbba694d08c72cfed349401a919b8f80cde610a6ae7c140",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-009500",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 9500,
           "verified_at_utc": "2026-11-28T19:09:59+00:00"
         },
@@ -6548,6 +7522,10 @@
           "item": "step-010000",
           "kind": "full_restart_checkpoint",
           "manifest_sha256": "af5e42ea2751464232c13037eb2e71f933bceb4314668ce720675ff534e87f21",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-010000",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 10000,
           "verified_at_utc": "2026-11-28T19:08:08+00:00"
         },
@@ -6558,6 +7536,10 @@
           "item": "step-010500",
           "kind": "weights_only_checkpoint",
           "manifest_sha256": "227f314af30f63106ecd4980b8fe00cc0af8c3f96166a2bcbc109c1e3e9562f6",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-010500",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 10500,
           "verified_at_utc": "2026-11-28T21:41:59+00:00"
         },
@@ -6568,6 +7550,10 @@
           "item": "step-011000",
           "kind": "weights_only_checkpoint",
           "manifest_sha256": "110441d005e8268437e4a9db87bfc483e2f1779078456abf32a0dbdd0de50464",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-011000",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 11000,
           "verified_at_utc": "2026-11-28T21:42:36+00:00"
         },
@@ -6578,6 +7564,10 @@
           "item": "step-011500",
           "kind": "weights_only_checkpoint",
           "manifest_sha256": "78d15fefa4c8f32ee7ad803b50433be06a814bf9562092cc0b7872db68b546bb",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-011500",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 11500,
           "verified_at_utc": "2026-11-28T21:43:13+00:00"
         },
@@ -6588,6 +7578,10 @@
           "item": "step-012000",
           "kind": "full_restart_checkpoint",
           "manifest_sha256": "9756648b4a1b67d39bcf945e4f4671e0ace7f1871d162f75c0c6c8d173ccbfb3",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-012000",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 12000,
           "verified_at_utc": "2026-11-28T21:41:22+00:00"
         },
@@ -6598,6 +7592,10 @@
           "item": "step-012500",
           "kind": "weights_only_checkpoint",
           "manifest_sha256": "1dd0384326de38884351d6f543c02c2e4ec46b05d7cb067168c7502dd1e644a5",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-012500",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 12500,
           "verified_at_utc": "2026-11-29T00:20:11+00:00"
         },
@@ -6608,6 +7606,10 @@
           "item": "step-013000",
           "kind": "weights_only_checkpoint",
           "manifest_sha256": "3ed009e517355782de5ff8a43c9c93edc920b13c135a63923add1912a740f410",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-013000",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 13000,
           "verified_at_utc": "2026-11-29T00:20:48+00:00"
         },
@@ -6618,6 +7620,10 @@
           "item": "step-013500",
           "kind": "weights_only_checkpoint",
           "manifest_sha256": "c97db39fe7628f1f564aac14feb12437caa01ffe1b77777d99c9c098736c33f7",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-013500",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 13500,
           "verified_at_utc": "2026-11-29T00:21:25+00:00"
         },
@@ -6628,6 +7634,10 @@
           "item": "step-014000",
           "kind": "full_restart_checkpoint",
           "manifest_sha256": "6fd5ea6a551509e2df19c92687a25f5e697ea8e62acf50b07c2bd60238c48181",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-014000",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 14000,
           "verified_at_utc": "2026-11-29T00:19:33+00:00"
         },
@@ -6638,6 +7648,10 @@
           "item": "step-014500",
           "kind": "weights_only_checkpoint",
           "manifest_sha256": "aa035b8af1dd36be0621097b1867d1862f503fc308b5d1aaaf1066f1652e64fd",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-014500",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 14500,
           "verified_at_utc": "2026-11-29T02:43:23+00:00"
         },
@@ -6648,6 +7662,10 @@
           "item": "step-015000",
           "kind": "weights_only_checkpoint",
           "manifest_sha256": "98ab5ab1f31f7bb9df75b2e6728ea3a85958af663980a9d8f5e24a082c8ec1cf",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-015000",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 15000,
           "verified_at_utc": "2026-11-29T02:43:59+00:00"
         },
@@ -6658,6 +7676,10 @@
           "item": "step-015500",
           "kind": "weights_only_checkpoint",
           "manifest_sha256": "756bd94d47736c4d764f2feaf8334d293312961a8ae715bd2f587e75a0574d3f",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-015500",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 15500,
           "verified_at_utc": "2026-11-29T02:44:36+00:00"
         },
@@ -6668,6 +7690,10 @@
           "item": "step-016000",
           "kind": "full_restart_checkpoint",
           "manifest_sha256": "ff189e8e105c30a6a442e0001aef5d9fd5fc5842b14993ab7e7d05e0b92926b0",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-016000",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 16000,
           "verified_at_utc": "2026-11-29T02:42:45+00:00"
         },
@@ -6678,6 +7704,10 @@
           "item": "step-016500",
           "kind": "weights_only_checkpoint",
           "manifest_sha256": "185317ef9ba354e403185efdb548c108671c1884983ff2f236881eeeb05189db",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-016500",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 16500,
           "verified_at_utc": "2026-11-29T04:51:37+00:00"
         },
@@ -6688,6 +7718,10 @@
           "item": "step-017000",
           "kind": "weights_only_checkpoint",
           "manifest_sha256": "1bfd17f4cfac6ac20771d376ba7518b15cca0b44e3704153ddd8fe086c14dc24",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-017000",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 17000,
           "verified_at_utc": "2026-11-29T04:52:14+00:00"
         },
@@ -6698,6 +7732,10 @@
           "item": "step-017500",
           "kind": "weights_only_checkpoint",
           "manifest_sha256": "865c401ec8e1d6d7c74e1f0047d6b58cebc1d995dd65bbc638710d0d3f25c8a2",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-017500",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 17500,
           "verified_at_utc": "2026-11-29T04:52:51+00:00"
         },
@@ -6708,9 +7746,71 @@
           "item": "step-018000",
           "kind": "full_restart_checkpoint",
           "manifest_sha256": "f4f33c230b23c536187bb6d3a686dfcda2a03c76656bb2e0104e135e79042313",
+          "note": null,
+          "path_in_repo": "online-regret-20k/step-018000",
+          "replaced_by": [],
+          "replaced_files": [],
           "step": 18000,
           "verified_at_utc": "2026-11-29T04:50:59+00:00"
         },
+        {
+          "bytes": 23460285582,
+          "commit": "1f7107bc13fde38316b7aa9907c9471f1fe35a44",
+          "files": 6,
+          "item": "step-018500",
+          "kind": "full_restart_checkpoint",
+          "manifest_sha256": "3073cf1273728fe00a0ea918699a7fe42754db192ee3e5026d0a5e910eea5998",
+          "note": "published after the run ended",
+          "path_in_repo": "online-regret-20k/step-018500",
+          "replaced_by": [],
+          "replaced_files": [],
+          "step": 18500,
+          "verified_at_utc": "2026-12-01T06:08:48+00:00"
+        },
+        {
+          "bytes": 23460536462,
+          "commit": "50b15fc1cd8956850668a45c8d4b507ef78af322",
+          "files": 6,
+          "item": "step-019000",
+          "kind": "full_restart_checkpoint",
+          "manifest_sha256": "de4cdabddb0afa84f7b29832d5dd780a72b30a62f9028fa2515a1ffc2ae6fb9d",
+          "note": "published after the run ended",
+          "path_in_repo": "online-regret-20k/step-019000",
+          "replaced_by": [],
+          "replaced_files": [],
+          "step": 19000,
+          "verified_at_utc": "2026-12-01T06:10:10+00:00"
+        },
+        {
+          "bytes": 23460926542,
+          "commit": "b6d15ee6207eca1e90284c5d5bcd71ff90a226ca",
+          "files": 6,
+          "item": "step-019500",
+          "kind": "full_restart_checkpoint",
+          "manifest_sha256": "1c3c1b65cc36399074bf6c5bdf89128a4d6e3d257bf6bd5c8fa8f00e86b41afb",
+          "note": "published after the run ended",
+          "path_in_repo": "online-regret-20k/step-019500",
+          "replaced_by": [],
+          "replaced_files": [],
+          "step": 19500,
+          "verified_at_utc": "2026-12-01T06:11:33+00:00"
+        },
+        {
+          "bytes": 23460482702,
+          "commit": "fc6e0e5361756134eb2fbef42d9f79bb5dbd472f",
+          "files": 6,
+          "item": "step-020000",
+          "kind": "full_restart_checkpoint",
+          "manifest_sha256": "cfa2d04c257f61ae6c023a8209f5cdb20515dbdf85ca27875d198f73957dc300",
+          "note": "published after the run ended",
+          "path_in_repo": "online-regret-20k/step-020000",
+          "replaced_by": [],
+          "replaced_files": [],
+          "step": 20000,
+          "verified_at_utc": "2026-12-01T06:13:05+00:00"
+        }
+      ],
+      "first_pass_checkpoints": [
         {
           "bytes": 8625165655,
           "commit": "d0b3277aab56f975e23a58e86912526bdb5658f0",
@@ -6718,8 +7818,37 @@
           "item": "step-018500",
           "kind": "weights_only_checkpoint",
           "manifest_sha256": "b46f1cacd3ce5c2ec29b262161e351e869af6efe2bb486013512ac2690ebbba0",
+          "note": "published after the run ended; newer than the newest full restart",
+          "path_in_repo": "online-regret-20k/step-018500",
+          "replaced_by": [
+            {
+              "commit": "1f7107bc13fde38316b7aa9907c9471f1fe35a44",
+              "item": "step-018500",
+              "path_in_repo": "online-regret-20k/step-018500"
+            }
+          ],
+          "replaced_files": [
+            "online-regret-20k/step-018500/hypernet/config.json",
+            "online-regret-20k/step-018500/hypernet/model.safetensors",
+            "online-regret-20k/step-018500/lm.pt",
+            "online-regret-20k/step-018500/policy.pt"
+          ],
           "step": 18500,
           "verified_at_utc": "2026-11-29T06:38:54+00:00"
+        },
+        {
+          "bytes": 8625165655,
+          "commit": "9a7008a401481f176b59538d05c5483cddf7aa6c",
+          "files": 4,
+          "item": "step-018500",
+          "kind": "weights_only_checkpoint",
+          "manifest_sha256": "b46f1cacd3ce5c2ec29b262161e351e869af6efe2bb486013512ac2690ebbba0",
+          "note": "published after the run ended; newer than the newest full restart",
+          "path_in_repo": "online-regret-20k/first-pass-tail/step-018500",
+          "replaced_by": [],
+          "replaced_files": [],
+          "step": 18500,
+          "verified_at_utc": "2026-12-01T06:02:57+00:00"
         },
         {
           "bytes": 8625165655,
@@ -6728,51 +7857,67 @@
           "item": "step-019000",
           "kind": "weights_only_checkpoint",
           "manifest_sha256": "df5264dc97fccb41718b8d26fa87922849150001e5f7008b0c5fe965dbef59a8",
+          "note": "published after the run ended; newer than the newest full restart",
+          "path_in_repo": "online-regret-20k/step-019000",
+          "replaced_by": [
+            {
+              "commit": "50b15fc1cd8956850668a45c8d4b507ef78af322",
+              "item": "step-019000",
+              "path_in_repo": "online-regret-20k/step-019000"
+            }
+          ],
+          "replaced_files": [
+            "online-regret-20k/step-019000/hypernet/config.json",
+            "online-regret-20k/step-019000/hypernet/model.safetensors",
+            "online-regret-20k/step-019000/lm.pt",
+            "online-regret-20k/step-019000/policy.pt"
+          ],
           "step": 19000,
           "verified_at_utc": "2026-11-29T06:39:31+00:00"
+        },
+        {
+          "bytes": 8625165655,
+          "commit": "161a517c4b52e67be2fecc2c13481c0d20c3ff31",
+          "files": 4,
+          "item": "step-019000",
+          "kind": "weights_only_checkpoint",
+          "manifest_sha256": "df5264dc97fccb41718b8d26fa87922849150001e5f7008b0c5fe965dbef59a8",
+          "note": "published after the run ended; newer than the newest full restart",
+          "path_in_repo": "online-regret-20k/first-pass-tail/step-019000",
+          "replaced_by": [],
+          "replaced_files": [],
+          "step": 19000,
+          "verified_at_utc": "2026-12-01T06:03:17+00:00"
         }
       ],
       "folder": "online-regret-20k",
       "other_items": [
         {
-          "commit": "1834f6570ec324a7e06e1836849beb722475daa7",
-          "files": [
-            "README.md",
-            "records/code/online-regret.patch",
-            "records/code/online-regret.sha256",
-            "records/code/publish_online_run_tail.py",
-            "records/code/run_publish_tail.sh",
-            "records/code/start_upload_regret_run.sh",
-            "records/code/submit-record.jsonl",
-            "records/code/upload_online_run_checkpoints.py",
-            "records/hf-upload/publish-tail-regret-run.log",
-            "records/hf-upload/receipts.json",
-            "records/hf-upload/upload-regret-run.log",
-            "records/jobs/regret-rehearsal1-535994.log",
-            "records/jobs/regret-rehearsal2-535995.log",
-            "records/jobs/regret-smoke-535993.log",
-            "records/jobs/regret-train-536061.log",
-            "records/jobs/rehearsal1-535395.log",
-            "records/jobs/rehearsal2-535396.log",
-            "records/jobs/sacct.txt",
-            "records/jobs/smoke-535394.log",
-            "requirements-freeze.txt"
-          ],
-          "item": "extra-5f7acb1e54fd",
-          "same_as_copy": {},
-          "stage": null,
-          "step": null,
-          "verified_at_utc": "2026-11-29T06:41:58+00:00"
-        },
-        {
           "commit": "ecf3a549d5faf2a1bee857108da468792c27c7c6",
           "files": [
-            "events.jsonl",
-            "milestones.json",
-            "run-config.json",
-            "status.json"
+            "online-regret-20k/events.jsonl",
+            "online-regret-20k/milestones.json",
+            "online-regret-20k/run-config.json",
+            "online-regret-20k/status.json"
           ],
           "item": "records-ended-019187",
+          "kind": "records",
+          "note": "published after the run ended",
+          "pass": "first pass",
+          "path_in_repo": "online-regret-20k",
+          "replaced_by": [
+            {
+              "commit": "0dc7557f8a872eda837542241504ace52b3b6ac7",
+              "item": "records-ended-020000",
+              "path_in_repo": "online-regret-20k"
+            }
+          ],
+          "replaced_files": [
+            "online-regret-20k/events.jsonl",
+            "online-regret-20k/milestones.json",
+            "online-regret-20k/run-config.json",
+            "online-regret-20k/status.json"
+          ],
           "same_as_copy": {
             "events.jsonl": true,
             "milestones.json": true,
@@ -6782,11 +7927,211 @@
           "stage": "train",
           "step": 19187,
           "verified_at_utc": "2026-11-29T06:39:35+00:00"
+        },
+        {
+          "commit": "1834f6570ec324a7e06e1836849beb722475daa7",
+          "files": [
+            "online-regret-20k/README.md",
+            "online-regret-20k/records/code/online-regret.patch",
+            "online-regret-20k/records/code/online-regret.sha256",
+            "online-regret-20k/records/code/publish_online_run_tail.py",
+            "online-regret-20k/records/code/run_publish_tail.sh",
+            "online-regret-20k/records/code/start_upload_regret_run.sh",
+            "online-regret-20k/records/code/submit-record.jsonl",
+            "online-regret-20k/records/code/upload_online_run_checkpoints.py",
+            "online-regret-20k/records/hf-upload/publish-tail-regret-run.log",
+            "online-regret-20k/records/hf-upload/receipts.json",
+            "online-regret-20k/records/hf-upload/upload-regret-run.log",
+            "online-regret-20k/records/jobs/regret-rehearsal1-535994.log",
+            "online-regret-20k/records/jobs/regret-rehearsal2-535995.log",
+            "online-regret-20k/records/jobs/regret-smoke-535993.log",
+            "online-regret-20k/records/jobs/regret-train-536061.log",
+            "online-regret-20k/records/jobs/rehearsal1-535395.log",
+            "online-regret-20k/records/jobs/rehearsal2-535396.log",
+            "online-regret-20k/records/jobs/sacct.txt",
+            "online-regret-20k/records/jobs/smoke-535394.log",
+            "online-regret-20k/requirements-freeze.txt"
+          ],
+          "item": "extra-5f7acb1e54fd",
+          "kind": "extra",
+          "note": null,
+          "pass": null,
+          "path_in_repo": "online-regret-20k",
+          "replaced_by": [
+            {
+              "commit": "d8774ecea022eae62dfaeb28001678621c152bd2",
+              "item": "extra-d94fb052857a",
+              "path_in_repo": "online-regret-20k"
+            }
+          ],
+          "replaced_files": [
+            "online-regret-20k/README.md",
+            "online-regret-20k/records/code/submit-record.jsonl",
+            "online-regret-20k/records/hf-upload/receipts.json",
+            "online-regret-20k/records/jobs/sacct.txt"
+          ],
+          "same_as_copy": {},
+          "stage": null,
+          "step": null,
+          "verified_at_utc": "2026-11-29T06:41:58+00:00"
+        },
+        {
+          "commit": "e8e958aba4cc38c05f88819108e143576966eace",
+          "files": [
+            "README.md"
+          ],
+          "item": "root-readme-c78497265f09",
+          "kind": "root README",
+          "note": null,
+          "pass": null,
+          "path_in_repo": "README.md",
+          "replaced_by": [
+            {
+              "commit": "14de5b615c0d7aace2d517a396b068f8945ad3be",
+              "item": "root-readme-4679671e6989",
+              "path_in_repo": "README.md"
+            }
+          ],
+          "replaced_files": [
+            "README.md"
+          ],
+          "same_as_copy": {},
+          "stage": null,
+          "step": null,
+          "verified_at_utc": "2026-11-29T07:27:38+00:00"
+        },
+        {
+          "commit": "327b786e3c9821f9ae3f85079edfe9cddc77a99d",
+          "files": [
+            "online-regret-20k/first-pass-tail/events.jsonl",
+            "online-regret-20k/first-pass-tail/milestones.json",
+            "online-regret-20k/first-pass-tail/run-config.json",
+            "online-regret-20k/first-pass-tail/status.json"
+          ],
+          "item": "records-ended-019187",
+          "kind": "records",
+          "note": "published after the run ended",
+          "pass": "first pass",
+          "path_in_repo": "online-regret-20k/first-pass-tail",
+          "replaced_by": [],
+          "replaced_files": [],
+          "same_as_copy": {
+            "events.jsonl": true,
+            "milestones.json": true,
+            "run-config.json": true,
+            "status.json": true
+          },
+          "stage": "train",
+          "step": 19187,
+          "verified_at_utc": "2026-12-01T06:03:19+00:00"
+        },
+        {
+          "commit": "0dc7557f8a872eda837542241504ace52b3b6ac7",
+          "files": [
+            "online-regret-20k/events.jsonl",
+            "online-regret-20k/milestones.json",
+            "online-regret-20k/run-config.json",
+            "online-regret-20k/status.json"
+          ],
+          "item": "records-ended-020000",
+          "kind": "records",
+          "note": "published after the run ended",
+          "pass": "completed run",
+          "path_in_repo": "online-regret-20k",
+          "replaced_by": [],
+          "replaced_files": [],
+          "same_as_copy": {
+            "events.jsonl": true,
+            "milestones.json": true,
+            "run-config.json": true,
+            "status.json": true
+          },
+          "stage": "complete",
+          "step": 20000,
+          "verified_at_utc": "2026-12-01T06:13:11+00:00"
+        },
+        {
+          "commit": "d8774ecea022eae62dfaeb28001678621c152bd2",
+          "files": [
+            "online-regret-20k/README.md",
+            "online-regret-20k/first-pass-tail/README.md",
+            "online-regret-20k/records/code/publish_final_run.sh",
+            "online-regret-20k/records/code/resume-record.jsonl",
+            "online-regret-20k/records/code/resume_regret_gates.py",
+            "online-regret-20k/records/code/resume_regret_run.sh",
+            "online-regret-20k/records/code/stage_final_extras.sh",
+            "online-regret-20k/records/code/submit-record.jsonl",
+            "online-regret-20k/records/hf-upload/publish-final-final-run-records.log",
+            "online-regret-20k/records/hf-upload/publish-final-final-run-steps.log",
+            "online-regret-20k/records/hf-upload/publish-final-first-pass-tail.log",
+            "online-regret-20k/records/hf-upload/receipts.json",
+            "online-regret-20k/records/jobs/regret-train-545539.log",
+            "online-regret-20k/records/jobs/regret-train-545655.log",
+            "online-regret-20k/records/jobs/regret-train-545788.log",
+            "online-regret-20k/records/jobs/regret-train-545935.log",
+            "online-regret-20k/records/jobs/sacct.txt"
+          ],
+          "item": "extra-d94fb052857a",
+          "kind": "extra",
+          "note": null,
+          "pass": null,
+          "path_in_repo": "online-regret-20k",
+          "replaced_by": [],
+          "replaced_files": [],
+          "same_as_copy": {},
+          "stage": null,
+          "step": null,
+          "verified_at_utc": "2026-12-01T06:14:38+00:00"
+        },
+        {
+          "commit": "14de5b615c0d7aace2d517a396b068f8945ad3be",
+          "files": [
+            "README.md"
+          ],
+          "item": "root-readme-4679671e6989",
+          "kind": "root README",
+          "note": null,
+          "pass": null,
+          "path_in_repo": "README.md",
+          "replaced_by": [],
+          "replaced_files": [],
+          "same_as_copy": {},
+          "stage": null,
+          "step": null,
+          "verified_at_utc": "2026-12-01T06:14:39+00:00"
         }
       ],
       "repo": "Dekiofsa/RLtokenizers"
     },
     "source": {
+      "completion": {
+        "best_step": 5335,
+        "complete_row": 20000,
+        "logged": "2026-11-30T22:00:00",
+        "stage": "complete",
+        "start_rows": [
+          0,
+          18000,
+          18500,
+          19000,
+          19500
+        ],
+        "status_equals_last_row": true,
+        "step": 20000,
+        "stopped_rows": [
+          18500,
+          19000,
+          19500
+        ],
+        "total": 20000,
+        "train_rows": 20000,
+        "updates_trained": 21187,
+        "updates_trained_twice": {
+          "count": 1187,
+          "first": 18001,
+          "last": 19187
+        }
+      },
       "ending": {
         "batch": {
           "end": "2026-11-28T22:01:48",
@@ -6794,6 +8139,7 @@
           "state": "CANCELLED"
         },
         "first_update_logged": "2026-11-27T22:03:07",
+        "job": "536061",
         "job_end": "2026-11-28T22:01:17",
         "job_state": "TIMEOUT",
         "last_update": 19187,
@@ -6841,6 +8187,7 @@
             "check"
           ],
           "refused": 8,
+          "rows_after_job_end": 11,
           "submitted": []
         },
         "seconds_past_limit": 29,
@@ -6856,8 +8203,14 @@
           {
             "clone": "anytok-online-regret (384350b + online-regret.patch)",
             "job": "536061",
+            "last_logged_update": null,
+            "previous_job": null,
             "qos": "normal",
             "resume": false,
+            "resumed_from_update": null,
+            "segment": 1,
+            "state": null,
+            "stop_after": null,
             "submitted_utc": "2026-11-28T05:47:25Z",
             "time_limit": "24:00:00"
           }
@@ -6883,18 +8236,82 @@
             "lm.pt",
             "optimizer.pt",
             "policy.pt"
-          ]
+          ],
+          "still_in_run_folder": true
         },
         "updates_logged_after_job_end": 2
       },
       "events": {
-        "bytes": 42284595,
-        "other_stages": [
-          "Loading Uniform student and optimizer"
+        "bytes": 43972712,
+        "other_rows": [
+          {
+            "job": "536061",
+            "logged": "2026-11-27T22:01:20",
+            "stage": "Loading Uniform student and optimizer",
+            "step": 0
+          },
+          {
+            "job": "545539",
+            "logged": "2026-11-30T19:38:52",
+            "stage": "Loading Uniform student and optimizer",
+            "step": 18000
+          },
+          {
+            "job": null,
+            "logged": "2026-11-30T20:12:33",
+            "stage": "stopped",
+            "step": 18500
+          },
+          {
+            "job": "545655",
+            "logged": "2026-11-30T20:15:38",
+            "stage": "Loading Uniform student and optimizer",
+            "step": 18500
+          },
+          {
+            "job": null,
+            "logged": "2026-11-30T20:49:22",
+            "stage": "stopped",
+            "step": 19000
+          },
+          {
+            "job": "545788",
+            "logged": "2026-11-30T20:52:15",
+            "stage": "Loading Uniform student and optimizer",
+            "step": 19000
+          },
+          {
+            "job": null,
+            "logged": "2026-11-30T21:24:42",
+            "stage": "stopped",
+            "step": 19500
+          },
+          {
+            "job": "545935",
+            "logged": "2026-11-30T21:27:56",
+            "stage": "Loading Uniform student and optimizer",
+            "step": 19500
+          },
+          {
+            "job": null,
+            "logged": "2026-11-30T22:00:00",
+            "stage": "complete",
+            "step": 20000
+          }
         ],
-        "rows": 19188,
-        "sha256": "02a4323f893c2a921ac3c3b9f5498fbf92693ce7da187a31080cb53df4637cc2",
-        "train_rows": 19187
+        "other_stages": [
+          "Loading Uniform student and optimizer",
+          "complete",
+          "stopped"
+        ],
+        "rows": 20009,
+        "sha256": "4505716f1daf9f32e53fbca9b4d745882148b5e53c87e567503d15178a2ff061",
+        "stage_counts": {
+          "Loading Uniform student and optimizer": 5,
+          "complete": 1,
+          "stopped": 3
+        },
+        "train_rows": 20000
       },
       "packages": {
         "accelerate": "1.14.0",
@@ -7004,17 +8421,429 @@
         "trainer": "c4714e6e32dd9b8c8823f92717b3c25abea71fec9c9bcb14c390303b6cf597db",
         "weights_every": 500
       },
+      "segments": [
+        {
+          "batch": {
+            "end": "2026-11-28T22:01:48",
+            "exit": "0:9",
+            "state": "CANCELLED"
+          },
+          "cost_usd": 21.60725,
+          "elapsed_seconds": 86429,
+          "end_row": null,
+          "ended": "2026-11-28T22:01:17",
+          "exit": "0:0",
+          "first_update": 1,
+          "first_update_logged": "2026-11-27T22:03:07",
+          "gpu_hours": 24.008055555555554,
+          "heldout_checks": [
+            100,
+            250,
+            500,
+            1000,
+            2000,
+            3000,
+            4000,
+            5000,
+            6000,
+            7000,
+            8000,
+            9000,
+            10000,
+            11000,
+            12000,
+            13000,
+            14000,
+            15000,
+            16000,
+            17000,
+            18000,
+            19000
+          ],
+          "how_it_ended": "killed at its time limit",
+          "job": "536061",
+          "last_update": 19187,
+          "last_update_logged": "2026-11-28T22:01:22",
+          "log": "first pass (archived)",
+          "mean_step_seconds": 4.462134248365609,
+          "node": "g001",
+          "part": "The run, job 1 of 5: updates 1\u201319,187, killed at its time limit",
+          "partition": "gpu-h200",
+          "previous_job": null,
+          "qos": "normal",
+          "restart_saved": null,
+          "resumed_from_update": null,
+          "saves": [
+            500,
+            1000,
+            1500,
+            2000,
+            2500,
+            3000,
+            3500,
+            4000,
+            4500,
+            5000,
+            5500,
+            6000,
+            6500,
+            7000,
+            7500,
+            8000,
+            8500,
+            9000,
+            9500,
+            10000,
+            10500,
+            11000,
+            11500,
+            12000,
+            12500,
+            13000,
+            13500,
+            14000,
+            14500,
+            15000,
+            15500,
+            16000,
+            16500,
+            17000,
+            17500,
+            18000,
+            18500,
+            19000
+          ],
+          "seconds_from_last_row_to_batch_end": 25.371772,
+          "seconds_from_last_update_to_end_row": null,
+          "seconds_per_update": 4.497820610132388,
+          "seconds_per_update_all_in": 4.504560379423568,
+          "seconds_to_start_row": 32.86,
+          "segment": 1,
+          "start_row": {
+            "logged": "2026-11-27T22:01:20",
+            "step": 0
+          },
+          "start_up_seconds": 139.442002,
+          "started": "2026-11-27T22:00:48",
+          "state": "TIMEOUT",
+          "stop_after": null,
+          "stop_flag": null,
+          "stop_flag_from": "the submit record",
+          "submission": {
+            "clone": "anytok-online-regret (384350b + online-regret.patch)",
+            "job": "536061",
+            "last_logged_update": null,
+            "previous_job": null,
+            "qos": "normal",
+            "resume": false,
+            "resumed_from_update": null,
+            "segment": 1,
+            "state": null,
+            "stop_after": null,
+            "submitted_utc": "2026-11-28T05:47:25Z",
+            "time_limit": "24:00:00"
+          },
+          "submitted": "2026-11-27T21:47:25",
+          "time_limit": "1-00:00:00",
+          "updates": 19187,
+          "updates_in_completed_log": 18000
+        },
+        {
+          "batch": {
+            "end": "2026-11-30T20:12:34",
+            "exit": "0:0",
+            "state": "COMPLETED"
+          },
+          "cost_usd": 0.51775,
+          "elapsed_seconds": 2071,
+          "end_row": {
+            "logged": "2026-11-30T20:12:33",
+            "stage": "stopped",
+            "step": 18500
+          },
+          "ended": "2026-11-30T20:12:34",
+          "exit": "0:0",
+          "first_update": 18001,
+          "first_update_logged": "2026-11-30T19:41:12",
+          "gpu_hours": 0.5752777777777778,
+          "heldout_checks": [],
+          "how_it_ended": "stopped",
+          "job": "545539",
+          "last_update": 18500,
+          "last_update_logged": "2026-11-30T20:12:04",
+          "log": "completed run",
+          "mean_step_seconds": 3.7209039870626293,
+          "node": "g015",
+          "part": "The run, job 2 of 5: updates 18,001\u201318,500, from the full restart at 18,000",
+          "partition": "gpu-h200",
+          "previous_job": "536061",
+          "qos": "debug",
+          "restart_saved": 18500,
+          "resumed_from_update": 18000,
+          "saves": [
+            18500
+          ],
+          "seconds_from_last_row_to_batch_end": 0.935446,
+          "seconds_from_last_update_to_end_row": 28.417185,
+          "seconds_per_update": 3.7127038136272543,
+          "seconds_per_update_all_in": 4.142,
+          "seconds_to_start_row": 49.912,
+          "segment": 2,
+          "start_row": {
+            "logged": "2026-11-30T19:38:52",
+            "step": 18000
+          },
+          "start_up_seconds": 189.008166,
+          "started": "2026-11-30T19:38:03",
+          "state": "COMPLETED",
+          "stop_after": 18500,
+          "stop_flag": 18500,
+          "stop_flag_from": "the resume helper's rule",
+          "submission": {
+            "clone": "anytok-online-regret (384350b + online-regret.patch)",
+            "job": "545539",
+            "last_logged_update": 19187,
+            "previous_job": "536061",
+            "qos": "debug",
+            "resume": true,
+            "resumed_from_update": 18000,
+            "segment": 2,
+            "state": "timeout",
+            "stop_after": 18500,
+            "submitted_utc": "2026-12-01T03:38:02Z",
+            "time_limit": "01:00:00"
+          },
+          "submitted": "2026-11-30T19:38:02",
+          "time_limit": "01:00:00",
+          "updates": 500,
+          "updates_in_completed_log": 500
+        },
+        {
+          "batch": {
+            "end": "2026-11-30T20:49:23",
+            "exit": "0:0",
+            "state": "COMPLETED"
+          },
+          "cost_usd": 0.518,
+          "elapsed_seconds": 2072,
+          "end_row": {
+            "logged": "2026-11-30T20:49:22",
+            "stage": "stopped",
+            "step": 19000
+          },
+          "ended": "2026-11-30T20:49:23",
+          "exit": "0:0",
+          "first_update": 18501,
+          "first_update_logged": "2026-11-30T20:17:54",
+          "gpu_hours": 0.5755555555555556,
+          "heldout_checks": [
+            19000
+          ],
+          "how_it_ended": "stopped",
+          "job": "545655",
+          "last_update": 19000,
+          "last_update_logged": "2026-11-30T20:48:54",
+          "log": "completed run",
+          "mean_step_seconds": 3.727598345846869,
+          "node": "g015",
+          "part": "The run, job 3 of 5: updates 18,501\u201319,000, from the full restart at 18,500",
+          "partition": "gpu-h200",
+          "previous_job": "545539",
+          "qos": "debug",
+          "restart_saved": 19000,
+          "resumed_from_update": 18500,
+          "saves": [
+            19000
+          ],
+          "seconds_from_last_row_to_batch_end": 0.598635,
+          "seconds_from_last_update_to_end_row": 28.13561,
+          "seconds_per_update": 3.727659907815631,
+          "seconds_per_update_all_in": 4.144,
+          "seconds_to_start_row": 47.097,
+          "segment": 3,
+          "start_row": {
+            "logged": "2026-11-30T20:15:38",
+            "step": 18500
+          },
+          "start_up_seconds": 183.163461,
+          "started": "2026-11-30T20:14:51",
+          "state": "COMPLETED",
+          "stop_after": 19000,
+          "stop_flag": 19000,
+          "stop_flag_from": "SubmitLine",
+          "submission": {
+            "clone": "anytok-online-regret (384350b + online-regret.patch)",
+            "job": "545655",
+            "last_logged_update": 18500,
+            "previous_job": "545539",
+            "qos": "debug",
+            "resume": true,
+            "resumed_from_update": 18500,
+            "segment": 3,
+            "state": "clean",
+            "stop_after": 19000,
+            "submitted_utc": "2026-12-01T04:14:41Z",
+            "time_limit": "01:00:00"
+          },
+          "submitted": "2026-11-30T20:14:41",
+          "time_limit": "01:00:00",
+          "updates": 500,
+          "updates_in_completed_log": 500
+        },
+        {
+          "batch": {
+            "end": "2026-11-30T21:24:43",
+            "exit": "0:0",
+            "state": "COMPLETED"
+          },
+          "cost_usd": 0.50025,
+          "elapsed_seconds": 2001,
+          "end_row": {
+            "logged": "2026-11-30T21:24:42",
+            "stage": "stopped",
+            "step": 19500
+          },
+          "ended": "2026-11-30T21:24:43",
+          "exit": "0:0",
+          "first_update": 19001,
+          "first_update_logged": "2026-11-30T20:54:37",
+          "gpu_hours": 0.5558333333333333,
+          "heldout_checks": [],
+          "how_it_ended": "stopped",
+          "job": "545788",
+          "last_update": 19500,
+          "last_update_logged": "2026-11-30T21:24:15",
+          "log": "completed run",
+          "mean_step_seconds": 3.570822587914765,
+          "node": "g012",
+          "part": "The run, job 4 of 5: updates 19,001\u201319,500, from the full restart at 19,000",
+          "partition": "gpu-h200",
+          "previous_job": "545655",
+          "qos": "debug",
+          "restart_saved": 19500,
+          "resumed_from_update": 19000,
+          "saves": [
+            19500
+          ],
+          "seconds_from_last_row_to_batch_end": 0.602535,
+          "seconds_from_last_update_to_end_row": 27.090402,
+          "seconds_per_update": 3.5622913406813628,
+          "seconds_per_update_all_in": 4.002,
+          "seconds_to_start_row": 53.152,
+          "segment": 4,
+          "start_row": {
+            "logged": "2026-11-30T20:52:15",
+            "step": 19000
+          },
+          "start_up_seconds": 195.723684,
+          "started": "2026-11-30T20:51:22",
+          "state": "COMPLETED",
+          "stop_after": 19500,
+          "stop_flag": 19500,
+          "stop_flag_from": "SubmitLine",
+          "submission": {
+            "clone": "anytok-online-regret (384350b + online-regret.patch)",
+            "job": "545788",
+            "last_logged_update": 19000,
+            "previous_job": "545655",
+            "qos": "debug",
+            "resume": true,
+            "resumed_from_update": 19000,
+            "segment": 4,
+            "state": "clean",
+            "stop_after": 19500,
+            "submitted_utc": "2026-12-01T04:51:21Z",
+            "time_limit": "01:00:00"
+          },
+          "submitted": "2026-11-30T20:51:21",
+          "time_limit": "01:00:00",
+          "updates": 500,
+          "updates_in_completed_log": 500
+        },
+        {
+          "batch": {
+            "end": "2026-11-30T22:00:01",
+            "exit": "0:0",
+            "state": "COMPLETED"
+          },
+          "cost_usd": 0.49324999999999997,
+          "elapsed_seconds": 1973,
+          "end_row": {
+            "logged": "2026-11-30T22:00:00",
+            "stage": "complete",
+            "step": 20000
+          },
+          "ended": "2026-11-30T22:00:01",
+          "exit": "0:0",
+          "first_update": 19501,
+          "first_update_logged": "2026-11-30T21:30:20",
+          "gpu_hours": 0.5480555555555555,
+          "heldout_checks": [
+            20000
+          ],
+          "how_it_ended": "complete",
+          "job": "545935",
+          "last_update": 20000,
+          "last_update_logged": "2026-11-30T21:59:31",
+          "log": "completed run",
+          "mean_step_seconds": 3.5100097668771633,
+          "node": "g015",
+          "part": "The run, job 5 of 5: updates 19,501\u201320,000, from the full restart at 19,500, complete",
+          "partition": "gpu-h200",
+          "previous_job": "545788",
+          "qos": "debug",
+          "restart_saved": 20000,
+          "resumed_from_update": 19500,
+          "saves": [
+            20000
+          ],
+          "seconds_from_last_row_to_batch_end": 0.940236,
+          "seconds_from_last_update_to_end_row": 28.816848,
+          "seconds_per_update": 3.508839382765531,
+          "seconds_per_update_all_in": 3.946,
+          "seconds_to_start_row": 48.672,
+          "segment": 5,
+          "start_row": {
+            "logged": "2026-11-30T21:27:56",
+            "step": 19500
+          },
+          "start_up_seconds": 192.332064,
+          "started": "2026-11-30T21:27:08",
+          "state": "COMPLETED",
+          "stop_after": 20000,
+          "stop_flag": null,
+          "stop_flag_from": "SubmitLine",
+          "submission": {
+            "clone": "anytok-online-regret (384350b + online-regret.patch)",
+            "job": "545935",
+            "last_logged_update": 19500,
+            "previous_job": "545788",
+            "qos": "debug",
+            "resume": true,
+            "resumed_from_update": 19500,
+            "segment": 5,
+            "state": "clean",
+            "stop_after": 20000,
+            "submitted_utc": "2026-12-01T05:27:07Z",
+            "time_limit": "01:00:00"
+          },
+          "submitted": "2026-11-30T21:27:07",
+          "time_limit": "01:00:00",
+          "updates": 500,
+          "updates_in_completed_log": 500
+        }
+      ],
       "train_checks": {
         "advantage": {
-          "final_baseline": 0.06637423004917843,
+          "final_baseline": 0.06770089034647644,
           "max_abs_difference": 0.0
         },
         "bpb_equals_nats_over_scored_bytes": true,
         "first": 1,
-        "last": 19187,
+        "last": 20000,
         "maximum_positions": 128,
         "rejected_draws": 86,
-        "updates": 19187,
+        "updates": 20000,
         "valid_examples": 128
       }
     }
@@ -7440,48 +9269,48 @@
         "updates": 1000
       },
       {
-        "bytes_per_example": 105.5548203125,
+        "bytes_per_example": 105.85959375,
         "first": 18001,
         "last": 19000,
-        "mean_vocab": 57615.294,
-        "narrow_advantage": 0.002944405894695456,
-        "own_bpb": 0.9508721998843556,
-        "regret_per_byte": 0.06807135513724169,
-        "regret_per_example": 4.879181109678,
-        "share_multi": 0.009,
+        "mean_vocab": 58049.449,
+        "narrow_advantage": 0.0030862140352865743,
+        "own_bpb": 0.9506217749700382,
+        "regret_per_byte": 0.06773345280850486,
+        "regret_per_example": 4.861929100560024,
+        "share_multi": 0.008,
         "share_narrow": 0.835,
-        "share_no_regex": 0.776,
-        "share_one_domain": 0.991,
+        "share_no_regex": 0.768,
+        "share_one_domain": 0.992,
         "share_one_other": 0.026,
-        "share_other_web": 0.13,
-        "share_regex": 0.012,
-        "share_web-ar": 0.632,
-        "share_web-hi": 0.117,
-        "share_web-ru": 0.086,
-        "share_web_only": 0.965,
+        "share_other_web": 0.131,
+        "share_regex": 0.014,
+        "share_web-ar": 0.642,
+        "share_web-hi": 0.113,
+        "share_web-ru": 0.08,
+        "share_web_only": 0.966,
         "updates": 1000
       },
       {
-        "bytes_per_example": 105.02464906417113,
+        "bytes_per_example": 104.633015625,
         "first": 19001,
-        "last": 19187,
-        "mean_vocab": 55135.87165775401,
-        "narrow_advantage": 0.0011216062355072288,
-        "own_bpb": 0.9728773984258999,
-        "regret_per_byte": 0.06743509498182354,
-        "regret_per_example": 4.806399315730096,
-        "share_multi": 0.0053475935828877,
-        "share_narrow": 0.8502673796791443,
-        "share_no_regex": 0.7540106951871658,
-        "share_one_domain": 0.9946524064171123,
-        "share_one_other": 0.0106951871657754,
-        "share_other_web": 0.13368983957219252,
-        "share_regex": 0.0106951871657754,
-        "share_web-ar": 0.6631016042780749,
-        "share_web-hi": 0.10695187165775401,
-        "share_web-ru": 0.08021390374331551,
-        "share_web_only": 0.983957219251337,
-        "updates": 187
+        "last": 20000,
+        "mean_vocab": 52559.778,
+        "narrow_advantage": 0.002689217543529674,
+        "own_bpb": 0.9632565043867569,
+        "regret_per_byte": 0.06714274436967865,
+        "regret_per_example": 4.7587829509256405,
+        "share_multi": 0.002,
+        "share_narrow": 0.843,
+        "share_no_regex": 0.8,
+        "share_one_domain": 0.998,
+        "share_one_other": 0.03,
+        "share_other_web": 0.125,
+        "share_regex": 0.007,
+        "share_web-ar": 0.678,
+        "share_web-hi": 0.098,
+        "share_web-ru": 0.067,
+        "share_web_only": 0.968,
+        "updates": 1000
       }
     ],
     "by2000": [
@@ -7684,26 +9513,26 @@
         "updates": 2000
       },
       {
-        "bytes_per_example": 105.47129712510531,
+        "bytes_per_example": 105.2463046875,
         "first": 18001,
-        "last": 19187,
-        "mean_vocab": 57224.685762426285,
-        "narrow_advantage": 0.002652831301324301,
-        "own_bpb": 0.9543388992333605,
-        "regret_per_byte": 0.06797111870163663,
-        "regret_per_example": 4.867715064633132,
-        "share_multi": 0.008424599831508003,
-        "share_narrow": 0.8374052232518955,
-        "share_no_regex": 0.7725358045492839,
-        "share_one_domain": 0.991575400168492,
-        "share_one_other": 0.02358887952822241,
-        "share_other_web": 0.13058129738837404,
-        "share_regex": 0.011794439764111205,
-        "share_web-ar": 0.636899747262005,
-        "share_web-hi": 0.11541701769165964,
-        "share_web-ru": 0.08508845829823083,
-        "share_web_only": 0.9679865206402696,
-        "updates": 1187
+        "last": 20000,
+        "mean_vocab": 55304.6135,
+        "narrow_advantage": 0.0028867694330511353,
+        "own_bpb": 0.9569391396783976,
+        "regret_per_byte": 0.06743809858909176,
+        "regret_per_example": 4.810356025742832,
+        "share_multi": 0.005,
+        "share_narrow": 0.839,
+        "share_no_regex": 0.784,
+        "share_one_domain": 0.995,
+        "share_one_other": 0.028,
+        "share_other_web": 0.128,
+        "share_regex": 0.0105,
+        "share_web-ar": 0.66,
+        "share_web-hi": 0.1055,
+        "share_web-ru": 0.0735,
+        "share_web_only": 0.967,
+        "updates": 2000
       }
     ],
     "by500": [
@@ -8500,70 +10329,92 @@
         "updates": 500
       },
       {
-        "bytes_per_example": 106.6270625,
+        "bytes_per_example": 106.466609375,
         "first": 18001,
         "last": 18500,
-        "mean_vocab": 57832.818,
-        "narrow_advantage": 0.0036425196329137686,
-        "own_bpb": 0.9432410239982999,
-        "regret_per_byte": 0.06753299646270959,
-        "regret_per_example": 4.881631441168487,
-        "share_multi": 0.006,
-        "share_narrow": 0.814,
+        "mean_vocab": 58012.77,
+        "narrow_advantage": 0.0035359560378535352,
+        "own_bpb": 0.9437603218217174,
+        "regret_per_byte": 0.06766114991134274,
+        "regret_per_example": 4.881852729128673,
+        "share_multi": 0.002,
+        "share_narrow": 0.816,
         "share_no_regex": 0.766,
-        "share_one_domain": 0.994,
-        "share_one_other": 0.03,
+        "share_one_domain": 0.998,
+        "share_one_other": 0.032,
         "share_other_web": 0.15,
         "share_regex": 0.014,
-        "share_web-ar": 0.628,
-        "share_web-hi": 0.108,
+        "share_web-ar": 0.632,
+        "share_web-hi": 0.106,
         "share_web-ru": 0.078,
-        "share_web_only": 0.964,
-        "updates": 500
-      },
-      {
-        "bytes_per_example": 104.482578125,
-        "first": 18501,
-        "last": 19000,
-        "mean_vocab": 57397.77,
-        "narrow_advantage": 0.0022805454006420605,
-        "own_bpb": 0.9585033757704113,
-        "regret_per_byte": 0.0686097138117738,
-        "regret_per_example": 4.876730778187514,
-        "share_multi": 0.012,
-        "share_narrow": 0.856,
-        "share_no_regex": 0.786,
-        "share_one_domain": 0.988,
-        "share_one_other": 0.022,
-        "share_other_web": 0.11,
-        "share_regex": 0.01,
-        "share_web-ar": 0.636,
-        "share_web-hi": 0.126,
-        "share_web-ru": 0.094,
         "share_web_only": 0.966,
         "updates": 500
       },
       {
-        "bytes_per_example": 105.02464906417113,
+        "bytes_per_example": 105.252578125,
+        "first": 18501,
+        "last": 19000,
+        "mean_vocab": 58086.128,
+        "narrow_advantage": 0.0026564839719439045,
+        "own_bpb": 0.9574832281183591,
+        "regret_per_byte": 0.06780575570566699,
+        "regret_per_example": 4.842005471991375,
+        "share_multi": 0.014,
+        "share_narrow": 0.854,
+        "share_no_regex": 0.77,
+        "share_one_domain": 0.986,
+        "share_one_other": 0.02,
+        "share_other_web": 0.112,
+        "share_regex": 0.014,
+        "share_web-ar": 0.652,
+        "share_web-hi": 0.12,
+        "share_web-ru": 0.082,
+        "share_web_only": 0.966,
+        "updates": 500
+      },
+      {
+        "bytes_per_example": 105.025390625,
         "first": 19001,
-        "last": 19187,
-        "mean_vocab": 55135.87165775401,
-        "narrow_advantage": 0.0011216062355072288,
-        "own_bpb": 0.9728773984258999,
-        "regret_per_byte": 0.06743509498182354,
-        "regret_per_example": 4.806399315730096,
-        "share_multi": 0.0053475935828877,
-        "share_narrow": 0.8502673796791443,
-        "share_no_regex": 0.7540106951871658,
-        "share_one_domain": 0.9946524064171123,
-        "share_one_other": 0.0106951871657754,
-        "share_other_web": 0.13368983957219252,
-        "share_regex": 0.0106951871657754,
-        "share_web-ar": 0.6631016042780749,
-        "share_web-hi": 0.10695187165775401,
-        "share_web-ru": 0.08021390374331551,
-        "share_web_only": 0.983957219251337,
-        "updates": 187
+        "last": 19500,
+        "mean_vocab": 53272.556,
+        "narrow_advantage": 0.0024020659627582773,
+        "own_bpb": 0.9607607431935145,
+        "regret_per_byte": 0.06658132106234195,
+        "regret_per_example": 4.745319399176165,
+        "share_multi": 0.002,
+        "share_narrow": 0.838,
+        "share_no_regex": 0.784,
+        "share_one_domain": 0.998,
+        "share_one_other": 0.026,
+        "share_other_web": 0.134,
+        "share_regex": 0.006,
+        "share_web-ar": 0.664,
+        "share_web-hi": 0.102,
+        "share_web-ru": 0.072,
+        "share_web_only": 0.972,
+        "updates": 500
+      },
+      {
+        "bytes_per_example": 104.240640625,
+        "first": 19501,
+        "last": 20000,
+        "mean_vocab": 51847.0,
+        "narrow_advantage": 0.00297298290282971,
+        "own_bpb": 0.9657522655799993,
+        "regret_per_byte": 0.06770416767701536,
+        "regret_per_example": 4.772246502675116,
+        "share_multi": 0.002,
+        "share_narrow": 0.848,
+        "share_no_regex": 0.816,
+        "share_one_domain": 0.998,
+        "share_one_other": 0.034,
+        "share_other_web": 0.116,
+        "share_regex": 0.008,
+        "share_web-ar": 0.692,
+        "share_web-hi": 0.094,
+        "share_web-ru": 0.062,
+        "share_web_only": 0.964,
+        "updates": 500
       }
     ],
     "first500": {
@@ -8602,90 +10453,141 @@
       "vocab": 37039
     },
     "last500": {
-      "bytes_per_example": 104.482578125,
-      "first": 18501,
-      "last": 19000,
-      "mean_vocab": 57397.77,
-      "narrow_advantage": 0.0022805454006420605,
-      "own_bpb": 0.9585033757704113,
-      "regret_per_byte": 0.0686097138117738,
-      "regret_per_example": 4.876730778187514,
-      "share_multi": 0.012,
-      "share_narrow": 0.856,
-      "share_no_regex": 0.786,
-      "share_one_domain": 0.988,
-      "share_one_other": 0.022,
-      "share_other_web": 0.11,
-      "share_regex": 0.01,
-      "share_web-ar": 0.636,
-      "share_web-hi": 0.126,
-      "share_web-ru": 0.094,
-      "share_web_only": 0.966,
+      "bytes_per_example": 104.240640625,
+      "first": 19501,
+      "last": 20000,
+      "mean_vocab": 51847.0,
+      "narrow_advantage": 0.00297298290282971,
+      "own_bpb": 0.9657522655799993,
+      "regret_per_byte": 0.06770416767701536,
+      "regret_per_example": 4.772246502675116,
+      "share_multi": 0.002,
+      "share_narrow": 0.848,
+      "share_no_regex": 0.816,
+      "share_one_domain": 0.998,
+      "share_one_other": 0.034,
+      "share_other_web": 0.116,
+      "share_regex": 0.008,
+      "share_web-ar": 0.692,
+      "share_web-hi": 0.094,
+      "share_web-ru": 0.062,
+      "share_web_only": 0.964,
       "updates": 500
     },
     "late": {
-      "bytes_per_example": 105.5548203125,
-      "first": 18001,
-      "last": 19000,
-      "mean_vocab": 57615.294,
-      "narrow_advantage": 0.002944405894695456,
-      "own_bpb": 0.9508721998843556,
-      "regret_per_byte": 0.06807135513724169,
-      "regret_per_example": 4.879181109678,
-      "share_multi": 0.009,
-      "share_narrow": 0.835,
-      "share_no_regex": 0.776,
-      "share_one_domain": 0.991,
-      "share_one_other": 0.026,
-      "share_other_web": 0.13,
-      "share_regex": 0.012,
-      "share_web-ar": 0.632,
-      "share_web-hi": 0.117,
-      "share_web-ru": 0.086,
-      "share_web_only": 0.965,
+      "bytes_per_example": 104.633015625,
+      "first": 19001,
+      "last": 20000,
+      "mean_vocab": 52559.778,
+      "narrow_advantage": 0.002689217543529674,
+      "own_bpb": 0.9632565043867569,
+      "regret_per_byte": 0.06714274436967865,
+      "regret_per_example": 4.7587829509256405,
+      "share_multi": 0.002,
+      "share_narrow": 0.843,
+      "share_no_regex": 0.8,
+      "share_one_domain": 0.998,
+      "share_one_other": 0.03,
+      "share_other_web": 0.125,
+      "share_regex": 0.007,
+      "share_web-ar": 0.678,
+      "share_web-hi": 0.098,
+      "share_web-ru": 0.067,
+      "share_web_only": 0.968,
       "updates": 1000
     },
     "late2": {
-      "bytes_per_example": 108.06083984375,
-      "first": 17001,
-      "last": 19000,
-      "mean_vocab": 59616.365,
-      "narrow_advantage": 0.0037877126185423943,
-      "own_bpb": 0.947297499073758,
-      "regret_per_byte": 0.06731076200028474,
-      "regret_per_example": 4.912800989469979,
-      "share_multi": 0.01,
-      "share_narrow": 0.794,
-      "share_no_regex": 0.7645,
-      "share_one_domain": 0.99,
-      "share_one_other": 0.033,
-      "share_other_web": 0.163,
+      "bytes_per_example": 105.2463046875,
+      "first": 18001,
+      "last": 20000,
+      "mean_vocab": 55304.6135,
+      "narrow_advantage": 0.0028867694330511353,
+      "own_bpb": 0.9569391396783976,
+      "regret_per_byte": 0.06743809858909176,
+      "regret_per_example": 4.810356025742832,
+      "share_multi": 0.005,
+      "share_narrow": 0.839,
+      "share_no_regex": 0.784,
+      "share_one_domain": 0.995,
+      "share_one_other": 0.028,
+      "share_other_web": 0.128,
       "share_regex": 0.0105,
-      "share_web-ar": 0.589,
-      "share_web-hi": 0.117,
-      "share_web-ru": 0.088,
-      "share_web_only": 0.957,
+      "share_web-ar": 0.66,
+      "share_web-hi": 0.1055,
+      "share_web-ru": 0.0735,
+      "share_web_only": 0.967,
       "updates": 2000
     },
-    "mean": 0.052145742726667256,
+    "mean": 0.05273574224879527,
     "moving_average": [
       0.04097014702581174,
-      0.07028705167562449
+      0.07125515812776871
     ],
     "negative": 25,
     "per_example_since_6000": {
       "first": 6001,
       "high": 5.172245236141607,
-      "last": 19000,
-      "low": 4.879181109678
+      "last": 20000,
+      "low": 4.7587829509256405
     },
-    "sd": 0.017765609893686522
+    "sd": 0.017906496316970884
   },
   "run": {
-    "at_128_positions": 19127,
+    "at_128_positions": 19939,
     "first_rejected_example": 319,
-    "mean_logged_seconds": 4.462134466044718,
-    "missing": 813,
+    "logged_seconds_by2000": [
+      {
+        "first": 1,
+        "last": 2000,
+        "mean": 4.4791885
+      },
+      {
+        "first": 2001,
+        "last": 4000,
+        "mean": 4.565974
+      },
+      {
+        "first": 4001,
+        "last": 6000,
+        "mean": 4.689743
+      },
+      {
+        "first": 6001,
+        "last": 8000,
+        "mean": 4.734129
+      },
+      {
+        "first": 8001,
+        "last": 10000,
+        "mean": 4.7704905
+      },
+      {
+        "first": 10001,
+        "last": 12000,
+        "mean": 4.6601345
+      },
+      {
+        "first": 12001,
+        "last": 14000,
+        "mean": 4.588522
+      },
+      {
+        "first": 14001,
+        "last": 16000,
+        "mean": 4.244052
+      },
+      {
+        "first": 16001,
+        "last": 18000,
+        "mean": 3.9080225
+      },
+      {
+        "first": 18001,
+        "last": 20000,
+        "mean": 3.6323375
+      }
+    ],
+    "mean_logged_seconds": 4.42725935,
     "rejected_draws": 86,
     "rejected_example_updates": [
       319,
@@ -8703,15 +10605,20 @@
       13666,
       14201,
       14748,
-      16846
+      16846,
+      19426,
+      19427,
+      19428,
+      19563
     ],
-    "rejected_examples": 16,
-    "seconds_per_update": 4.504560379423568,
-    "updates": 19187,
-    "updates_with_rejected_examples": 16
+    "rejected_examples": 23,
+    "rejected_for_bytes": 82,
+    "rejected_for_pieces": 4,
+    "updates": 20000,
+    "updates_with_rejected_examples": 20
   },
   "span": {
-    "canonical_tokens_per_byte": 0.3000350645068033,
+    "canonical_tokens_per_byte": 0.300044809324885,
     "narrow_winners": {
       "5335": {
         "english": [
@@ -8752,16 +10659,615 @@
         "per_example": 1.0883253281298177
       },
       {
-        "bytes_share_of_log_ratio": 1.1061568644768327,
-        "fewer_bytes": 1.6727586093574343,
+        "bytes_share_of_log_ratio": 1.0335178845184894,
+        "fewer_bytes": 1.6741994230256132,
         "first": 17001,
-        "last": 19187,
-        "narrow": 1747,
-        "one_other": 68,
-        "per_byte": 1.5921742155832435,
-        "per_example": 0.9483187360546885
+        "last": 20000,
+        "narrow": 2431,
+        "one_other": 96,
+        "per_byte": 1.646451439078281,
+        "per_example": 0.9808460773159383
       }
     ]
+  },
+  "two_passes": {
+    "blocks": [
+      {
+        "bytes_per_example": {
+          "difference": -0.160453125,
+          "first": 106.6270625,
+          "second": 106.466609375,
+          "standard_error": 0.637892744692085
+        },
+        "first": 18001,
+        "last": 18500,
+        "mean_vocab": {
+          "difference": 179.952,
+          "first": 57832.818,
+          "second": 58012.77,
+          "standard_error": 884.4979813302836
+        },
+        "own_bpb": {
+          "difference": 0.0005192978234175585,
+          "first": 0.9432410239982999,
+          "second": 0.9437603218217174,
+          "standard_error": 0.0011394665371276687
+        },
+        "regret_per_byte": {
+          "difference": 0.00012815344863315595,
+          "first": 0.06753299646270959,
+          "second": 0.06766114991134274,
+          "standard_error": 0.00035510167517129927
+        },
+        "regret_per_example": {
+          "difference": 0.0002212879601866007,
+          "first": 4.881631441168487,
+          "second": 4.881852729128673,
+          "standard_error": 0.013961428123176719
+        },
+        "share_narrow": {
+          "difference": 0.002,
+          "first": 0.814,
+          "second": 0.816,
+          "standard_error": 0.014574526876277482
+        },
+        "updates": 500
+      },
+      {
+        "bytes_per_example": {
+          "difference": 0.77,
+          "first": 104.482578125,
+          "second": 105.252578125,
+          "standard_error": 0.9647175460602007
+        },
+        "first": 18501,
+        "last": 19000,
+        "mean_vocab": {
+          "difference": 688.358,
+          "first": 57397.77,
+          "second": 58086.128,
+          "standard_error": 1551.0132596838437
+        },
+        "own_bpb": {
+          "difference": -0.0010201476520522777,
+          "first": 0.9585033757704113,
+          "second": 0.9574832281183591,
+          "standard_error": 0.0016423014625546765
+        },
+        "regret_per_byte": {
+          "difference": -0.0008039581061067968,
+          "first": 0.0686097138117738,
+          "second": 0.06780575570566699,
+          "standard_error": 0.0005831463015483758
+        },
+        "regret_per_example": {
+          "difference": -0.03472530619613826,
+          "first": 4.876730778187514,
+          "second": 4.842005471991375,
+          "standard_error": 0.02107092566178338
+        },
+        "share_narrow": {
+          "difference": -0.002,
+          "first": 0.856,
+          "second": 0.854,
+          "standard_error": 0.020901333246061738
+        },
+        "updates": 500
+      },
+      {
+        "bytes_per_example": {
+          "difference": -0.08614639037433156,
+          "first": 105.02464906417113,
+          "second": 104.93850267379679,
+          "standard_error": 1.7359308282979113
+        },
+        "first": 19001,
+        "last": 19187,
+        "mean_vocab": {
+          "difference": 451.7647058823529,
+          "first": 55135.87165775401,
+          "second": 55587.63636363636,
+          "standard_error": 2568.6878990287037
+        },
+        "own_bpb": {
+          "difference": -0.0007513441197470034,
+          "first": 0.9728773984258999,
+          "second": 0.9721260543061528,
+          "standard_error": 0.0029015424949071513
+        },
+        "regret_per_byte": {
+          "difference": -0.0008632121384933581,
+          "first": 0.06743509498182354,
+          "second": 0.06657188284333018,
+          "standard_error": 0.0010432820272035814
+        },
+        "regret_per_example": {
+          "difference": -0.07230303568496584,
+          "first": 4.806399315730096,
+          "second": 4.73409628004513,
+          "standard_error": 0.03823750378835681
+        },
+        "share_narrow": {
+          "difference": 0.0,
+          "first": 0.8502673796791443,
+          "second": 0.8502673796791443,
+          "standard_error": 0.036366511300302405
+        },
+        "updates": 187
+      }
+    ],
+    "coupling": {
+      "blocks": [
+        {
+          "first": 18307,
+          "in_stretches": 0.8247422680412371,
+          "last": 18500,
+          "same_update": 0.21649484536082475,
+          "updates": 194
+        },
+        {
+          "first": 18501,
+          "in_stretches": 0.132,
+          "last": 19000,
+          "same_update": 0.126,
+          "updates": 500
+        },
+        {
+          "first": 19001,
+          "in_stretches": 0.40106951871657753,
+          "last": 19187,
+          "same_update": 0.06951871657754011,
+          "updates": 187
+        }
+      ],
+      "far_longest_run": 4,
+      "far_pairs": 247187,
+      "first": 18307,
+      "in_stretches": 0.3416572077185017,
+      "in_stretches_by_offset": {
+        "-1": 0,
+        "-2": 0,
+        "-3": 75,
+        "0": 67,
+        "1": 159,
+        "2": 0,
+        "3": 0
+      },
+      "in_stretches_chance": 0.0,
+      "in_stretches_chance_high": 0.0,
+      "in_stretches_count": 301,
+      "kind": {
+        "independent": 0.45140892160260565,
+        "observed": 0.49375709421112374
+      },
+      "last": 19187,
+      "same_update": 0.13393870601589103,
+      "same_update_chance": 0.05958646692584966,
+      "split": {
+        "independent": 0.6397242324723865,
+        "observed": 0.6719636776390465
+      },
+      "updates": 881
+    },
+    "exactness": {
+      "at_first_difference": {
+        "canonical_bpb": {
+          "equal": true,
+          "final": 0.977206182562536,
+          "first_pass": 0.977206182562536,
+          "relative_difference": 0.0
+        },
+        "canonical_nats": {
+          "equal": true,
+          "final": 10930.360000610352,
+          "first_pass": 10930.360000610352,
+          "relative_difference": 0.0
+        },
+        "gap_bpb": {
+          "equal": false,
+          "final": 0.06172320972581755,
+          "first_pass": 0.06214388238054923,
+          "relative_difference": 0.006769333337682557
+        },
+        "gradient_norm": {
+          "equal": false,
+          "final": 3.881535053253174,
+          "first_pass": 3.787135601043701,
+          "relative_difference": 0.024926345965393212
+        },
+        "lexical_loss": {
+          "equal": false,
+          "final": 0.17139866948127747,
+          "first_pass": 0.1713905781507492,
+          "relative_difference": 4.720989108947648e-05
+        },
+        "policy_advantage_bpb": {
+          "equal": false,
+          "final": -0.005743098213220076,
+          "first_pass": -0.0053224255584884,
+          "relative_difference": 0.07903777142749724
+        },
+        "raw_bpb": {
+          "equal": false,
+          "final": 1.0389293922883536,
+          "first_pass": 1.0393500649430851,
+          "relative_difference": 0.00040474587814125326
+        },
+        "training_loss_nats": {
+          "equal": false,
+          "final": 11620.75360918045,
+          "first_pass": 11625.45896577835,
+          "relative_difference": 0.0004047458781413673
+        },
+        "transferred_nats": {
+          "equal": false,
+          "final": 11620.75360918045,
+          "first_pass": 11625.45896577835,
+          "relative_difference": 0.0004047458781413673
+        }
+      },
+      "by_field": {
+        "actual_quotas": 18028,
+        "canonical_bpb": 18027,
+        "canonical_nats": 18027,
+        "gap_bpb": 18026,
+        "gradient_norm": 18026,
+        "hn_lr": null,
+        "lexical_loss": 18026,
+        "lm_lr": null,
+        "maximum_positions": 18759,
+        "paired_batch_sha256": 18165,
+        "policy_advantage_bpb": 18026,
+        "raw_batch_sha256": null,
+        "raw_bpb": 18026,
+        "rejected_examples": null,
+        "rejected_settings": null,
+        "row.best_gap_bpb": null,
+        "row.best_step": null,
+        "row.platform": null,
+        "row.profiles": null,
+        "row.stage": null,
+        "row.step": null,
+        "row.total": null,
+        "scored_bytes": 18307,
+        "scored_tokens": 18307,
+        "settings": 18028,
+        "settings.chosen": 18307,
+        "settings.chosen_domains": 18335,
+        "settings.chosen_web_languages": 18307,
+        "settings.chosen_wikipedia_languages": 18419,
+        "settings.language_mix": 18028,
+        "settings.mixture": 18335,
+        "settings.pretokenizer": 18307,
+        "settings.seed": null,
+        "settings.vocab_size": 18035,
+        "step": null,
+        "student_step": null,
+        "tokenizer_sha256": 18028,
+        "total_prefix_bytes": 18307,
+        "training_loss_nats": 18026,
+        "transferred_nats": 18026,
+        "truncated_forms": 18285,
+        "used_bytes": 18045,
+        "valid_examples": null
+      },
+      "common": {
+        "count": 1187,
+        "first": 18001,
+        "last": 19187
+      },
+      "equal_on": {
+        "chosen": 734,
+        "own_tokenizer_pass": 26,
+        "paired_batch": 363,
+        "rejected_draws": 1187,
+        "reward": 25,
+        "reward_parts": 25,
+        "seed": 1187,
+        "settings": 71,
+        "text_batch": 1187,
+        "tokenizer": 72,
+        "training_pass": 25
+      },
+      "first_difference": 18026,
+      "groups": {
+        "chosen": 18307,
+        "own_tokenizer_pass": 18027,
+        "paired_batch": 18165,
+        "rejected_draws": null,
+        "reward": 18026,
+        "reward_parts": 18026,
+        "seed": null,
+        "settings": 18028,
+        "text_batch": null,
+        "tokenizer": 18028,
+        "training_pass": 18026
+      },
+      "identical_through": 18025,
+      "language_first": 18028,
+      "largest_vocab_gap_before_kinds": 93,
+      "leading": 25,
+      "left_out": {
+        "job": [
+          "workers"
+        ],
+        "memory": [
+          "train_allocated_gib",
+          "train_reserved_gib"
+        ],
+        "timing": [
+          "at_utc",
+          "eta_seconds",
+          "step_seconds",
+          "training_seconds",
+          "preparation_seconds",
+          "preparation_wait_seconds",
+          "policy_seconds"
+        ]
+      },
+      "mixture_first": 18335,
+      "pairing_records": {
+        "equal": 363,
+        "first_difference": 18165
+      },
+      "same_kind_before": 306,
+      "scored_totals": {
+        "equal": 391,
+        "fields": [
+          "scored_bytes",
+          "scored_tokens",
+          "total_prefix_bytes"
+        ],
+        "first_difference": 18307,
+        "first_difference_by_field": {
+          "scored_bytes": 18307,
+          "scored_tokens": 18307,
+          "total_prefix_bytes": 18307
+        },
+        "from_first_difference": {
+          "equal": 85,
+          "updates": 881
+        }
+      },
+      "settings_equal": 71,
+      "settings_equal_last": 18252,
+      "tokenizer_equal": 72,
+      "vocab_first": 18035
+    },
+    "first_kind": 18307,
+    "heldout": [
+      {
+        "first": {
+          "gap": 0.09103071906089191,
+          "legal": 0.8648198702379623,
+          "own": 0.9928572223067328
+        },
+        "passages": 156,
+        "second": {
+          "gap": 0.08834575243140191,
+          "legal": 0.8647310773875704,
+          "own": 0.9924468772988752
+        },
+        "update": 19000,
+        "winner_update": 5335
+      }
+    ],
+    "heldout_scatter": {
+      "checks": 15,
+      "consecutive": [
+        -0.011264394891362717,
+        0.0055071781879076215
+      ],
+      "first": 6000,
+      "last": 20000,
+      "residual_sd": 0.003232835250945713
+    },
+    "largest_z": {
+      "first": 19001,
+      "last": 19187,
+      "measure": "regret_per_example",
+      "z": 1.8908931944187701
+    },
+    "pace": {
+      "first": 3.6516107834877847,
+      "first_job_all": 4.462134466044718,
+      "first_job_updates": [
+        1,
+        19187
+      ],
+      "second": 3.711408593091828
+    },
+    "policies": {
+      "18500": {
+        "first": {
+          "domain_concentrations": [
+            1.078995332640336,
+            1.0164978354747893,
+            0.9252863156624217,
+            0.9201145479718794,
+            0.9918018096520885,
+            0.9644822106708233,
+            0.9812982876337276,
+            0.8938846891713735,
+            1.070975463214114
+          ],
+          "mean_vocab": 57446.92418863416,
+          "p_line256": 0.21921036586551618,
+          "p_no_regex": 0.7719387852119076,
+          "p_one_domain": 0.9929086834691314,
+          "p_regex": 0.00885084892257619,
+          "p_web_in": 0.96768705820897,
+          "p_web_one_language": 0.9182268218606465,
+          "p_web_only": 0.9606849851082255,
+          "p_web_only_ar": 0.6183427429777351,
+          "p_web_only_en": 0.010694538884670297,
+          "p_web_only_es": 0.013725347263980048,
+          "p_web_only_fr": 0.012774078561448092,
+          "p_web_only_hi": 0.11312833755768657,
+          "p_web_only_ja": 0.02249197407201863,
+          "p_web_only_ru": 0.07111639446175316,
+          "p_web_only_zh": 0.01985330690587652,
+          "web_concentrations": [
+            0.7746338870857727,
+            0.9231063925001279,
+            0.9338279883174619,
+            1.068960975224563,
+            0.9533136403124823,
+            0.9711524843765695,
+            1.12617566355992,
+            1.1256944502116475
+          ]
+        },
+        "largest_parameter_difference": 0.02124292910030512,
+        "second": {
+          "domain_concentrations": [
+            1.0787843433840765,
+            1.0166361667170345,
+            0.9257956790912596,
+            0.9201294191886729,
+            0.9920363556922873,
+            0.964706004234368,
+            0.9811545886085634,
+            0.8938495128331019,
+            1.0713926763929775
+          ],
+          "mean_vocab": 57373.0136987929,
+          "p_line256": 0.22308485057410377,
+          "p_no_regex": 0.7680267538225724,
+          "p_one_domain": 0.9928104496668935,
+          "p_regex": 0.008888395603323843,
+          "p_web_in": 0.9681756386658581,
+          "p_web_one_language": 0.9151647415541957,
+          "p_web_only": 0.9610753128700349,
+          "p_web_only_ar": 0.617231280581901,
+          "p_web_only_en": 0.010676732849538783,
+          "p_web_only_es": 0.013535860170846277,
+          "p_web_only_fr": 0.012712546735368138,
+          "p_web_only_hi": 0.11263260844593184,
+          "p_web_only_ja": 0.02264882501870768,
+          "p_web_only_ru": 0.07058924328891263,
+          "p_web_only_zh": 0.019515143225616826,
+          "web_concentrations": [
+            0.774804787320195,
+            0.9231264368366487,
+            0.9335696720390855,
+            1.0691100112800647,
+            0.9537296259926521,
+            0.9717017139587868,
+            1.127071551317277,
+            1.1245389543573545
+          ]
+        }
+      },
+      "19000": {
+        "first": {
+          "domain_concentrations": [
+            1.077990716052185,
+            1.0159117415717327,
+            0.9242674870129324,
+            0.9198856794782555,
+            0.9911158223753238,
+            0.9649148422172125,
+            0.9815859117465148,
+            0.8939732466455611,
+            1.0700825140926116
+          ],
+          "mean_vocab": 55206.96392670038,
+          "p_line256": 0.21409138876567557,
+          "p_no_regex": 0.7773861324602145,
+          "p_one_domain": 0.9939200795958956,
+          "p_regex": 0.008522478774110043,
+          "p_web_in": 0.970291225802177,
+          "p_web_one_language": 0.9216536395608527,
+          "p_web_only": 0.9642815294319321,
+          "p_web_only_ar": 0.6414949276686188,
+          "p_web_only_en": 0.010014495075237956,
+          "p_web_only_es": 0.012494511241129465,
+          "p_web_only_fr": 0.012119858755081215,
+          "p_web_only_hi": 0.10711835432965412,
+          "p_web_only_ja": 0.02045348144116333,
+          "p_web_only_ru": 0.0667357611751177,
+          "p_web_only_zh": 0.018302191476243,
+          "web_concentrations": [
+            0.7730066450477296,
+            0.9233832850616295,
+            0.933842473631925,
+            1.0688379223628985,
+            0.9534537769201366,
+            0.9698931823960512,
+            1.1253888255234008,
+            1.1241727748697063
+          ]
+        },
+        "largest_parameter_difference": 0.03729329201784071,
+        "second": {
+          "domain_concentrations": [
+            1.077319244032579,
+            1.0168192316246671,
+            0.9242515204110876,
+            0.9194752280459484,
+            0.9913114293059536,
+            0.9640909371484079,
+            0.9817134082320803,
+            0.8940138185423518,
+            1.070029084497309
+          ],
+          "mean_vocab": 55131.37195468765,
+          "p_line256": 0.222832901727184,
+          "p_no_regex": 0.7687237155227594,
+          "p_one_domain": 0.993927627795078,
+          "p_regex": 0.008443382750056717,
+          "p_web_in": 0.9706831101231036,
+          "p_web_one_language": 0.9223094144041731,
+          "p_web_only": 0.9646801842007872,
+          "p_web_only_ar": 0.6405256109045699,
+          "p_web_only_en": 0.010014556997659317,
+          "p_web_only_es": 0.012520693014741154,
+          "p_web_only_fr": 0.011978529727101743,
+          "p_web_only_hi": 0.10864637366890595,
+          "p_web_only_ja": 0.020384068413875304,
+          "p_web_only_ru": 0.0677206584303932,
+          "p_web_only_zh": 0.017943124620291222,
+          "web_concentrations": [
+            0.7732335704797841,
+            0.9239769958973085,
+            0.9316517718519174,
+            1.0692197307482947,
+            0.9534896530506424,
+            0.9706859133663942,
+            1.1243053485728969,
+            1.1254946123909961
+          ]
+        }
+      }
+    },
+    "rare": {
+      "difference": -0.004532938977767534,
+      "first": {
+        "proposals": 38,
+        "regret_per_byte": 0.04478221056943928,
+        "sd": 0.00946089089364617,
+        "standard_error": 0.0015347591659303718
+      },
+      "first_update": 18001,
+      "largest_block_difference": 0.0008632121384933581,
+      "last_update": 19187,
+      "second": {
+        "proposals": 37,
+        "regret_per_byte": 0.04024927159167175,
+        "sd": 0.011922275817304276,
+        "standard_error": 0.001960010070739974
+      },
+      "z_if_independent": 1.8208943082732447
+    },
+    "replay": {
+      "first_pass_advantage_difference": 0.0,
+      "first_pass_snapshots": {
+        "18500": 2.220446049250313e-15,
+        "19000": 1.5543122344752192e-15
+      },
+      "unfinished_difference": 1.6653345369377348e-15
+    }
   },
   "windows": {
     "brief_late": [
@@ -8773,12 +11279,12 @@
       10000
     ],
     "late": [
-      18001,
-      19000
+      19001,
+      20000
     ],
     "late2": [
-      17001,
-      19000
+      18001,
+      20000
     ]
   }
 }

@@ -1,0 +1,853 @@
+{
+  "checkpoints": [
+    {
+      "archived_at": "superseded/after-018000-it45s6q6/step-018500",
+      "bytes": 8625165655,
+      "files": 4,
+      "kind": "weights_only_checkpoint",
+      "manifest_sha256": "b46f1cacd3ce5c2ec29b262161e351e869af6efe2bb486013512ac2690ebbba0",
+      "receipts": [
+        {
+          "commit": "d0b3277aab56f975e23a58e86912526bdb5658f0",
+          "path_in_repo": "online-regret-20k/step-018500",
+          "replaced_by": [
+            {
+              "commit": "1f7107bc13fde38316b7aa9907c9471f1fe35a44",
+              "item": "step-018500",
+              "path_in_repo": "online-regret-20k/step-018500"
+            }
+          ],
+          "verified_at_utc": "2026-11-29T06:38:54+00:00"
+        },
+        {
+          "commit": "9a7008a401481f176b59538d05c5483cddf7aa6c",
+          "path_in_repo": "online-regret-20k/first-pass-tail/step-018500",
+          "replaced_by": [],
+          "verified_at_utc": "2026-12-01T06:02:57+00:00"
+        }
+      ],
+      "step": 18500
+    },
+    {
+      "archived_at": "superseded/after-018000-it45s6q6/step-019000",
+      "bytes": 8625165655,
+      "files": 4,
+      "kind": "weights_only_checkpoint",
+      "manifest_sha256": "df5264dc97fccb41718b8d26fa87922849150001e5f7008b0c5fe965dbef59a8",
+      "receipts": [
+        {
+          "commit": "d64bced1e7fc530e3b6a881dda21efc5617a465d",
+          "path_in_repo": "online-regret-20k/step-019000",
+          "replaced_by": [
+            {
+              "commit": "50b15fc1cd8956850668a45c8d4b507ef78af322",
+              "item": "step-019000",
+              "path_in_repo": "online-regret-20k/step-019000"
+            }
+          ],
+          "verified_at_utc": "2026-11-29T06:39:31+00:00"
+        },
+        {
+          "commit": "161a517c4b52e67be2fecc2c13481c0d20c3ff31",
+          "path_in_repo": "online-regret-20k/first-pass-tail/step-019000",
+          "replaced_by": [],
+          "verified_at_utc": "2026-12-01T06:03:17+00:00"
+        }
+      ],
+      "step": 19000
+    }
+  ],
+  "comparison": {
+    "at_first_difference": {
+      "canonical_bpb": {
+        "equal": true,
+        "final": 0.977206182562536,
+        "first_pass": 0.977206182562536,
+        "relative_difference": 0.0
+      },
+      "canonical_nats": {
+        "equal": true,
+        "final": 10930.360000610352,
+        "first_pass": 10930.360000610352,
+        "relative_difference": 0.0
+      },
+      "gap_bpb": {
+        "equal": false,
+        "final": 0.06172320972581755,
+        "first_pass": 0.06214388238054923,
+        "relative_difference": 0.006769333337682557
+      },
+      "gradient_norm": {
+        "equal": false,
+        "final": 3.881535053253174,
+        "first_pass": 3.787135601043701,
+        "relative_difference": 0.024926345965393212
+      },
+      "lexical_loss": {
+        "equal": false,
+        "final": 0.17139866948127747,
+        "first_pass": 0.1713905781507492,
+        "relative_difference": 4.720989108947648e-05
+      },
+      "policy_advantage_bpb": {
+        "equal": false,
+        "final": -0.005743098213220076,
+        "first_pass": -0.0053224255584884,
+        "relative_difference": 0.07903777142749724
+      },
+      "raw_bpb": {
+        "equal": false,
+        "final": 1.0389293922883536,
+        "first_pass": 1.0393500649430851,
+        "relative_difference": 0.00040474587814125326
+      },
+      "training_loss_nats": {
+        "equal": false,
+        "final": 11620.75360918045,
+        "first_pass": 11625.45896577835,
+        "relative_difference": 0.0004047458781413673
+      },
+      "transferred_nats": {
+        "equal": false,
+        "final": 11620.75360918045,
+        "first_pass": 11625.45896577835,
+        "relative_difference": 0.0004047458781413673
+      }
+    },
+    "common_updates": {
+      "count": 1187,
+      "first": 18001,
+      "last": 19187
+    },
+    "equal_on": {
+      "chosen": 734,
+      "own_tokenizer_pass": 26,
+      "paired_batch": 363,
+      "rejected_draws": 1187,
+      "reward": 25,
+      "reward_parts": 25,
+      "seed": 1187,
+      "settings": 71,
+      "text_batch": 1187,
+      "tokenizer": 72,
+      "training_pass": 25
+    },
+    "field_groups": {
+      "chosen": [
+        "settings.chosen"
+      ],
+      "own_tokenizer_pass": [
+        "canonical_nats",
+        "canonical_bpb"
+      ],
+      "paired_batch": [
+        "paired_batch_sha256"
+      ],
+      "rejected_draws": [
+        "rejected_settings"
+      ],
+      "reward": [
+        "gap_bpb",
+        "policy_advantage_bpb"
+      ],
+      "reward_parts": [
+        "gap_bpb",
+        "raw_bpb",
+        "canonical_bpb",
+        "transferred_nats",
+        "canonical_nats"
+      ],
+      "seed": [
+        "settings.seed"
+      ],
+      "settings": [
+        "settings"
+      ],
+      "text_batch": [
+        "raw_batch_sha256"
+      ],
+      "tokenizer": [
+        "tokenizer_sha256"
+      ],
+      "training_pass": [
+        "transferred_nats",
+        "training_loss_nats",
+        "raw_bpb",
+        "gradient_norm",
+        "lexical_loss"
+      ]
+    },
+    "first_difference": 18026,
+    "first_difference_by_field": {
+      "actual_quotas": 18028,
+      "canonical_bpb": 18027,
+      "canonical_nats": 18027,
+      "gap_bpb": 18026,
+      "gradient_norm": 18026,
+      "hn_lr": null,
+      "lexical_loss": 18026,
+      "lm_lr": null,
+      "maximum_positions": 18759,
+      "paired_batch_sha256": 18165,
+      "policy_advantage_bpb": 18026,
+      "raw_batch_sha256": null,
+      "raw_bpb": 18026,
+      "rejected_examples": null,
+      "rejected_settings": null,
+      "row.best_gap_bpb": null,
+      "row.best_step": null,
+      "row.platform": null,
+      "row.profiles": null,
+      "row.stage": null,
+      "row.step": null,
+      "row.total": null,
+      "scored_bytes": 18307,
+      "scored_tokens": 18307,
+      "settings": 18028,
+      "settings.chosen": 18307,
+      "settings.chosen_domains": 18335,
+      "settings.chosen_web_languages": 18307,
+      "settings.chosen_wikipedia_languages": 18419,
+      "settings.language_mix": 18028,
+      "settings.mixture": 18335,
+      "settings.pretokenizer": 18307,
+      "settings.seed": null,
+      "settings.vocab_size": 18035,
+      "step": null,
+      "student_step": null,
+      "tokenizer_sha256": 18028,
+      "total_prefix_bytes": 18307,
+      "training_loss_nats": 18026,
+      "transferred_nats": 18026,
+      "truncated_forms": 18285,
+      "used_bytes": 18045,
+      "valid_examples": null
+    },
+    "first_difference_by_group": {
+      "chosen": 18307,
+      "own_tokenizer_pass": 18027,
+      "paired_batch": 18165,
+      "rejected_draws": null,
+      "reward": 18026,
+      "reward_parts": 18026,
+      "seed": null,
+      "settings": 18028,
+      "text_batch": null,
+      "tokenizer": 18028,
+      "training_pass": 18026
+    },
+    "identical_leading_updates": 25,
+    "identical_through": 18025,
+    "identical_updates": 25,
+    "left_out": {
+      "job": [
+        "workers"
+      ],
+      "memory": [
+        "train_allocated_gib",
+        "train_reserved_gib"
+      ],
+      "timing": [
+        "at_utc",
+        "eta_seconds",
+        "step_seconds",
+        "training_seconds",
+        "preparation_seconds",
+        "preparation_wait_seconds",
+        "policy_seconds"
+      ]
+    },
+    "never_different": [
+      "hn_lr",
+      "lm_lr",
+      "raw_batch_sha256",
+      "rejected_examples",
+      "rejected_settings",
+      "row.best_gap_bpb",
+      "row.best_step",
+      "row.platform",
+      "row.profiles",
+      "row.stage",
+      "row.step",
+      "row.total",
+      "settings.seed",
+      "step",
+      "student_step",
+      "valid_examples"
+    ],
+    "settings_equal_updates": [
+      18001,
+      18002,
+      18003,
+      18004,
+      18005,
+      18006,
+      18007,
+      18008,
+      18009,
+      18010,
+      18011,
+      18012,
+      18013,
+      18014,
+      18015,
+      18016,
+      18017,
+      18018,
+      18019,
+      18020,
+      18021,
+      18022,
+      18023,
+      18024,
+      18025,
+      18026,
+      18027,
+      18029,
+      18030,
+      18031,
+      18032,
+      18033,
+      18034,
+      18038,
+      18040,
+      18047,
+      18048,
+      18050,
+      18051,
+      18052,
+      18054,
+      18055,
+      18056,
+      18057,
+      18062,
+      18067,
+      18068,
+      18080,
+      18087,
+      18091,
+      18108,
+      18109,
+      18111,
+      18113,
+      18116,
+      18118,
+      18119,
+      18124,
+      18150,
+      18151,
+      18171,
+      18182,
+      18188,
+      18189,
+      18195,
+      18218,
+      18227,
+      18230,
+      18233,
+      18248,
+      18252
+    ],
+    "tokenizer_equal_updates": [
+      18001,
+      18002,
+      18003,
+      18004,
+      18005,
+      18006,
+      18007,
+      18008,
+      18009,
+      18010,
+      18011,
+      18012,
+      18013,
+      18014,
+      18015,
+      18016,
+      18017,
+      18018,
+      18019,
+      18020,
+      18021,
+      18022,
+      18023,
+      18024,
+      18025,
+      18026,
+      18027,
+      18029,
+      18030,
+      18031,
+      18032,
+      18033,
+      18034,
+      18038,
+      18040,
+      18047,
+      18048,
+      18050,
+      18051,
+      18052,
+      18054,
+      18055,
+      18056,
+      18057,
+      18062,
+      18067,
+      18068,
+      18080,
+      18087,
+      18091,
+      18099,
+      18108,
+      18109,
+      18111,
+      18113,
+      18116,
+      18118,
+      18119,
+      18124,
+      18150,
+      18151,
+      18171,
+      18182,
+      18188,
+      18189,
+      18195,
+      18218,
+      18227,
+      18230,
+      18233,
+      18248,
+      18252
+    ]
+  },
+  "log": {
+    "archive": "superseded/after-018000-it45s6q6",
+    "bytes": 42284595,
+    "first_update": 1,
+    "last_update": 19187,
+    "other_stages": {
+      "Loading Uniform student and optimizer": 1
+    },
+    "rows": 19188,
+    "same_as_cluster_copy": true,
+    "sha256": "02a4323f893c2a921ac3c3b9f5498fbf92693ce7da187a31080cb53df4637cc2",
+    "train_rows": 19187
+  },
+  "milestones": [
+    {
+      "heldout": {
+        "domain_bpb": {
+          "code": 0.7532977171022534,
+          "legal-en": 0.9851972574438226,
+          "math-en": 0.8245035404186472,
+          "medical-en": 0.7179426249782845,
+          "web-ar": 1.2724753129596178,
+          "web-en": 0.9866677088108646,
+          "web-hi": 0.8039203962357894,
+          "web-ja": 1.3619619555685154,
+          "web-zh": 2.049024958790827
+        },
+        "passages": 156,
+        "tokens_per_prefix_byte": {
+          "code": 0.9671826625386997,
+          "legal-en": 0.9,
+          "math-en": 0.9052631578947369,
+          "medical-en": 0.9332036316472114,
+          "web-ar": 0.9588719153936546,
+          "web-en": 0.9120743034055727,
+          "web-hi": 0.14455569461827283,
+          "web-ja": 0.9909659485753995,
+          "web-zh": 0.9907407407407407
+        }
+      },
+      "heldout_canonical_bpb": 0.9928572223067328,
+      "heldout_domain_gaps": {
+        "code": 0.11114310045881515,
+        "legal-en": 0.12037738720586033,
+        "math-en": 0.09644583840849674,
+        "medical-en": 0.07801622019238796,
+        "web-ar": 0.08587595721108898,
+        "web-en": 0.06831725752042406,
+        "web-hi": 0.04696451004998847,
+        "web-ja": 0.1161727650639941,
+        "web-zh": 0.09596343543697139
+      },
+      "heldout_gap_bpb": 0.09103071906089191,
+      "heldout_raw_bpb": 1.0838879413676246,
+      "prefix": 19000,
+      "student_step": 39000,
+      "winner": {
+        "canonical_bpb": 0.9240231072053746,
+        "gap_bpb": 0.14283348567883603,
+        "raw_bpb": 1.0668565928842106,
+        "scored_bytes": 12706,
+        "settings": {
+          "language_mix": {
+            "web": {
+              "hi": 1.0
+            }
+          },
+          "mixture": {
+            "web": 1.0
+          },
+          "pretokenizer": "line256",
+          "seed": 12698809378860006266,
+          "vocab_size": 37039
+        },
+        "step": 5335,
+        "tokenizer_sha256": "925c8ec0bf729cd2df834a4b6f9bdca7ce9d03ea3e69f97c483d6f067a85d703"
+      }
+    }
+  ],
+  "policy": {
+    "snapshots": {
+      "18500": {
+        "domains.relative_share_shapes": [
+          0.12578365664892777,
+          0.026763679361226828,
+          -0.12487254836571272,
+          -0.13375604331883909,
+          -0.013403007511382388,
+          -0.058582955250050195,
+          -0.030678023864609848,
+          -0.1793306858377002,
+          0.11327598940921911
+        ],
+        "domains.size_preferences": [
+          2.5684294487746864,
+          -1.1943964989458609,
+          -0.9355713893302741,
+          -0.4356901601463966,
+          -0.41989531145526265,
+          -0.28329439147568103,
+          -0.2526447356602303,
+          -0.21122453406724465,
+          -0.7937534080799984
+        ],
+        "domains.source_preferences": [
+          3.361002582261471,
+          -1.427118138692473,
+          -2.207350538666112,
+          -2.4645040313643887,
+          -2.214047452853439,
+          -2.222769451010901,
+          -2.2625623552515477,
+          -2.3085141020337856,
+          -2.2024963234337163
+        ],
+        "split_logits": [
+          -2.7149346886283867,
+          0.4945837769854088,
+          1.7534571866110988
+        ],
+        "vocab_preferences": [
+          -1.3194569688144164,
+          0.838925566993957
+        ],
+        "web.relative_share_shapes": [
+          -0.39901985255760647,
+          -0.12861296241005263,
+          -0.11027215502176782,
+          0.11012536606948614,
+          -0.07728993231152483,
+          -0.04747709477247698,
+          0.19826855744284694,
+          0.19753836343322462
+        ],
+        "web.size_preferences": [
+          1.6803220837389974,
+          -0.3012702305802247,
+          -0.6296730965604767,
+          -0.6344353429365347,
+          -0.5174596658115831,
+          -0.4525540891149148,
+          -0.2379797537490956,
+          -0.8296483773447765
+        ],
+        "web.source_preferences": [
+          -2.474421620424434,
+          -2.2249105583509365,
+          -2.2967368417654628,
+          -0.5798369536154748,
+          -1.8557842589791635,
+          -1.7309963093267915,
+          1.5828880570199042,
+          -0.11563194213423786
+        ],
+        "wikipedia.relative_share_shapes": [
+          -0.24850666147388742,
+          -0.06445343852016357,
+          0.11114235297451251,
+          0.10934678481781103,
+          0.14267487187943748,
+          0.07006484390342674,
+          0.05038651022063363,
+          -0.028933767716292833
+        ],
+        "wikipedia.size_preferences": [
+          -0.013458108553264136,
+          -0.0060668889075903235,
+          0.01152413006118933,
+          -0.06036622552637166,
+          -0.031556749331185296,
+          0.036569904177632305,
+          -0.07450018130934379,
+          0.01590022628417923
+        ],
+        "wikipedia.source_preferences": [
+          -0.023489779528827106,
+          0.06776329539813757,
+          -0.017089810880403636,
+          -0.038640266827726234,
+          0.0490818664640716,
+          -0.03128969522460691,
+          0.0978994066255497,
+          -0.0174987261293382
+        ]
+      },
+      "19000": {
+        "domains.relative_share_shapes": [
+          0.12421994057288503,
+          0.025817566257488045,
+          -0.12661997571859893,
+          -0.1341499321166497,
+          -0.014527684517547636,
+          -0.057861135863830356,
+          -0.030203408255787417,
+          -0.17917531703017187,
+          0.1118798745302878
+        ],
+        "domains.size_preferences": [
+          2.635820674059931,
+          -1.2555785756411373,
+          -0.9605941882089143,
+          -0.43570050899755625,
+          -0.41993504907008444,
+          -0.2832974486230225,
+          -0.2526469618291523,
+          -0.21122602630736712,
+          -0.7937536118217404
+        ],
+        "domains.source_preferences": [
+          3.41900328302101,
+          -1.46964550559941,
+          -2.2473997979340976,
+          -2.5186485052901917,
+          -2.2414377385508875,
+          -2.252064928298435,
+          -2.2762936880893307,
+          -2.3254857798606214,
+          -2.2025446063067093
+        ],
+        "split_logits": [
+          -2.7402283688765867,
+          0.48346737083614677,
+          1.773001576568092
+        ],
+        "vocab_preferences": [
+          -1.4671269384858083,
+          0.9446505655502082
+        ],
+        "web.relative_share_shapes": [
+          -0.4021789105547616,
+          -0.12813753338592432,
+          -0.11024746995831307,
+          0.10993279748812937,
+          -0.07705433088353793,
+          -0.0495700390626472,
+          0.19707451354052455,
+          0.19522817266813627
+        ],
+        "web.size_preferences": [
+          1.7004828768640015,
+          -0.31386425967563014,
+          -0.6425444824504494,
+          -0.6449130799943712,
+          -0.5178795992535008,
+          -0.45281649639402366,
+          -0.23816343954145977,
+          -0.8297990967878517
+        ],
+        "web.source_preferences": [
+          -2.4973569614930433,
+          -2.2761010653232585,
+          -2.3065451857868493,
+          -0.6006495536921748,
+          -1.8943697070111791,
+          -1.783237402867895,
+          1.6624107645497217,
+          -0.1274561740913235
+        ],
+        "wikipedia.relative_share_shapes": [
+          -0.24794365956457,
+          -0.06287881025249217,
+          0.11230215284078811,
+          0.10829371053013105,
+          0.14404800456193986,
+          0.06815257740274315,
+          0.05001539471699891,
+          -0.0290708169752147
+        ],
+        "wikipedia.size_preferences": [
+          -0.013153500152937496,
+          -0.00559282796914875,
+          0.011706068687049414,
+          -0.058825571775839205,
+          -0.030665355160316987,
+          0.037666770079828,
+          -0.07387666946137766,
+          0.01389854764542957
+        ],
+        "wikipedia.source_preferences": [
+          -0.02485241845483371,
+          0.06696268768253807,
+          -0.01774306458589388,
+          -0.040726874821097804,
+          0.04788271297091261,
+          -0.03233700708831325,
+          0.09691340861435288,
+          -0.018435662564727638
+        ]
+      }
+    },
+    "unfinished_save": {
+      "domains.relative_share_shapes": [
+        0.12378747739925772,
+        0.02571301795248581,
+        -0.12681854993879055,
+        -0.13446431315347437,
+        -0.014737695374371654,
+        -0.05769892350355287,
+        -0.030149473867981745,
+        -0.17915766122332805,
+        0.11172122277118862
+      ],
+      "domains.size_preferences": [
+        2.6423494400100727,
+        -1.2628658594581812,
+        -0.9603664789251601,
+        -0.43553527691283195,
+        -0.4193124899593965,
+        -0.28324972215220934,
+        -0.25261276738086597,
+        -0.21120353665211508,
+        -0.7937506039739899
+      ],
+      "domains.source_preferences": [
+        3.4321408309196504,
+        -1.4776315622352054,
+        -2.246918391927006,
+        -2.5182741075412176,
+        -2.240932923659262,
+        -2.2515913011758175,
+        -2.2928105015914864,
+        -2.3428702811923037,
+        -2.201775827589634
+      ],
+      "split_logits": [
+        -2.752364019450059,
+        0.47450522591777805,
+        1.7857056187300742
+      ],
+      "vocab_preferences": [
+        -1.5269658602637846,
+        0.9724819453703397
+      ],
+      "web.relative_share_shapes": [
+        -0.40450914588926506,
+        -0.12931216500276563,
+        -0.1112701155361108,
+        0.11252841878456757,
+        -0.07733868224801489,
+        -0.04924749937537758,
+        0.20165392925401762,
+        0.1915418975385866
+      ],
+      "web.size_preferences": [
+        1.7279894258631785,
+        -0.3345785189897558,
+        -0.655468438086596,
+        -0.6444165530168456,
+        -0.5395239283636395,
+        -0.4526552909357201,
+        -0.23805486898496558,
+        -0.8297134556189099
+      ],
+      "web.source_preferences": [
+        -2.5199528584999964,
+        -2.317197945641732,
+        -2.3296277569231503,
+        -0.6036825996119598,
+        -1.910389472645119,
+        -1.8054915601834645,
+        1.6843514995768287,
+        -0.11959723217293335
+      ],
+      "wikipedia.relative_share_shapes": [
+        -0.24815383110125666,
+        -0.0627314909626086,
+        0.11270524052033969,
+        0.10792899429550389,
+        0.14439748458779406,
+        0.06753174464811192,
+        0.04986224886442675,
+        -0.028916420118646584
+      ],
+      "wikipedia.size_preferences": [
+        -0.013024799848898346,
+        -0.005452112486138054,
+        0.011805978457700348,
+        -0.05844129865365052,
+        -0.030432205685842182,
+        0.03795340091248327,
+        -0.07369891102151034,
+        0.013323977168486724
+      ],
+      "wikipedia.source_preferences": [
+        -0.025238863246898356,
+        0.0666878947366606,
+        -0.017985979700896517,
+        -0.04126487454740538,
+        0.04753202055676496,
+        -0.03266212686637027,
+        0.09659780279930207,
+        -0.018737379566242236
+      ]
+    }
+  },
+  "prefix": {
+    "identical_leading_rows": 18001,
+    "last_identical_update": 18000,
+    "note": "the start row and updates 1 to the restart are the same bytes in both logs",
+    "resumed_from_update": 18000
+  },
+  "rejected": [],
+  "status": {
+    "best_gap_bpb": 0.14283348567883603,
+    "best_step": 5335,
+    "logged": "2026-11-28T22:01:22",
+    "stage": "train",
+    "step": 19187
+  },
+  "tail": {
+    "first_update": 18001,
+    "last_update": 19187,
+    "updates": 1187
+  },
+  "train_checks": {
+    "advantage": {
+      "final_baseline": 0.06637423004917843,
+      "max_abs_difference": 0.0
+    },
+    "bpb_equals_nats_over_scored_bytes": true,
+    "first": 1,
+    "last": 19187,
+    "maximum_positions": 128,
+    "rejected_draws": 86,
+    "updates": 19187,
+    "valid_examples": 128
+  }
+}
