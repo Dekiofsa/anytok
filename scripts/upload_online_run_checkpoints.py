@@ -9,6 +9,37 @@ is complete and never changes. One is uploaded once a later resume can no longer
   * a full restart checkpoint: as soon as it exists;
   * a weights-only checkpoint: once a full restart at a later step has been uploaded and verified.
 
+A folder without a usable manifest.json (one that is still being written, for example) is skipped
+on that pass and keeps the script from finishing.
+
+Runs whose saves change after they are written (--full-multiple N). In some runs only the full
+restarts at multiples of N stay full. Every other full restart is temporary: the run's wrapper
+later strips it to its weights (it rewrites manifest.json to weights only first, then deletes
+optimizer.pt and state.pt), or the trainer deletes it (a save between grid steps, written when a
+job is stopped on time). So with --full-multiple N, a full restart at a step that is not a
+multiple of N is never uploaded while it is full. It does not count as the later full restart
+that lets a weights-only folder go up, and the script does not finish while it is there. Once it
+has become weights only it is uploaded like any other weights-only folder; once it is gone it is
+forgotten. A weights-only folder that still holds optimizer.pt or state.pt was caught between
+those two writes: it waits for the next pass instead of being refused. With the option, --total
+must be a multiple of N, since the last save stays a full restart. Without it, every full restart
+counts as final and such a folder is refused, as before.
+
+With --full-multiple, if the run's last job stops between its final save and the wrapper's work on
+it (the manifest of the save at --total, or the stripping of the saves before it), no later job
+finishes that work, so the script waits for ever. It never writes into the run folder, so it cannot
+fix this itself. Instead, after three such passes, it logs "waiting for the last manifest" or
+"waiting for compaction" once, with the folders and the steps to do by hand (with no job running).
+Once they are done, the running script uploads those folders and ends by itself.
+
+Folders below --first-step N are left out entirely (for example a starting checkpoint that was
+published elsewhere): they are not uploaded, they do not let a weights-only folder go up, and they
+do not keep the script from finishing. Each one is logged once.
+
+Commit titles name the student step, which is --step-offset plus the folder's step (default
+20000: the online run counts its updates from Uniform's update 20,000). Use --step-offset 0 when
+the folder numbers already count from the start of training.
+
 Before a folder is uploaded, every file is read once: it is searched for private strings and its
 SHA-256 is compared with the folder's manifest.json. After the upload, the Hub's copy is compared
 with the manifest again (size and SHA-256 for files the Hub stores with LFS, size and git blob id
@@ -20,6 +51,17 @@ milestones.json, status.json and events.jsonl are read once into memory. Those e
 searched for private strings, uploaded in one commit, and compared with the Hub's copy. If a new
 job started while they were being read, they are skipped until the next stop.
 
+With --no-records the script never reads or uploads any record file, status.json included. The
+run then counts as complete when the step folder at --total exists as a full restart.
+
+Options record. A restart that leaves out one of these options would publish the wrong folders, or
+name them wrongly, for good. So the first start that sets --full-multiple, --first-step,
+--no-records or --step-offset away from its default writes options.json in the receipts folder:
+the repository, the prefix, --total and those four. Every later start with that receipts folder
+is refused before anything is uploaded if any of them differs (also a start without these
+options). A dry run checks the record but never writes it. Delete options.json only to change the
+options on purpose. Without these options and without a record, nothing new is written, as before.
+
 Trouble with one item never stops the others. An item that must not be published (a private
 string, a file that differs from its manifest, an upload that still differs after three tries)
 gets a refusal marker in the receipts folder and is skipped from then on; delete the marker to
@@ -29,14 +71,19 @@ The access token is read by huggingface_hub from its own token file. This script
 prints or logs it. It never deletes anything on the Hub, and it never touches jobs.
 
   python upload_online_run_checkpoints.py --run RUN --repo USER/REPO --prefix online-regret-20k \
-      --receipts DIR --log FILE [--once] [--dry-run] [--interval 300]
+      --receipts DIR --log FILE [--once] [--dry-run] [--interval 300] [--total 20000] \
+      [--full-multiple N] [--first-step N] [--no-records] [--step-offset 20000]
 
 The script ends only when the run is complete and a fresh look at the run folder shows every
-step folder either verified on the Hub or marked as refused.
+step folder (except those left out by --first-step) either verified on the Hub, marked as refused
+or blocked by a refused later full restart, and, unless --no-records, the final record files
+verified, refused or blocked.
 
 Exit codes: 0 the run is complete and everything is uploaded (or --once / --dry-run finished
 with nothing refused); 2 a stop file (<receipts>/STOP) was found; 3 finished, but at least one
-item was refused or blocked; 4 --once or --dry-run ended on a pass that raised an error.
+item was refused or blocked; 4 --once or --dry-run ended on a pass that raised an error. A start
+that is refused (the receipts or the log inside the run folder, no private strings, options that do
+not fit together or that differ from options.json) exits with 1 before anything is uploaded.
 """
 import argparse
 import getpass
@@ -52,6 +99,18 @@ from pathlib import Path
 STEP = re.compile(r'^step-(\d{6})$')
 RECORDS = ('run-config.json', 'milestones.json', 'status.json', 'events.jsonl')
 FULL, WEIGHTS = 'full_restart_checkpoint', 'weights_only_checkpoint'
+COMPACTED = ('optimizer.pt', 'state.pt')    # what the wrapper deletes when it strips a full restart to its weights
+OPTIONS = 'options.json'                    # in the receipts folder: the options of the first start, see the docstring
+# The options that decide what goes up and under which name, with their defaults (repo, prefix and total have none).
+CHOSEN_DEFAULTS = dict(full_multiple=0, first_step=0, no_records=False, step_offset=20000)
+# Logged when the run's last job stopped before the wrapper finished its work on the final saves (--full-multiple).
+BY_HAND = ('if no job is running, do by hand, holding run/.run.lock, what the run\'s wrapper would have done: give a save '
+           'at --total that holds exactly the files of a full restart its manifest.json; for a save whose manifest still '
+           'says full restart, check its weight files against the manifest, rewrite manifest.json atomically to list only '
+           'them as weights only, then delete optimizer.pt and state.pt; for one whose manifest already says weights only, '
+           'just delete optimizer.pt and state.pt. For the Uniform continuation, "with RunLock(run): '
+           'preflight(run, CODE_SHA256[TRAINER]); compact_grid_checkpoints(run)" from hyak/uniform-40k/resume_uniform_40k.py '
+           'does all of this. Do not restart the uploader: its next pass uploads these saves and it ends by itself')
 CHUNK = 8 << 20
 SMALL = 100 << 20          # files up to this size may be stored without LFS; their git blob id is computed when needed
 TRIES = 3
@@ -170,6 +229,15 @@ def remote_problem(api, repo, expected):
     return None
 
 
+def differences(recorded, given):
+    """The options that differ from the record, as the operator types them: '--full-multiple 2000 then, 0 now'."""
+    if not isinstance(recorded, dict):
+        return 'the record cannot be read'
+    names = sorted(set(recorded) | set(given))
+    return ', '.join('--%s %s then, %s now' % (name.replace('_', '-'), json.dumps(recorded.get(name)), json.dumps(given.get(name)))
+                     for name in names if recorded.get(name) != given.get(name))
+
+
 def commit_operation(path_in_repo, data):
     from huggingface_hub import CommitOperationAdd
     return CommitOperationAdd(path_in_repo=path_in_repo, path_or_fileobj=data)
@@ -185,12 +253,42 @@ class Uploader:
         self.needles = [n.encode() for n in args.private if n]
         if not self.needles:                                        # never publish without the search
             raise SystemExit('The list of private strings is empty')
+        # Read with defaults, so that callers with their own argument list (publish_online_run_tail.py) keep working.
+        self.full_multiple = getattr(args, 'full_multiple', 0) or 0
+        self.first_step = getattr(args, 'first_step', 0) or 0
+        self.with_records = not getattr(args, 'no_records', False)
+        self.step_offset = getattr(args, 'step_offset', 20000)
+        if self.full_multiple < 0:
+            raise SystemExit('--full-multiple must be 0 (off) or a positive number of updates')
+        if self.full_multiple and args.total % self.full_multiple:
+            raise SystemExit('--total must be a multiple of --full-multiple: the last save stays a full restart')
+        # A restart by hand that leaves out one of these would publish folders that are not final, or under the wrong
+        # name, and nothing on the Hub can be removed. So they must match the record of the first start, if there is one.
+        chosen = dict(full_multiple=self.full_multiple, first_step=self.first_step, no_records=not self.with_records,
+                      step_offset=self.step_offset)
+        self.options = dict(repo=args.repo, prefix=args.prefix, total=getattr(args, 'total', None), **chosen)
+        record = receipts / OPTIONS
+        if record.is_file():
+            try:
+                recorded = json.loads(record.read_text())
+            except ValueError:
+                recorded = None
+            if recorded != self.options:
+                raise SystemExit('Refusing to start: the options differ from those of the first start, recorded in %s in the '
+                                 'receipts folder (%s). Start with the recorded options; delete that file only to change '
+                                 'them on purpose' % (OPTIONS, differences(recorded, self.options)))
         receipts.mkdir(parents=True, exist_ok=True)
+        if chosen != CHOSEN_DEFAULTS and not record.is_file() and not getattr(args, 'dry_run', False):
+            atomic_json(record, self.options)
         self.api, self.args, self.run, self.receipts = api, args, run, receipts
         self.tries = {}
         self.passes = 0
         self.warned_failed = False
         self.passes_without_complete = 0
+        self.noted = set()              # (event, step) pairs already logged by note_once
+        self.waiting = {}               # step: 'still full' or 'half stripped', for saves that wait on this pass for the wrapper
+        self.passes_waiting_for_compaction = 0
+        self.passes_without_last_manifest = 0
 
     # ---- bookkeeping -------------------------------------------------------------------------
     def log(self, event, **fields):
@@ -199,6 +297,12 @@ class Uploader:
         if self.args.log:
             with open(self.args.log, 'a') as stream:
                 stream.write(line + '\n')
+
+    def note_once(self, event, step, why):
+        """Log an event about a step folder the first time this process sees it, not on every pass."""
+        if (event, step) not in self.noted:
+            self.noted.add((event, step))
+            self.log(event, item='step-%06d' % step, why=why)
 
     def marker(self, item):
         return self.receipts / ('refused-%s.json' % item)
@@ -232,6 +336,30 @@ class Uploader:
         return 'pending'
 
     # ---- step folders ------------------------------------------------------------------------
+    def listing(self):
+        """step_folders(), without the folders below --first-step; each of those is logged once."""
+        folders, unusable = step_folders(self.run)
+        if not self.first_step:
+            return folders, unusable
+        why = 'its step is below --first-step %d: it is left out' % self.first_step
+        kept, kept_unusable = {}, []
+        for step, row in folders.items():
+            if step < self.first_step:
+                self.note_once('step folder left out', step, why)
+            else:
+                kept[step] = row
+        for name in unusable:
+            step = int(STEP.match(name.split(':')[0]).group(1))
+            if step < self.first_step:
+                self.note_once('step folder left out', step, why)
+            else:
+                kept_unusable.append(name)
+        return kept, kept_unusable
+
+    def stays_full(self, step):
+        """True when a full restart at this step keeps its restart state for good (always, without --full-multiple)."""
+        return not self.full_multiple or step % self.full_multiple == 0
+
     def manifest_files(self, target, manifest):
         return {'%s/%s' % (target, name): dict(bytes=record['bytes'], sha256=record['sha256'])
                 for name, record in sorted(manifest['files'].items())}
@@ -246,6 +374,15 @@ class Uploader:
             return 'refused'
         if self.tries.get(item, 0) >= TRIES:        # the marker was removed by hand: start counting again
             self.tries[item] = 0
+        if self.full_multiple and kind == WEIGHTS:
+            left = [name for name in COMPACTED if name not in manifest['files'] and (folder / name).exists()]
+            if left:
+                # The wrapper rewrites the manifest before it deletes these files, so this folder was caught in
+                # between. Its final state is near: look again on the next pass rather than refuse it for good.
+                self.waiting[step] = 'half stripped'
+                self.note_once('step folder waiting', step, 'its manifest says weights only but it still holds %s: '
+                               'it is being stripped to its weights' % ' and '.join(left))
+                return 'pending'
         problem = local_problem(folder, manifest)
         expected = {}
         if problem is None:
@@ -274,7 +411,8 @@ class Uploader:
             done = self.api.upload_folder(
                 repo_id=self.args.repo, repo_type='model', folder_path=str(folder), path_in_repo=target,
                 allow_patterns=sorted(set(manifest['files']) | {'manifest.json'}),
-                commit_message='Add %s (%s, student step %d)' % (target, 'full restart' if kind == FULL else 'weights only', 20000 + step))
+                commit_message='Add %s (%s, student step %d)' % (target, 'full restart' if kind == FULL else 'weights only',
+                                                                 self.step_offset + step))
             commit = getattr(done, 'oid', None)
             self.log('uploaded', item=item, kind=kind, seconds=round(time.time() - started, 1), commit=commit)
         problem = remote_problem(self.api, self.args.repo, expected)
@@ -369,19 +507,27 @@ class Uploader:
         """One pass. Returns (finished, problems).
 
         finished: the run is complete and a FRESH look at the run folder shows every step folder
-        verified, refused or blocked, and the final records settled. problems counts refused and
-        blocked items.
+        verified, refused or blocked, and the final records settled (or --no-records). Folders below
+        --first-step do not count. problems counts refused and blocked items.
         """
         self.passes += 1
         if not self.run.is_dir():
             return False, 0
-        folders, unusable = step_folders(self.run)
+        folders, unusable = self.listing()
         for name in unusable:
             self.log('step folder skipped', item=name.split(':')[0], why='its manifest cannot be used (%s)' % name)
         states = {}
-        full = sorted(step for step, (kind, _, _) in folders.items() if kind == FULL)
+        self.waiting = {}
+        # Only full restarts that stay full are uploaded as such, and only they let weights-only folders go up.
+        full = sorted(step for step, (kind, _, _) in folders.items() if kind == FULL and self.stays_full(step))
         for step in full:
             states[step] = self.guarded('step-%06d' % step, lambda step=step: self.upload_step(step, *folders[step]))
+        for step in sorted(step for step, (kind, _, _) in folders.items() if kind == FULL and not self.stays_full(step)):
+            # Still full for now: it will be stripped to its weights or deleted. Never published in this state.
+            self.waiting[step] = 'still full'
+            self.note_once('step folder held', step, 'a full restart at a step that is not a multiple of %d is never uploaded; '
+                           'it waits until it is weights only or gone' % self.full_multiple)
+            states[step] = 'pending'
         for step in sorted(step for step, (kind, _, _) in folders.items() if kind == WEIGHTS):
             later = [states[other] for other in full if other > step]
             if any(state in ('done', 'would') for state in later):
@@ -391,16 +537,17 @@ class Uploader:
                 states[step] = 'blocked'        # it waits for a full restart that was refused
             else:
                 states[step] = 'pending'
-        records = self.guarded('records', self.upload_records)
+        records = self.guarded('records', self.upload_records) if self.with_records else 'off'
         # Decide from a fresh look, so a checkpoint that appeared during a long upload is not missed.
-        fresh, fresh_unusable = step_folders(self.run)
-        try:
-            status = json.loads((self.run / 'status.json').read_text())
-        except (OSError, ValueError):
-            status = {}
+        fresh, fresh_unusable = self.listing()
         last = fresh.get(self.args.total)
-        complete = ((status.get('stage') == 'complete' and status.get('step') == self.args.total)
-                    or (last is not None and last[0] == FULL))
+        complete = last is not None and last[0] == FULL
+        if self.with_records:
+            try:
+                status = json.loads((self.run / 'status.json').read_text())
+            except (OSError, ValueError):
+                status = {}
+            complete = (status.get('stage') == 'complete' and status.get('step') == self.args.total) or complete
         settled = ('done', 'refused', 'blocked')
         steps_settled = not fresh_unusable and all(states.get(step) in settled for step in fresh)
         counts = {state: sum(1 for value in states.values() if value == state) for state in ('done', 'would', 'pending', 'refused', 'blocked')}
@@ -411,10 +558,31 @@ class Uploader:
             if self.passes_without_complete == 3:
                 self.log('waiting for the complete status', why='the last checkpoint exists and is settled, but status.json does not say '
                          'complete; if no job is running, the final record files need a manual look')
+        unsettled = sorted(step for step in fresh if states.get(step) not in settled)
+        if complete and unsettled and not fresh_unusable and all(step in self.waiting for step in unsettled):
+            # Only saves that still hold their restart state keep the script from ending. The wrapper strips
+            # the previous save right after the last one, so this lasting several passes means it never will.
+            self.passes_waiting_for_compaction += 1
+            if self.passes_waiting_for_compaction == 3:
+                self.log('waiting for compaction', items=['step-%06d' % step for step in unsettled],
+                         still_full=['step-%06d' % step for step in unsettled if self.waiting[step] == 'still full'],
+                         half_stripped=['step-%06d' % step for step in unsettled if self.waiting[step] == 'half stripped'],
+                         why='the run is complete, but these saves still hold their restart state (optimizer.pt, state.pt), '
+                             'and no job will strip them now: the last one probably stopped between its final save and '
+                             'the compaction', remedy=BY_HAND)
+        last_name = 'step-%06d' % self.args.total
+        if self.full_multiple and any(name.split(':')[0] == last_name for name in fresh_unusable):
+            # The wrapper writes the manifest of a save right after the trainer renames it into place, so this
+            # lasting several passes means the last job stopped in between, and the next one will not finish it.
+            self.passes_without_last_manifest += 1
+            if self.passes_without_last_manifest == 3:
+                self.log('waiting for the last manifest', item=last_name,
+                         why='the save at --total exists but its manifest.json cannot be used, so the run does not count '
+                             'as complete: the last job probably stopped between that save and its manifest', remedy=BY_HAND)
         if self.passes % HEARTBEAT_PASSES == 1:
             self.log('heartbeat', steps_done=counts['done'], steps_waiting=counts['pending'], refused=counts['refused'],
                      blocked=counts['blocked'], unusable=len(fresh_unusable), records=records, complete=complete)
-        return complete and steps_settled and records in settled, problems
+        return complete and steps_settled and (records in settled or not self.with_records), problems
 
     def loop(self):
         while True:
@@ -443,6 +611,16 @@ def parse_args(argv=None):
     parser.add_argument('--interval', type=float, default=300)
     parser.add_argument('--total', type=int, default=20000, help='the last update of the run')
     parser.add_argument('--settle', type=float, default=120, help='seconds the record files must be unchanged before they are uploaded')
+    parser.add_argument('--full-multiple', type=int, default=0, metavar='N',
+                        help='only full restarts at multiples of N stay full; never upload any other one while it is full '
+                             '(default 0: every full restart is final)')
+    parser.add_argument('--first-step', type=int, default=0, metavar='N',
+                        help='leave out step folders below N: not uploaded, not waited for (default 0)')
+    parser.add_argument('--no-records', action='store_true',
+                        help='never read or upload the record files; the run is complete once the step folder at --total '
+                             'is a full restart')
+    parser.add_argument('--step-offset', type=int, default=20000, metavar='N',
+                        help='the commit title gives the student step as N plus the folder step (default 20000)')
     parser.add_argument('--once', action='store_true', help='one pass, then exit')
     parser.add_argument('--dry-run', action='store_true', help='say what would be uploaded; upload nothing')
     parser.add_argument('--private', action='append', default=[],

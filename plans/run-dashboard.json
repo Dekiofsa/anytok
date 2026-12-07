@@ -234,6 +234,27 @@
       "description": "Complete: 20,000 of 20,000 updates in five jobs; the last ended on 2026-11-30 at 22:00 PST with status complete. Job 536061 was killed at its 24-hour limit (Slurm state TIMEOUT) on 2026-11-28 at 22:01 PST without reacting to its stop signal; its last logged update is 19,187. On 2026-11-30 the run was resumed from its full restart at update 18,000 (so updates 18,001 to 19,187 were trained twice) and finished in four debug-queue jobs with a one-hour limit each: 545539 (to 18,500), 545655 (to 19,000) and 545788 (to 19,500), each told to stop there with --stop-after, then 545935 (to 20,000, the end of the run); all four ended COMPLETED 0:0. Job logs on the cluster at logs/regret-train-<job>.log under the run's work folder. Published to Hugging Face (Dekiofsa/RLtokenizers, online-regret-20k/): all 40 step folders (weights every 500 updates, full restarts every 2,000 and at 18,500, 19,000, 19,500 and 20,000) and the run records; the first pass's saves at 18,500 and 19,000 and its records are under first-pass-tail/. The unfinished save of update 19,187 is not published. Planned as 20,000 updates from Uniform 20k (LM, hypernetwork, AdamW) on one Tillicum H200; a direct REINFORCE policy proposes tokenizer settings and a new Unigram tokenizer is generated every update. The policy reward is the paired transfer gap (training-pass BPB minus canonical BPB on the same batch), a change from the raw-BPB reward of commit 384350b. Report: reports/online-tokenizer-regret-20k/."
     },
     {
+      "id": "uniform-pool-40k-continuation",
+      "name": "Uniform pool sampling · continue 20k → 40k (complete)",
+      "adapter": "progress_json",
+      "platform": "Tillicum · H200",
+      "status": "modal_results/uniform_40k_continuation/status.json",
+      "completed_field": "step",
+      "completion_stage": "complete",
+      "total": 40000,
+      "unit": "updates",
+      "profiles": [
+        "stf"
+      ],
+      "app_names": [],
+      "logs": [
+        "modal_results/uniform_40k_continuation/observer.log",
+        "modal_results/uniform_40k_continuation/events.jsonl"
+      ],
+      "category": "Training",
+      "description": "Complete: updates 20,001 to 40,000 in two jobs; the second ended on 2026-12-07 at 05:51 PST with status complete. Continues the Uniform pool run from its published full restart at update 20,000 on one Tillicum H200, as the comparison at equal updates for the online tokenizer run. It is a resume, not a restart: the same trainer file and settings, with the optimizer, the text position and the random streams carried on; saves every 500 updates, full restarts every 2,000. Two forced differences from the first 20,000 updates: the GPU type (H200 instead of B300, so the numbers are not bit-identical; on this GPU the step-20,000 checkpoint scores within 0.0008 BPB of the source run's log) and the upstream memory execution (pool_training_memory, 16,384-row chunks), which the 140 GiB card needs for the largest vocabularies and which leaves the evaluation unchanged: on the H200, step 20,000 scored identically with and without it (jobs 572061 and 572068). Job 572725 (24-hour limit, normal queue) started on 2026-12-06 at 02:52 PST and stopped itself on its timer at update 37,670 with a full restart; job 572878 (6-hour limit, queued behind it) resumed there and finished the run; both ended COMPLETED 0:0, and each update was trained once. A stop-and-resume test on a scratch copy of the run folder (job 572737, 02:50 to 03:17 PST on 2026-12-06) ran alongside the start of the first training job. Job logs on the cluster at logs/seg-<job>.out under the run's work folder. Published to Hugging Face (Dekiofsa/RLtokenizers, uniform-40k/): the 40 step folders from 20,500 to 40,000 (weights every 500 updates, full restarts every 2,000), the run records under metadata/ and the job logs and scripts as run under records/. Step 20,000 itself is not copied: it stays in the source repository. Run guide: hyak/uniform-40k/README.md."
+    },
+    {
       "id": "rl-ood-20k",
       "name": "RL vs uniform · held-out tokenizer weaknesses",
       "adapter": "progress_json",

@@ -1,5 +1,9 @@
+import builtins
 import hashlib
+import importlib.util
 import json
+import os
+import shutil
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -40,8 +44,10 @@ class FakeHub:
     def __init__(self, lfs_suffixes=('.pt',), corrupt=None):
         self.files, self.calls, self.lfs_suffixes, self.corrupt = {}, [], lfs_suffixes, corrupt
         self.fail_next, self.during_upload = 0, None
+        self.uploaded = []          # every (path, bytes) ever uploaded, in order, also those uploaded again later
 
     def store(self, name, data):
+        self.uploaded.append((name, data))
         self.files[name] = data + b'!' if self.corrupt and name.endswith(self.corrupt) else data
 
     def begin(self, kind, where, message):
@@ -477,3 +483,460 @@ def test_a_run_that_died_just_before_complete_is_flagged_once(tmp_path):
     for _ in range(5):
         assert up.once() == (False, 0)
     assert events(tmp_path).count('waiting for the complete status') == 1 and (receipts / 'step-020000.json').exists()
+
+
+# ---- the Uniform continuation: saves that change after they are written --------------------------
+
+WEIGHT_FILES = ('hypernet/config.json', 'hypernet/model.safetensors', 'lm.pt')
+FULL_FILES = WEIGHT_FILES + ('optimizer.pt', 'state.pt')
+RECORD_NAMES = {'status.json', 'events.jsonl', 'run_config.json', 'run-config.json', 'milestones.json'}
+# Tonight's options: --total 40000 --full-multiple 2000 --first-step 20500 --no-records --step-offset 0
+UNIFORM = dict(prefix='uniform-40k', total=40000, full_multiple=2000, first_step=20500, no_records=True, step_offset=0)
+
+
+def write_atomically(path, text):
+    temporary = path.parent / ('.%s.1.1.tmp' % path.name)
+    temporary.write_text(text)
+    os.replace(str(temporary), str(path))
+
+
+class UniformRun:
+    """The run folder as the trainer and hyak/uniform-40k/resume_uniform_40k.py change it, one write at a time.
+
+    saves() yields after every single change, so a test can run a pass of the uploader at each moment.
+    For each save: the trainer deletes the full restarts off the 500 grid (they are not protected),
+    renames the new save into place, the wrapper writes its manifest, then strips every save on the
+    500 grid above 20,000 that is not a multiple of 2,000, unless it is the newest full restart on the
+    grid or the newest save: manifest first, then optimizer.pt, then state.pt.
+    """
+
+    def __init__(self, run):
+        self.run = run
+
+    def folder(self, step):
+        return self.run / ('step-%06d' % step)
+
+    def steps(self):
+        return sorted(int(path.name[len('step-'):]) for path in self.run.glob('step-*'))
+
+    def full(self):
+        return [step for step in self.steps() if (self.folder(step) / 'state.pt').is_file()]
+
+    def write_save(self, step):
+        folder = self.folder(step)
+        (folder / 'hypernet').mkdir(parents=True)
+        for name in FULL_FILES:
+            (folder / name).write_bytes(('%s of update %d' % (name, step)).encode())
+
+    def write_manifest(self, step):
+        folder = self.folder(step)
+        files = {name: dict(bytes=(folder / name).stat().st_size, sha256=hashlib.sha256((folder / name).read_bytes()).hexdigest())
+                 for name in FULL_FILES}
+        write_atomically(folder / 'manifest.json', json.dumps(dict(step=step, kind=uploader.FULL, files=files,
+                                                                   trainer_sha256='c6406d26' * 8), indent=2) + '\n')
+
+    def upstream_start(self):
+        """step-020000 as the source run published it: a full restart with its manifest."""
+        self.write_save(20000)
+        self.write_manifest(20000)
+
+    def saves(self, steps):
+        for step in steps:
+            for stale in [other for other in self.full() if other % 500]:
+                shutil.rmtree(str(self.folder(stale)))
+                yield 'the trainer deleted step-%06d' % stale
+            self.write_save(step)
+            yield 'step-%06d renamed into place' % step
+            self.write_manifest(step)
+            yield 'step-%06d has its manifest' % step
+            newest_grid, newest = [other for other in self.full() if other % 500 == 0][-1], self.steps()[-1]
+            for other in self.steps():
+                if other <= 20000 or other % 500 or other % 2000 == 0 or other in (newest_grid, newest):
+                    continue
+                path = self.folder(other) / 'manifest.json'
+                manifest = json.loads(path.read_text())
+                if manifest['kind'] == uploader.WEIGHTS:
+                    continue
+                manifest.update(kind=uploader.WEIGHTS, files={name: manifest['files'][name] for name in WEIGHT_FILES})
+                write_atomically(path, json.dumps(manifest, indent=2) + '\n')
+                yield 'step-%06d says weights only' % other
+                (self.folder(other) / 'optimizer.pt').unlink()
+                yield 'step-%06d lost optimizer.pt' % other
+                (self.folder(other) / 'state.pt').unlink()
+                yield 'step-%06d lost state.pt' % other
+
+    def build(self, steps):
+        for _ in self.saves(steps):
+            pass
+
+    def until(self, moments, wanted):
+        for moment in moments:
+            if moment == wanted:
+                return
+        raise AssertionError('no moment %r' % wanted)
+
+
+def uniform(tmp_path, hub, **overrides):
+    run, receipts, up = make(tmp_path, hub, **dict(UNIFORM, **overrides))
+    return run, receipts, up, UniformRun(run)
+
+
+def uploaded_steps(hub):
+    return [int(where.rsplit('step-', 1)[1]) for where in folder_uploads(hub)]
+
+
+def logged(tmp_path, event):
+    rows = [json.loads(line) for line in (tmp_path / 'upload.log').read_text().splitlines()]
+    return [row for row in rows if row['event'] == event]
+
+
+def run_to_the_end(up, monkeypatch):
+    """The loop as on the cluster; a pass that does not finish fails the test instead of sleeping."""
+    monkeypatch.setattr(uploader.time, 'sleep', lambda seconds: pytest.fail('the uploader did not finish'))
+    return up.loop()
+
+
+def test_a_full_restart_that_is_not_a_multiple_is_held_until_it_is_weights_only(tmp_path, monkeypatch):
+    hub = FakeHub()
+    run, receipts, up, u = uniform(tmp_path, hub)
+    u.build([38000, 38500])                                         # 38,500 is the newest grid save: still full
+    assert up.once() == (False, 0) and uploaded_steps(hub) == [38000]
+    u.build([39000, 39500])                                         # 38,500 and 39,000 stripped, 39,500 full
+    assert up.once() == (False, 0) and uploaded_steps(hub) == [38000]          # no later multiple of 2,000 yet
+    moments = u.saves([40000])
+    u.until(moments, 'step-040000 has its manifest')                # the run is complete, 39,500 still full
+    for _ in range(2):
+        assert up.once() == (False, 0)                              # held back: not finished
+    assert uploaded_steps(hub) == [38000, 40000, 38500, 39000]
+    assert not any('/step-039500/' in name for name, _ in hub.uploaded)
+    # 39,000 was full only between two passes, so no pass saw it full
+    assert [row['item'] for row in logged(tmp_path, 'step folder held')] == ['step-038500', 'step-039500']
+    for _ in moments:                                               # 39,500 stripped to its weights
+        pass
+    assert up.once() == (True, 0) and uploaded_steps(hub) == [38000, 40000, 38500, 39000, 39500]
+    assert sorted(name for name, _ in hub.uploaded if '/step-039500/' in name) == \
+        ['uniform-40k/step-039500/%s' % name for name in sorted(WEIGHT_FILES + ('manifest.json',))]
+    assert json.loads(hub.files['uniform-40k/step-039500/manifest.json'])['kind'] == uploader.WEIGHTS
+    assert run_to_the_end(uploader.Uploader(hub, up.args), monkeypatch) == 0
+
+
+def test_an_off_grid_full_restart_is_never_uploaded_and_its_deletion_lets_the_script_finish(tmp_path, monkeypatch):
+    hub = FakeHub()
+    run, receipts, up, u = uniform(tmp_path, hub, total=38000)
+    u.build(range(36000, 38001, 500))
+    u.write_save(37470)                                             # a stop's save that the trainer has not deleted
+    u.write_manifest(37470)
+    for _ in range(3):
+        assert up.once() == (False, 0)
+    assert uploaded_steps(hub) == [36000, 38000, 36500, 37000, 37500]
+    assert not any('step-037470' in name for name, _ in hub.uploaded) and not list(receipts.glob('*037470*'))
+    shutil.rmtree(str(u.folder(37470)))
+    assert up.once() == (True, 0)
+    assert run_to_the_end(uploader.Uploader(hub, up.args), monkeypatch) == 0
+    assert not any('step-037470' in name for name, _ in hub.uploaded)
+
+
+def test_a_later_full_restart_that_is_not_a_multiple_does_not_release_weights_only_folders(tmp_path):
+    hub = FakeHub()
+    run, receipts, up, u = uniform(tmp_path, hub)
+    u.build([36500, 37000, 37470])                                  # 36,500 weights only; 37,000 and 37,470 full
+    assert [u.folder(step).joinpath('state.pt').exists() for step in (36500, 37000, 37470)] == [False, True, True]
+    for _ in range(2):
+        assert up.once() == (False, 0)                              # pending, not blocked
+    assert hub.calls == []
+    u.build([37500, 38000])                                         # 37,470 deleted, 37,000 and 37,500 stripped
+    assert up.once() == (False, 0) and uploaded_steps(hub) == [38000, 36500, 37000, 37500]
+
+
+def test_folders_below_the_first_step_are_left_out_and_logged_once(tmp_path, monkeypatch):
+    hub = FakeHub()
+    run, receipts, up, u = uniform(tmp_path, hub, total=22000)
+    u.upstream_start()
+    (run / 'step-019500').mkdir()                                   # below the first step and without a manifest
+    u.build([20500, 21000])                                         # 20,500 weights only, 21,000 full
+    assert up.once() == (False, 0) and hub.calls == []              # step-020000 is a full restart but releases nothing
+    u.build([21500, 22000])
+    assert up.once() == (True, 0)                                   # step-020000 holds nothing back
+    assert uploaded_steps(hub) == [22000, 20500, 21000, 21500]
+    assert up.once() == (True, 0) and run_to_the_end(up, monkeypatch) == 0
+    assert sorted(row['item'] for row in logged(tmp_path, 'step folder left out')) == ['step-019500', 'step-020000']
+    assert not logged(tmp_path, 'step folder skipped')
+    assert not any('step-020000' in name or 'step-019500' in name for name, _ in hub.uploaded)
+
+
+def test_no_records_finishes_without_reading_or_uploading_any_record_file(tmp_path, monkeypatch):
+    hub = FakeHub()
+    run, receipts, up, u = uniform(tmp_path, hub, total=22000)
+    u.upstream_start()
+    u.build(range(20500, 22001, 500))
+    secret = '{"stage": "train", "step": 21999, "note": "/home/secretname/run"}\n'          # not complete, and private
+    for name in RECORD_NAMES:
+        (run / name).write_text(secret)
+    opened, real_open, real_path_open = [], builtins.open, Path.open
+
+    def plain_open(file, *args, **kwargs):
+        opened.append(Path(file).name if isinstance(file, (str, os.PathLike)) else file)
+        return real_open(file, *args, **kwargs)
+
+    def path_open(self, *args, **kwargs):
+        opened.append(self.name)
+        return real_path_open(self, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, 'open', plain_open)
+    monkeypatch.setattr(Path, 'open', path_open)
+    assert run_to_the_end(up, monkeypatch) == 0
+    for _ in range(4):
+        assert up.once() == (True, 0)
+    assert 'lm.pt' in opened and not RECORD_NAMES & set(opened)      # the step files were read, the records never
+    assert uploaded_steps(hub) == [22000, 20500, 21000, 21500] and not any(call[0] == 'commit' for call in hub.calls)
+    assert not any(name.rsplit('/', 1)[1] in RECORD_NAMES for name, _ in hub.uploaded)
+    assert b'secretname' not in b''.join(data for _, data in hub.uploaded)
+    assert not list(receipts.glob('refused-*')) and not list(receipts.glob('records-*'))
+    assert 'waiting for the complete status' not in events(tmp_path)
+    assert all(row['records'] == 'off' for row in logged(tmp_path, 'heartbeat'))
+
+
+def test_the_commit_title_counts_from_the_step_offset(tmp_path):
+    for offset, student in ((None, 56000), (0, 36000)):
+        place = tmp_path / str(offset)
+        place.mkdir()
+        hub = FakeHub()
+        run, receipts, up = make(place, hub, prefix='uniform-40k', **({} if offset is None else dict(step_offset=offset)))
+        write_step(run, 36000, full=True)
+        up.once()
+        assert hub.calls[0][2] == 'Add uniform-40k/step-036000 (full restart, student step %d)' % student
+    base = ['--run', 'r', '--repo', 'a/b', '--prefix', 'p', '--receipts', 'x']
+    assert uploader.parse_args(base).step_offset == 20000 and uploader.parse_args(base + ['--step-offset', '0']).step_offset == 0
+
+
+def test_a_folder_caught_between_its_weights_only_manifest_and_the_deletions(tmp_path, monkeypatch):
+    hub = FakeHub()
+    run, receipts, up, u = uniform(tmp_path, hub)
+    moments = u.saves([39500, 40000])
+    u.until(moments, 'step-039500 says weights only')               # 40,000 has its manifest; 39,500 keeps both files
+    assert up.once() == (False, 0) and uploaded_steps(hub) == [40000]
+    next(moments)                                                   # optimizer.pt deleted, state.pt still there
+    assert up.once() == (False, 0) and uploaded_steps(hub) == [40000]
+    assert not list(receipts.glob('refused-*'))
+    assert [row['item'] for row in logged(tmp_path, 'step folder waiting')] == ['step-039500']       # logged once
+    next(moments)
+    assert up.once() == (True, 0) and uploaded_steps(hub) == [40000, 39500]
+    assert run_to_the_end(uploader.Uploader(hub, up.args), monkeypatch) == 0
+
+
+def test_without_full_multiple_a_folder_caught_in_that_instant_is_refused_as_before(tmp_path):
+    hub = FakeHub()
+    run, receipts, up = make(tmp_path, hub, total=40000)
+    u = UniformRun(run)
+    u.until(u.saves([39500, 40000]), 'step-039500 says weights only')
+    assert up.once() == (False, 1)
+    assert uploaded_steps(hub) == [40000] and (receipts / 'refused-step-039500.json').exists()
+    assert 'differ from its manifest' in json.loads((receipts / 'refused-step-039500.json').read_text())['why']
+
+
+def test_a_save_that_is_never_stripped_is_reported_once(tmp_path):
+    hub = FakeHub()
+    run, receipts, up, u = uniform(tmp_path, hub)
+    moments = u.saves([39500, 40000])
+    u.until(moments, 'step-040000 has its manifest')                # say the job died before the compaction
+    for _ in range(5):
+        assert up.once() == (False, 0)
+    assert [row['items'] for row in logged(tmp_path, 'waiting for compaction')] == [['step-039500']]
+    for _ in moments:
+        pass
+    assert up.once() == (True, 0)
+
+
+def test_the_new_options_are_checked_before_anything_is_created(tmp_path):
+    run = tmp_path / 'run'
+    run.mkdir()
+    command = ['--run', str(run), '--repo', 'someone/repo', '--prefix', 'uniform-40k', '--receipts', str(tmp_path / 'r'),
+               '--log', str(tmp_path / 'upload.log'), '--interval', '300', '--total', '40000', '--full-multiple', '2000',
+               '--first-step', '20500', '--no-records', '--step-offset', '0']
+    args = uploader.parse_args(command)
+    assert (args.total, args.full_multiple, args.first_step, args.no_records, args.step_offset) == (40000, 2000, 20500, True, 0)
+    defaults = uploader.parse_args(command[:10])
+    assert (defaults.full_multiple, defaults.first_step, defaults.no_records, defaults.step_offset) == (0, 0, False, 20000)
+    for wrong in (['--total', '39500'], ['--full-multiple', '-2000']):
+        with pytest.raises(SystemExit):
+            uploader.Uploader(FakeHub(), uploader.parse_args(command + wrong))
+    assert not (tmp_path / 'r').exists() and list(run.iterdir()) == []
+
+
+def test_the_uniform_continuation_from_36000_to_40000_with_a_pass_at_every_moment(tmp_path, monkeypatch):
+    hub = FakeHub()
+    run, receipts, up, u = uniform(tmp_path, hub)
+    u.upstream_start()
+    u.build(range(20500, 36001, 500))                               # the run as the uploader first finds it
+    results = [('start', up.once())]
+    for moment in u.saves([36500, 37000, 37470] + list(range(37500, 40001, 500))):      # with a timed stop at 37,470
+        results.append((moment, up.once()))
+    passed = [moment for moment, _ in results]
+    for wanted in ('step-037470 has its manifest', 'the trainer deleted step-037470', 'step-037500 says weights only',
+                   'step-037500 lost optimizer.pt', 'step-040000 has its manifest', 'step-039500 says weights only',
+                   'step-039500 lost optimizer.pt', 'step-039500 lost state.pt'):
+        assert wanted in passed                                     # a pass ran at each of these moments
+    assert passed.index('step-040000 has its manifest') < passed.index('step-039500 says weights only')
+    assert [result for _, result in results[:-1]] == [(False, 0)] * (len(results) - 1)
+    assert results[-1] == ('step-039500 lost state.pt', (True, 0))
+    assert not list(receipts.glob('refused-*')) and not logged(tmp_path, 'refused')
+    assert sorted(row['item'] for row in logged(tmp_path, 'step folder waiting')) == ['step-037500', 'step-039500']
+    assert [row['item'] for row in logged(tmp_path, 'step folder left out')] == ['step-020000']      # once over every pass
+    calls = len(hub.calls)
+    assert run_to_the_end(uploader.Uploader(hub, up.args), monkeypatch) == 0                       # a restarted uploader
+    assert len(hub.calls) == calls
+
+    # The final folder: 20,000 (left out), full restarts at every multiple of 2,000, weights only between, no 37,470.
+    assert u.steps() == list(range(20000, 40001, 500))
+    final = {}
+    for step in u.steps()[1:]:
+        folder = u.folder(step)
+        names = sorted(p.relative_to(folder).as_posix() for p in folder.rglob('*') if p.is_file())
+        assert names == sorted((FULL_FILES if step % 2000 == 0 else WEIGHT_FILES) + ('manifest.json',))
+        final.update({'uniform-40k/step-%06d/%s' % (step, name): (folder / name).read_bytes() for name in names})
+    # Every path went up exactly once, with its final bytes, and nothing else ever went up.
+    assert sorted(name for name, _ in hub.uploaded) == sorted(final)
+    assert all(data == final[name] for name, data in hub.uploaded)
+    for name, _ in hub.uploaded:
+        step = int(name.split('/')[1][len('step-'):])
+        assert step not in (20000, 37470)
+        assert step % 2000 == 0 or not name.endswith(('/optimizer.pt', '/state.pt'))
+    assert hub.calls[0][2] == 'Add uniform-40k/step-022000 (full restart, student step 22000)'
+    assert 'Add uniform-40k/step-039500 (weights only, student step 39500)' in [call[2] for call in hub.calls]
+
+
+# ---- restarts by hand, and a last job that stopped before the wrapper finished --------------------
+
+PLANNED = ['--interval', '300', '--total', '40000', '--full-multiple', '2000', '--first-step', '20500', '--no-records',
+           '--step-offset', '0']
+WRAPPER = ROOT / 'hyak' / 'uniform-40k' / 'resume_uniform_40k.py'
+
+
+def command(tmp_path, *options, prefix='uniform-40k'):
+    return ['--run', str(tmp_path / 'run'), '--repo', 'someone/repo', '--prefix', prefix, '--receipts', str(tmp_path / 'receipts'),
+            '--log', str(tmp_path / 'upload.log'), '--private', 'secretname'] + list(options)
+
+
+def drop(argv, flag, values=1):
+    at = argv.index(flag)
+    return argv[:at] + argv[at + 1 + values:]
+
+
+def the_wrapper():
+    """hyak/uniform-40k/resume_uniform_40k.py, whose functions the log lines name as the remedy."""
+    if not WRAPPER.is_file():
+        pytest.skip('hyak/uniform-40k/resume_uniform_40k.py is not in this checkout')
+    spec = importlib.util.spec_from_file_location('resume_uniform_40k_for_upload_tests', str(WRAPPER))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_a_restart_with_other_options_is_refused_before_any_hub_call(tmp_path, monkeypatch):
+    hub = FakeHub()
+    monkeypatch.setitem(sys.modules, 'huggingface_hub', SimpleNamespace(HfApi=lambda: hub))
+    receipts = tmp_path / 'receipts'
+    (tmp_path / 'run').mkdir()
+    u = UniformRun(tmp_path / 'run')
+    u.upstream_start()
+    u.build([38000, 38500])                                         # 38,500 is the newest grid save: full for now
+    planned = command(tmp_path, *PLANNED) + ['--once']
+    assert uploader.main(planned) == 0 and uploaded_steps(hub) == [38000]
+    record = (receipts / 'options.json').read_bytes()
+    assert json.loads(record) == dict(repo='someone/repo', prefix='uniform-40k', total=40000, full_multiple=2000,
+                                      first_step=20500, no_records=True, step_offset=0)
+    calls, kept = list(hub.calls), sorted(p.name for p in receipts.iterdir())
+    restarts = {
+        '--full-multiple': drop(planned, '--full-multiple'),        # would publish 38,500 with optimizer.pt and state.pt
+        '--first-step': drop(planned, '--first-step'),              # would publish the upstream step-020000
+        '--no-records': drop(planned, '--no-records', values=0),    # would read and publish status.json and events.jsonl
+        '--step-offset': drop(planned, '--step-offset'),            # would title 38,500 'student step 58500'
+        '--prefix': command(tmp_path, *PLANNED, prefix='online-regret-20k') + ['--once'],
+        '--total': command(tmp_path, '--interval', '300', '--once'),                       # the online run's command line
+        'a dry run': drop(planned, '--full-multiple') + ['--dry-run'],
+    }
+    for name, argv in restarts.items():
+        with pytest.raises(SystemExit) as refused:
+            uploader.main(argv)
+        message = str(refused.value.code)
+        assert message.startswith('Refusing to start') and 'options.json' in message, name
+        assert (name if name.startswith('--') else '--full-multiple 2000 then, 0 now') in message
+        assert hub.calls == calls and sorted(p.name for p in receipts.iterdir()) == kept
+        assert (receipts / 'options.json').read_bytes() == record
+    assert not any('/step-038500/' in path or '/step-020000/' in path for path, _ in hub.uploaded)
+    assert uploader.main(planned) == 0 and hub.calls == calls                  # the same options start as before
+    assert logged(tmp_path, 'step folder held')[-1]['item'] == 'step-038500'
+
+
+def test_the_options_record_is_written_only_by_a_real_start_with_the_new_options(tmp_path):
+    hub = FakeHub()
+    receipts = tmp_path / 'receipts'
+    make(tmp_path, hub)                                             # today's options: nothing new in the receipts folder
+    make(tmp_path, hub, dry_run=True, **UNIFORM)                    # a dry run never writes the record
+    assert list(receipts.iterdir()) == []
+    make(tmp_path, hub, **UNIFORM)
+    assert json.loads((receipts / 'options.json').read_text())['full_multiple'] == 2000
+    make(tmp_path, hub, dry_run=True, **UNIFORM)                    # the same options, also in a dry run
+    with pytest.raises(SystemExit, match='--full-multiple 2000 then, 0 now'):
+        make(tmp_path, hub, dry_run=True, **dict(UNIFORM, full_multiple=0))
+    with pytest.raises(SystemExit) as refused:
+        make(tmp_path, hub)                                         # a start with none of the new options is checked too
+    assert ('(--first-step 20500 then, 0 now, --full-multiple 2000 then, 0 now, --no-records true then, false now, '
+            '--prefix "uniform-40k" then, "online-regret-20k" now, --step-offset 0 then, 20000 now, '
+            '--total 40000 then, 20000 now)') in str(refused.value.code)
+    (receipts / 'options.json').write_text('{"repo": ')
+    with pytest.raises(SystemExit, match='the record cannot be read'):
+        make(tmp_path, hub, **UNIFORM)
+    assert hub.calls == []
+
+
+@pytest.mark.parametrize('stopped', ['step-040000 renamed into place', 'step-040000 has its manifest',
+                                     'step-039500 says weights only', 'step-039500 lost optimizer.pt'])
+def test_a_last_job_that_stopped_before_the_wrapper_finished_is_reported_with_a_remedy_that_works(tmp_path, monkeypatch, stopped):
+    hub = FakeHub()
+    run, receipts, up, u = uniform(tmp_path, hub)
+    u.upstream_start()
+    u.build([38000, 38500, 39000])
+    u.until(u.saves([39500, 40000]), stopped)                       # the job dies here, and no later job finishes the work
+    for _ in range(5):
+        assert up.once() == (False, 0)                              # it waits, and keeps waiting
+    for path, _ in hub.uploaded:
+        step = int(path.split('/')[1][len('step-'):])
+        assert step != 39500 and (step % 2000 == 0 or not path.endswith(('/optimizer.pt', '/state.pt')))
+    if stopped == 'step-040000 renamed into place':                 # no manifest at 40,000: the run is not complete
+        rows = logged(tmp_path, 'waiting for the last manifest')
+        assert [row['item'] for row in rows] == ['step-040000'] and not logged(tmp_path, 'waiting for compaction')
+    else:
+        rows = logged(tmp_path, 'waiting for compaction')
+        still = ['step-039500'] if stopped == 'step-040000 has its manifest' else []
+        half = [] if still else ['step-039500']
+        assert [(row['items'], row['still_full'], row['half_stripped']) for row in rows] == [(['step-039500'], still, half)]
+        assert not logged(tmp_path, 'waiting for the last manifest')
+    assert len(rows) == 1 and rows[0]['remedy'] == uploader.BY_HAND and 'compact_grid_checkpoints(run)' in rows[0]['remedy']
+
+    # The remedy the log line names, with the wrapper's own functions; the running uploader then ends by itself.
+    wrapper = the_wrapper()
+    (run / 'run_config.modal.json').write_text('{}\n')             # what the pre-flight takes as proof that the save is this run's
+    with wrapper.RunLock(run):
+        wrapper.preflight(run, 'c6406d26' * 8)
+        wrapper.compact_grid_checkpoints(run)
+    assert up.once() == (True, 0)
+    final = {}
+    for step in u.steps()[1:]:
+        folder = u.folder(step)
+        names = sorted(p.relative_to(folder).as_posix() for p in folder.rglob('*') if p.is_file())
+        assert names == sorted((FULL_FILES if step % 2000 == 0 else WEIGHT_FILES) + ('manifest.json',))
+        final.update({'uniform-40k/step-%06d/%s' % (step, name): (folder / name).read_bytes() for name in names})
+    assert sorted(path for path, _ in hub.uploaded) == sorted(final)             # every path once, with its final bytes
+    assert all(data == final[path] for path, data in hub.uploaded)
+    assert run_to_the_end(uploader.Uploader(hub, up.args), monkeypatch) == 0
+
+
+def test_without_full_multiple_a_last_save_without_manifest_logs_as_before(tmp_path):
+    hub = FakeHub()
+    run, receipts, up = make(tmp_path, hub)
+    (run / 'step-020000').mkdir()                                   # the online run's last save, without its manifest
+    for _ in range(5):
+        assert up.once() == (False, 0)
+    assert events(tmp_path).count('step folder skipped') == 5 and 'waiting for the last manifest' not in events(tmp_path)
+    assert list(receipts.iterdir()) == []
