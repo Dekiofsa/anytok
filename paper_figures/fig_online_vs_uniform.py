@@ -20,8 +20,9 @@ import eval_bundle as E
 import style as S
 from style import plt
 
-ORIGINS = [('original-pool', 'Pool'), ('fresh-uniform-generator', 'New, initial generator'),
-           ('seen-online-training', 'Proposed in training'), ('fresh-final-policy', 'New, final policy')]
+ORIGINS = [('original-pool', 'Pool', 'Pool'), ('fresh-uniform-generator', 'New, initial generator', 'Initial generator'),
+           ('seen-online-training', 'Proposed in training', 'Proposed in training'),
+           ('fresh-final-policy', 'New, final policy', 'Final policy')]
 MINUS = '−'
 
 
@@ -36,7 +37,8 @@ def load():
     expected = {'original-pool': (340, 0.0069), 'fresh-uniform-generator': (100, -0.0330),
                 'seen-online-training': (100, -0.1575), 'fresh-final-policy': (100, -0.1738)}
     rows = [('All 640', float(change.mean()))]
-    for key, label in ORIGINS:
+    for key, plain, repo in ORIGINS:
+        label = S.t(plain, repo)
         mask = d['group'] == key
         count, value = expected[key]
         assert int(mask.sum()) == count and abs(change[mask].mean() - value) < 5e-5, key
@@ -67,10 +69,6 @@ def main():
     left.set_xlabel(S.t('BPB with Uniform', 'Uniform (40k steps) raw BPB'))
     left.set_ylabel(S.t('BPB with AutoZeTT', 'Online-RL raw BPB'))
     left.legend(loc='upper left', markerscale=1.6, handletextpad=0.2)
-    if S.THEME == 'repo':               # the repository's style: name the reference line and say which side is better
-        left.text(1.24, 1.25, 'y = x', rotation=45, rotation_mode='anchor', transform_rotates_text=True, ha='center',
-                  va='bottom', fontsize=7.5, color=S.INK2)
-        left.text(1.30, 1.14, 'below the line:\nOnline-RL is better', ha='right', va='center', fontsize=7.5, color=S.INK2)
     S.heading(left, 'a', S.t('Each tokenizer', '640 Unigram tokenizers'))
 
     places = np.arange(len(rows))[::-1]
@@ -88,7 +86,7 @@ def main():
     right.set_xlim(-0.215, 0.04)
     right.set_xticks([-0.2, -0.1, 0.0], [f'{MINUS}0.2', f'{MINUS}0.1', '0'])
     right.xaxis.grid(True)
-    right.set_xlabel(S.t('BPB relative to Uniform', 'Online-RL minus Uniform (40k) raw BPB\nnegative is better'))
+    right.set_xlabel(S.t('BPB relative to Uniform', 'Online-RL minus Uniform (40k) raw BPB'))
     S.heading(right, 'b', S.t('Mean difference, by origin of the tokenizer', 'Mean change by tokenizer origin'))
     S.table('fig_online_vs_uniform', ['group', 'online_rl_minus_uniform_raw_bpb'], [(label, f'{value:.4f}') for label, value in rows])
     S.table('fig_online_vs_uniform_points', ['tokenizer', 'origin', 'uniform_40k_raw_bpb', 'online_rl_raw_bpb'],
