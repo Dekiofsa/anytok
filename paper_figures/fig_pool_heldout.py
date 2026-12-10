@@ -70,7 +70,7 @@ def main():
     S.k_ticks(left, [0, 5000, 10000, 15000, 20000])
     left.yaxis.grid(True)
     left.set_xlabel(S.t('Training updates', 'Training step'))
-    left.set_ylabel(S.t('Transfer gap (BPB)', 'Transferred − canonical BPB\nlog scale · lower is better'))
+    left.set_ylabel(S.t('Transfer gap (BPB)', 'Transferred − canonical BPB\n(log scale)'))
     S.heading(left, 'a', S.t('Transfer gap on the 1,000 pool tokenizers', 'Held-out transfer gap, 1,000 pool tokenizers'))
 
     uniform = S.METHODS['uniform']
@@ -87,7 +87,7 @@ def main():
     S.k_ticks(right, [0, 5000, 10000, 15000, 20000])
     right.yaxis.grid(True)
     right.set_xlabel(S.t('Training updates', 'Training step'))
-    right.set_ylabel(S.t('Gap minus Uniform’s (BPB)', 'Gap − Uniform’s gap (BPB)\nnegative is better'))
+    right.set_ylabel(S.t('Gap minus Uniform’s (BPB)', 'Gap − Uniform’s gap (BPB)'))
     S.heading(right, 'b', S.t('Difference from Uniform', 'Transfer gap minus Uniform’s'))
     S.legend_above(fig, [handles[-1]] + handles[:-1])
     S.table('fig_pool_heldout', ['step', 'method', 'mean_transferred_minus_canonical_bpb'],
