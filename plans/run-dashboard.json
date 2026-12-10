@@ -234,6 +234,25 @@
       "description": "Complete: 20,000 of 20,000 updates in five jobs; the last ended on 2026-11-30 at 22:00 PST with status complete. Job 536061 was killed at its 24-hour limit (Slurm state TIMEOUT) on 2026-11-28 at 22:01 PST without reacting to its stop signal; its last logged update is 19,187. On 2026-11-30 the run was resumed from its full restart at update 18,000 (so updates 18,001 to 19,187 were trained twice) and finished in four debug-queue jobs with a one-hour limit each: 545539 (to 18,500), 545655 (to 19,000) and 545788 (to 19,500), each told to stop there with --stop-after, then 545935 (to 20,000, the end of the run); all four ended COMPLETED 0:0. Job logs on the cluster at logs/regret-train-<job>.log under the run's work folder. Published to Hugging Face (Dekiofsa/RLtokenizers, online-regret-20k/): all 40 step folders (weights every 500 updates, full restarts every 2,000 and at 18,500, 19,000, 19,500 and 20,000) and the run records; the first pass's saves at 18,500 and 19,000 and its records are under first-pass-tail/. The unfinished save of update 19,187 is not published. Planned as 20,000 updates from Uniform 20k (LM, hypernetwork, AdamW) on one Tillicum H200; a direct REINFORCE policy proposes tokenizer settings and a new Unigram tokenizer is generated every update. The policy reward is the paired transfer gap (training-pass BPB minus canonical BPB on the same batch), a change from the raw-BPB reward of commit 384350b. Report: reports/online-tokenizer-regret-20k/."
     },
     {
+      "id": "online-no-policy-20k",
+      "name": "Online tokenizer · no policy · 20,000 updates",
+      "adapter": "progress_json",
+      "platform": "Tillicum · H200",
+      "status": "modal_results/online_no_policy_20k/status.json",
+      "completed_field": "step",
+      "completion_stage": "complete",
+      "total": 20000,
+      "unit": "updates",
+      "profiles": [],
+      "app_names": [],
+      "logs": [
+        "modal_results/online_no_policy_20k/observer.log",
+        "modal_results/online_no_policy_20k/events.jsonl"
+      ],
+      "category": "Training",
+      "description": "The online tokenizer run with a policy that never learns: 20,000 updates from Uniform 20k on one Tillicum H200, the same launcher, clone, inputs, checkpoint, seeds and save schedule as the gap-reward online run (online-tokenizer-regret-20k), with the policy's update removed by a wrapper (hyak/online-no-policy/run_online_no_policy.py), so every update draws its tokenizer settings from the policy's starting distribution. The run's own run-config.json says so and must otherwise equal the online run's. Jobs are submitted with hyak/online-no-policy/submit_no_policy.sh; every file is in the stf project folder or on scrubbed, whichever Slurm account pays (the status rows name it). Rehearsal on 2026-12-09: Slurm jobs 605602 (fresh to update 60) and 605605 (resume to 120) in no-policy-rehearsal/, both COMPLETED 0:0; hyak/online-no-policy/check_no_policy_run.py passed on it (updates 1 and 2 equal the online run's log, and all 120 proposals replay as draws of the policy at its start). The run: Slurm job 605788 started on 2026-12-09 at 22:55 PST and stops itself after update 16,000 (24-hour limit); job 605789 is queued behind it (afterok) for updates 16,001 to 20,000 (6-hour limit). Output in no-policy-run/ under the online run's work folder on scrubbed, job logs at logs/no-policy-run-<job>.log there. Saves are uploaded to Hugging Face (online-no-policy-20k/) while it runs, by a tmux session on the login node; the run's record files are held back and published by hand afterwards."
+    },
+    {
       "id": "uniform-pool-40k-continuation",
       "name": "Uniform pool sampling · continue 20k → 40k (complete)",
       "adapter": "progress_json",
