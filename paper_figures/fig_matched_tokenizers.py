@@ -23,7 +23,7 @@ BLOCKS = [
                      ('zett20', 'zett')]),
     ('40k updates', [('uniform40', 'uniform'), ('regret40', 'gap'), ('zett40', 'zett'), ('online', 'online')]),
 ]
-# the repository's look: its fixed method order (ZeTT sampler, Uniform, Pool-RL, ..., Online-RL last)
+# the repository's look: its fixed method order (ZeTT sampler, Uniform, Regret RL, ..., Online-RL last)
 REPO_BLOCKS = [
     ('20k training steps', [('zett20', 'zett'), ('uniform20', 'uniform'), ('regret20', 'gap'), ('raw_bpb', 'raw_bpb'),
                             ('predictor', 'predictor')]),

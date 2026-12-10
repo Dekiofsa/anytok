@@ -126,13 +126,13 @@ BETTER = WORSE = METHODS['online']['color']   # bars of a signed difference from
 # One colour per method across the whole set (the skill: "a method must not change color from one panel to the next").
 # The four-method colours are the skill's. Raw-BPB RL and the Hardness predictor take rose and purple from its
 # general palette: the only two of its five hues that none of the four-method colours shares (its blue, orange and
-# green have the hue of Uniform's blue-grey, Pool-RL's clay and Online-RL's green). Upstream's own pool-trajectory
+# green have the hue of Uniform's blue-grey, Regret RL's clay and Online-RL's green). Upstream's own pool-trajectory
 # plot gives Uniform blue, the regret selector purple, the predictor green and Raw-BPB RL orange; those are not used
 # here, because the same methods would then change colour between the figures.
 THEME = 'paper'
 REPO_METHODS = {'zett': '#A6AAAC', 'uniform': '#8EA4B0', 'gap': '#B6927D', 'online': '#237A57', 'raw_bpb': '#C34F61',
                 'predictor': '#8657BC'}
-REPO_NAMES = {'zett': 'ZeTT sampler', 'uniform': 'Uniform', 'gap': 'Pool-RL', 'online': 'Online-RL',
+REPO_NAMES = {'zett': 'ZeTT sampler', 'uniform': 'Uniform', 'gap': 'Regret RL', 'online': 'Online-RL',
               'raw_bpb': 'Raw-BPB RL', 'predictor': 'Hardness predictor'}
 REPO_ROSE = '#C34F61'
 FONT_FILE = ROOT / 'monitoring/web/Manrope.ttf'
