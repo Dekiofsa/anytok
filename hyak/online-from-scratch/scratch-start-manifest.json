@@ -1,0 +1,30 @@
+{
+  "files": {
+    "hypernet/config.json": {
+      "bytes": 2382,
+      "sha256": "22cb4f86771ec9ca181ff9b32017981707d08f7848f6923f91028c708aca2c8d"
+    },
+    "hypernet/model.safetensors": {
+      "bytes": 1376918848,
+      "sha256": "dd5d0a82a00126e1a59dc6e909a059736484f867d848984447c836967277ae2d"
+    },
+    "lm.pt": {
+      "bytes": 7248239832,
+      "sha256": "d6cc1e7e0b33e10b3bcfc7f141d161ac62bd4277c9da4326d5c16b0e3c8620a1"
+    },
+    "optimizer.pt": {
+      "bytes": 2553,
+      "sha256": "525c42c0a3559a9da24729769acb4242b68c16d7bdb5f0abf14dc9883a740ffc"
+    },
+    "policy.pt": {
+      "bytes": 207610,
+      "sha256": "66914cfbe2bf8e9539567971561ef16bb99c0c9ea801fa0c80df2413fc78fda1"
+    },
+    "state.pt": {
+      "bytes": 5491808,
+      "sha256": "6081fc03b9e4c4bf3ea855ea7a7209abc3498a3495872c13b28e6e09111e5730"
+    }
+  },
+  "kind": "full_restart_checkpoint",
+  "step": 0
+}

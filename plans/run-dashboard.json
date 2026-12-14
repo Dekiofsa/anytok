@@ -234,6 +234,63 @@
       "description": "Complete: 20,000 of 20,000 updates in five jobs; the last ended on 2026-11-30 at 22:00 PST with status complete. Job 536061 was killed at its 24-hour limit (Slurm state TIMEOUT) on 2026-11-28 at 22:01 PST without reacting to its stop signal; its last logged update is 19,187. On 2026-11-30 the run was resumed from its full restart at update 18,000 (so updates 18,001 to 19,187 were trained twice) and finished in four debug-queue jobs with a one-hour limit each: 545539 (to 18,500), 545655 (to 19,000) and 545788 (to 19,500), each told to stop there with --stop-after, then 545935 (to 20,000, the end of the run); all four ended COMPLETED 0:0. Job logs on the cluster at logs/regret-train-<job>.log under the run's work folder. Published to Hugging Face (Dekiofsa/RLtokenizers, online-regret-20k/): all 40 step folders (weights every 500 updates, full restarts every 2,000 and at 18,500, 19,000, 19,500 and 20,000) and the run records; the first pass's saves at 18,500 and 19,000 and its records are under first-pass-tail/. The unfinished save of update 19,187 is not published. Planned as 20,000 updates from Uniform 20k (LM, hypernetwork, AdamW) on one Tillicum H200; a direct REINFORCE policy proposes tokenizer settings and a new Unigram tokenizer is generated every update. The policy reward is the paired transfer gap (training-pass BPB minus canonical BPB on the same batch), a change from the raw-BPB reward of commit 384350b. Report: reports/online-tokenizer-regret-20k/."
     },
     {
+      "id": "online-no-policy-scratch-20k",
+      "name": "Online tokenizer · no policy · from scratch · 20,000 updates",
+      "adapter": "progress_json",
+      "platform": "Tillicum · H200",
+      "status": "modal_results/online_no_policy_scratch_20k/status.json",
+      "completed_field": "step",
+      "completion_stage": "complete",
+      "total": 20000,
+      "unit": "updates",
+      "profiles": [],
+      "app_names": [],
+      "logs": [
+        "modal_results/online_no_policy_scratch_20k/observer.log",
+        "modal_results/online_no_policy_scratch_20k/events.jsonl"
+      ],
+      "category": "Training",
+      "description": "Run A of the from-scratch pair: the online tokenizer run with a policy that never learns, 20,000 updates on one Tillicum H200 from the raw-BPB run's own start (the published raw-bpb-rl-20k step-000000: pretrained SmolLM2, identity-warmed hypernetwork, empty AdamW; Uniform's trainer starts the same way in code, but Uniform's own start was not saved), with learning-rate positions 0 to 19,999. Same launcher, clone, inputs, seeds and save schedule as Online-RL (online-tokenizer-regret-20k); the wrapper hyak/online-from-scratch/run_online_from_scratch.py with --policy none replaces the start pin, the start label, the optimizer check, the learning-rate position and the policy's update. The run's run-config.json must equal Online-RL's apart from the start and the policy. Jobs are submitted with hyak/online-from-scratch/submit_from_scratch.sh (POLICY no-policy, job name anytok-scratch-no-policy); every fresh job runs check_scratch_start.py first. Output in scratch-no-policy-run/ under the online run's work folder on scrubbed, job logs at logs/scratch-no-policy-run-<job>.log there, start checks at logs/start-check-no-policy-run-<job>.json. Saves go to Hugging Face (online-no-policy-scratch-20k/) while the run trains. Status mirrored by scripts/observe_online_tokenizer_run.py --host <netid>@tillicum.hyak.uw.edu --remote-run /gpfs/scrubbed/<netid>/anytok-online-20k/scratch-no-policy-run --job-name anytok-scratch-no-policy --local-state modal_results/online_no_policy_scratch_20k. The run is complete. A first start (job 626077) was cancelled after 27 minutes, about 25 updates in, because file creation on scrubbed stalled on the compute nodes; the wrapper now overwrites status.json in place, and the run was started again from update 1 in a fresh folder. By the run's log rows, job 626210 started on 2026-12-13 at 04:07 PST and stopped itself after update 14,000 at 21:34 PST; job 626237 (afterok) ran updates 14,001 to 20,000 and ended on 2026-12-14 at 05:56 PST; no job failed. The final check (check_from_scratch_run.py) passed with no failure: 20,000 training rows, the learning rate equal to the from-scratch schedule at every update, all 20,000 text batches equal to Online-RL's, all 20,000 proposals equal to the no-policy run from Uniform 20k (online-no-policy-20k), updates 1 and 2 equal to run B's, 40 step folders, 23 milestone checks, and every draw, update and saved policy replayed without difference. All 40 saves are on Hugging Face (online-no-policy-scratch-20k/). Not yet scored on held-out tokenizers."
+    },
+    {
+      "id": "online-regret-scratch-20k",
+      "name": "Online tokenizer · learning policy · from scratch · 20,000 updates",
+      "adapter": "progress_json",
+      "platform": "Tillicum · H200",
+      "status": "modal_results/online_regret_scratch_20k/status.json",
+      "completed_field": "step",
+      "completion_stage": "complete",
+      "total": 20000,
+      "unit": "updates",
+      "profiles": [],
+      "app_names": [],
+      "logs": [
+        "modal_results/online_regret_scratch_20k/observer.log",
+        "modal_results/online_regret_scratch_20k/events.jsonl"
+      ],
+      "category": "Training",
+      "description": "Run B of the from-scratch pair: Online-RL with its learning policy (direct REINFORCE on the paired gap), 20,000 updates on one Tillicum H200 from the raw-BPB run's own start (the published raw-bpb-rl-20k step-000000: pretrained SmolLM2, identity-warmed hypernetwork, empty AdamW; Uniform's trainer starts the same way in code, but Uniform's own start was not saved), with learning-rate positions 0 to 19,999. Same launcher, clone, inputs, seeds and save schedule as Online-RL (online-tokenizer-regret-20k); the wrapper hyak/online-from-scratch/run_online_from_scratch.py with --policy learning replaces only the start pin, the start label, the optimizer check and the learning-rate position. The run's run-config.json must equal Online-RL's apart from the start. Jobs are submitted with hyak/online-from-scratch/submit_from_scratch.sh (POLICY policy, job name anytok-scratch-policy; planned at 6.6 s per update); every fresh job runs check_scratch_start.py first. Output in scratch-policy-run/ under the online run's work folder on scrubbed, job logs at logs/scratch-policy-run-<job>.log there, start checks at logs/start-check-policy-run-<job>.json. Saves go to Hugging Face (online-regret-scratch-20k/) while the run trains. Status mirrored by scripts/observe_online_tokenizer_run.py --host <netid>@tillicum.hyak.uw.edu --remote-run /gpfs/scrubbed/<netid>/anytok-online-20k/scratch-policy-run --job-name anytok-scratch-policy --local-state modal_results/online_regret_scratch_20k. The run is complete. A first start (job 626079) was cancelled after 12 minutes, about 31 updates in, because file creation on scrubbed stalled on the compute nodes; the wrapper now overwrites status.json in place, and the run was started again from update 1 in a fresh folder. By the run's log rows, job 626212 started on 2026-12-13 at 04:23 PST and stopped itself after update 10,000 at 17:59 PST; job 626240 (afterok) ran updates 10,001 to 20,000 and ended on 2026-12-14 at 11:21 PST; no job failed. The final check (check_from_scratch_run.py) passed with no failure: 20,000 training rows, the learning rate equal to the from-scratch schedule at every update, all 20,000 text batches equal to Online-RL's, updates 1 and 2 equal to run A's, the first proposal that differs from Online-RL at update 3, 40 step folders, 23 milestone checks, and every draw, update and saved policy replayed without difference. All 40 saves are on Hugging Face (online-regret-scratch-20k/). Not yet scored on held-out tokenizers."
+    },
+    {
+      "id": "online-tuning-regret-20k",
+      "name": "Online tokenizer · stored tuning regret · 20,000 updates",
+      "adapter": "progress_json",
+      "platform": "Tillicum · H200",
+      "status": "modal_results/online_tuning_regret_20k/status.json",
+      "completed_field": "step",
+      "completion_stage": "complete",
+      "total": 20000,
+      "unit": "updates",
+      "profiles": [],
+      "app_names": [],
+      "logs": [
+        "modal_results/online_tuning_regret_20k/observer.log",
+        "modal_results/online_tuning_regret_20k/events.jsonl"
+      ],
+      "category": "Training",
+      "description": "Online-RL (online-tokenizer-regret-20k) with its learning policy paid a stored tuning regret of the pick's fine kind instead of the paired gap: 20,000 updates from Uniform 20k on one Tillicum H200, the same launcher, clone, inputs, checkpoint, text stream, seeds, learning-rate positions (20,000 to 39,999), save schedule and chooser. A kind is measured on the tokenizer just picked when it is new, after 50 picks, or when its value is older than 500 updates (2,000 after update 4,000): a throwaway copy of the hypernetwork (original code path, language model frozen) is tuned 10 steps on fresh text from a second stream started at Uniform's step-20,000 text position, on to 25 when the drop at 10 is under 0.001 BPB, and 2,048 held-back examples are read before and after; the stored value is the drop at 10, or min(drop at 25, 0.001 BPB); every restore is proved. The wrapper is hyak/online-tuning-regret/run_online_tuning_regret.py; run-config.json must equal Online-RL's apart from the pay. Jobs are submitted with hyak/online-tuning-regret/submit_tuning_regret.sh, billed to stf only, job name anytok-tuning-regret, with a cap on the GPU time of rehearsal and run together (read from sacct); the first rehearsal job checks measured values against the paired pilot's first (check_pilot_values.py). Each job stops itself before its limit with a full save (time guard). Output in tuning-regret-run/ under the online run's work folder on scrubbed, job logs at logs/tuning-regret-run-<job>.log there; checked with check_tuning_regret_run.py. Saves go to Hugging Face (online-tuning-regret-20k/) while the run trains. Status mirrored by scripts/observe_online_tokenizer_run.py --host <netid>@tillicum.hyak.uw.edu --remote-run /gpfs/scrubbed/<netid>/anytok-online-20k/tuning-regret-run --job-name anytok-tuning-regret --local-state modal_results/online_tuning_regret_20k. Rehearsed on 2026-12-13 (debug jobs 627640, 627662, 627663, 627696, 627772: the pilot-value check exact, 286 updates with 28 measurements, the replay without difference); the run jobs were submitted the same night: 627810 (fresh to update 6,000) and 627811 (resume to 14,000), and the third (resume to 20,000) is queued by a local watch once the first has ended."
+    },
+    {
       "id": "online-no-policy-20k",
       "name": "Online tokenizer · no policy · 20,000 updates",
       "adapter": "progress_json",
@@ -250,7 +307,74 @@
         "modal_results/online_no_policy_20k/events.jsonl"
       ],
       "category": "Training",
-      "description": "The online tokenizer run with a policy that never learns: 20,000 updates from Uniform 20k on one Tillicum H200, the same launcher, clone, inputs, checkpoint, seeds and save schedule as the gap-reward online run (online-tokenizer-regret-20k), with the policy's update removed by a wrapper (hyak/online-no-policy/run_online_no_policy.py), so every update draws its tokenizer settings from the policy's starting distribution. The run's own run-config.json says so and must otherwise equal the online run's. Jobs are submitted with hyak/online-no-policy/submit_no_policy.sh; every file is in the stf project folder or on scrubbed, whichever Slurm account pays (the status rows name it). Rehearsal on 2026-12-09: Slurm jobs 605602 (fresh to update 60) and 605605 (resume to 120) in no-policy-rehearsal/, both COMPLETED 0:0; hyak/online-no-policy/check_no_policy_run.py passed on it (updates 1 and 2 equal the online run's log, and all 120 proposals replay as draws of the policy at its start). The run: Slurm job 605788 started on 2026-12-09 at 22:55 PST and stops itself after update 16,000 (24-hour limit); job 605789 is queued behind it (afterok) for updates 16,001 to 20,000 (6-hour limit). Output in no-policy-run/ under the online run's work folder on scrubbed, job logs at logs/no-policy-run-<job>.log there. Saves are uploaded to Hugging Face (online-no-policy-20k/) while it runs, by a tmux session on the login node; the run's record files are held back and published by hand afterwards."
+      "description": "The online tokenizer run with a policy that never learns: 20,000 updates from Uniform 20k on one Tillicum H200, the same launcher, clone, inputs, checkpoint, seeds and save schedule as the gap-reward online run (online-tokenizer-regret-20k), with the policy's update removed by a wrapper (hyak/online-no-policy/run_online_no_policy.py), so every update draws its tokenizer settings from the policy's starting distribution. The run's own run-config.json says so and must otherwise equal the online run's. Jobs are submitted with hyak/online-no-policy/submit_no_policy.sh; every file is in the stf project folder or on scrubbed, whichever Slurm account pays (the status rows name it). Rehearsal on 2026-12-09: Slurm jobs 605602 (fresh to update 60) and 605605 (resume to 120) in no-policy-rehearsal/, both COMPLETED 0:0; hyak/online-no-policy/check_no_policy_run.py passed on it (updates 1 and 2 equal the online run's log, and all 120 proposals replay as draws of the policy at its start). The run is complete: Slurm job 605788 ran from 2026-12-09 22:55 PST to 2026-12-10 18:54 and stopped itself after update 16,000; job 605789 (afterok) ran updates 16,001 to 20,000 and ended on 2026-12-10 at 23:53 PST; both COMPLETED 0:0. The final check passed: one training row per update, every policy advantage empty, updates 1 and 2 and all 20,000 text batches equal to the online run's, every one of the 20,010 proposals a draw of the starting policy, and every saved policy zero. Output in no-policy-run/ under the online run's work folder on scrubbed, job logs at logs/no-policy-run-<job>.log there. All 40 saves are on Hugging Face (online-no-policy-20k/), each compared with its manifest. The run's four record files (run-config.json, milestones.json, status.json, events.jsonl) were published there by hand on 2026-12-11 with the Slurm account's name written as <account>, and the folder's README and the repository's root README on the same day."
+    },
+    {
+      "id": "paired-regret-pilot",
+      "name": "PAIRED regret pilot · tuning a hypernetwork copy on single tokenizers",
+      "adapter": "progress_json",
+      "platform": "Tillicum · H200",
+      "status": "modal_results/paired_pilot/status.json",
+      "completed_field": "completed",
+      "total_field": "total",
+      "completion_stage": "complete",
+      "total": 52,
+      "unit": "tuning runs",
+      "profiles": [
+        "stf"
+      ],
+      "app_names": [],
+      "logs": [
+        "modal_results/paired_pilot/events.jsonl"
+      ],
+      "category": "Evaluations",
+      "description": "Measurement only, no training run. At Uniform 20k and at the finished online run's step 20,000, a copy of the hypernetwork is tuned for 200 steps on one tokenizer with the LM frozen (13 tokenizers, two seeds each), and the loss on held-back text is read at steps 0, 10, 25, 50, 100 and 200. The drop from 0 to 200 is the specialist-antagonist regret; the drops from 50 or 100 to 200 are the tuning-steps regret. Runs as short one-GPU jobs; plan in plans/paired-regret-pilot.md, code in hyak/paired-pilot/. Refresh the local mirror with hyak/paired-pilot/fetch_results.sh."
+    },
+    {
+      "id": "cheap-regret-first-test",
+      "name": "Cheaper regret score · first GPU test of the padding skip",
+      "adapter": "progress_json",
+      "platform": "Tillicum · H200",
+      "status": "modal_results/cheap_regret_first_test/status-uniform20k.json",
+      "completed_field": "completed",
+      "total_field": "total",
+      "completion_stage": "complete",
+      "total": 13,
+      "unit": "parts",
+      "profiles": [
+        "stf"
+      ],
+      "app_names": [],
+      "logs": [
+        "modal_results/cheap_regret_first_test/events-uniform20k.jsonl",
+        "modal_results/cheap_regret_first_test/cluster/logs/first-test-601311.log"
+      ],
+      "category": "Evaluations",
+      "description": "Measurement only, no training run. One debug job of under an hour at Uniform 20k (Slurm job 601311, submitted 2026-12-08 23:39 PST). It checks that running the hypernetwork without its padding (the padding skip) gives the same tables, held-back readings and gradients as the original, on 47 tokenizers of all lengths and on four large ones up to 128,000 entries; times both ways; repeats one of the pilot's tunings; and takes one measurement next to a real training update. 13 parts in four stages (lengths, equality, speed, in_loop). Code and plan in hyak/cheap-regret/. Refresh the local mirror with hyak/cheap-regret/fetch_results.sh."
+    },
+    {
+      "id": "cheap-regret-second-test",
+      "name": "Cheaper regret score · second GPU test of the padding skip, with more pairs of tunings (complete)",
+      "adapter": "progress_json",
+      "platform": "Tillicum · H200",
+      "status": "modal_results/cheap_regret_second_test/status-uniform20k.json",
+      "completed_field": "completed",
+      "total_field": "total",
+      "completion_stage": "complete",
+      "total": 72,
+      "unit": "parts",
+      "profiles": [
+        "stf"
+      ],
+      "app_names": [],
+      "logs": [
+        "modal_results/cheap_regret_second_test/events-uniform20k.jsonl",
+        "modal_results/cheap_regret_second_test/cluster/logs/second-test-602639.log",
+        "modal_results/cheap_regret_second_test/cluster/logs/more-tunings-603032.log",
+        "modal_results/cheap_regret_second_test/cluster/logs/more-tunings-603148.log"
+      ],
+      "category": "Evaluations",
+      "description": "Measurement only, no training run. One debug job of under an hour at Uniform 20k (Slurm job 602639, ran 2026-12-09 10:24 to 11:17 PST; 20 of 22 parts: the 8 fixed parts and 12 pairs of tunings). It settles the three checks the first test (job 601311) left open: whether dropout acts in the same places with the padding skip (dropout as a bounded fixed function, full precision, entry by entry, on three tokenizers); why the whole training update differed between the two ways (the update in full precision, and as trained against eight nudged source tables and other orders of the rows, on two tokenizers and one larger control); and whether a measurement changes the run's next update (eleven updates compared tensor by tensor). It also takes one measurement at the 128k tokenizer with the longest entries, and up to 14 pairs of 25-step tunings with real dropout while time is left: 8 fixed parts plus up to 14 pairs, so the test is complete when the 8 fixed parts are done. Code in hyak/cheap-regret/ (second_test.py). Refresh the local mirror with hyak/cheap-regret/fetch_second.sh. On 2026-12-09 from 12:04 PST two more debug jobs add pairs of tunings (Slurm jobs 603032 and 603148, both finished by 13:51 PST: 62 pairs in all; hyak/cheap-regret/more_tunings.py runs second_test.py with up to 64 pairs, about 25 a job), to tell the skip's 4% lower regret reading over the first 12 pairs from chance. 8 fixed parts plus up to 64 pairs."
     },
     {
       "id": "uniform-pool-40k-continuation",
