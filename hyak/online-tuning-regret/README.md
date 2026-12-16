@@ -76,17 +76,54 @@ run's text position and the train/eval modes. Any difference fails the job befor
 changed can reach a save; each measured row records the proof. The run checker also requires update 1, which
 trains right after the first measurement, to give exactly Online-RL's numbers.
 
-## Where it stands (2026-12-15)
+## Where it stands (2026-12-16)
 
-Training on UW Hyak Tillicum, one NVIDIA H200 per job, in three jobs: 627810 (updates 1 to 6,000, ended
-2026-12-14), 627811 (6,001 to 14,000, ended 2026-12-15 at 08:50 PST) and 630116 (14,001 to 20,000, started
-2026-12-15 at 08:51 PST, still running; expected to end in the night of 2026-12-15 to 16). The saves go to Hugging
-Face while the run trains, into Dekiofsa/RLtokenizers,
-[`online-tuning-regret-20k/`](https://huggingface.co/Dekiofsa/RLtokenizers/tree/main/online-tuning-regret-20k).
-The run's record files (`run-config.json`, `events.jsonl`, `milestones.json`, `status.json`) and the results are
-added after it ends. The model has not been scored on held-out tokenizers yet. The rehearsal on 2026-12-13 (debug
-jobs 627640, 627662, 627663, 627696 and 627772: 286 updates, 28 measurements, three resumes) reproduced an earlier
-pilot's values exactly and passed the run checker.
+Finished: four jobs on UW Hyak Tillicum, one NVIDIA H200 per job: 627810 (updates 1 to 6,000), 627811 (updates
+6,001 to 14,000), 630116 (updates 14,001 to 18,000, kept up to 16,000) and 635586 (updates 16,001 to 20,000).
+The third job failed while writing its save at update 18,000, with the cluster's shared disk full; the fourth
+job started again from the full save at update 16,000 and trained updates 16,001 to 18,000 again, and the rows
+and saves after update 16,000 are its own. The run reached update 20,000 on 2026-12-16 at 05:41 PST. The saves,
+the run's record files (`run-config.json`, `events.jsonl`, `milestones.json`, `status.json`) and a README are in
+[`online-tuning-regret-20k/`](https://huggingface.co/Dekiofsa/RLtokenizers/tree/main/online-tuning-regret-20k)
+on Hugging Face. The model has not been scored on held-out tokenizers yet. The rehearsal on 2026-12-13 (debug
+jobs 627640, 627662, 627663, 627696 and 627772: 286 updates, 28 measurements, three resumes) reproduced an
+earlier pilot's values exactly and passed the run checker.
+
+## Results
+
+The run reached update 20,000 on 2026-12-16 at 05:41 PST. The final check (`check_tuning_regret_run.py
+--expect-last 20000 --replay ... --weights`) passed, with nothing left unjudged.
+
+861 measurements: 79 for a new kind, 214 after 50 picks and 568 for age. 251 stopped at 10 steps; 610 went on to
+25, and 190 of those were capped. 79 values are negative. The picks fell into 79 kinds.
+
+The measurements per 2,000 updates, in thousandths of a BPB (1.00 = 0.001 BPB):
+
+| Updates | Measurements | Median drop at 10 steps | Median value paid | Negative values |
+| --- | --- | --- | --- | --- |
+| 1 to 2,000 | 116 | 0.97 | 1.00 | 1 |
+| 2,001 to 4,000 | 149 | 1.02 | 1.02 | 4 |
+| 4,001 to 6,000 | 67 | 0.95 | 1.00 | 0 |
+| 6,001 to 8,000 | 72 | 0.89 | 1.00 | 1 |
+| 8,001 to 10,000 | 76 | 0.51 | 1.00 | 4 |
+| 10,001 to 12,000 | 78 | 0.57 | 0.91 | 6 |
+| 12,001 to 14,000 | 69 | 0.45 | 0.82 | 6 |
+| 14,001 to 16,000 | 75 | 0.26 | 0.45 | 13 |
+| 16,001 to 18,000 | 75 | 0.20 | 0.35 | 26 |
+| 18,001 to 20,000 | 84 | 0.23 | 0.32 | 18 |
+
+Every measurement reads the drop at 10 steps, before any cap. The value paid is that drop when it is 1.00 or
+more; otherwise it is the drop at 25 steps, capped at 1.00, so many paid values are exactly 1.00. The median
+drop at 10 steps is 0.97 in the first 2,000 updates and 0.23 in updates 18,001 to 20,000, where 18 of the 84
+values paid are negative. This is an observation only: why the values change over the run is not established.
+
+What the policy picked over the run, with Online-RL's picks over the same updates in brackets: 12.7% of the
+picks mixed all nine text domains (8.2%), the mean vocabulary size was 80,065 (77,803), and the splitting rules
+were 42.3% `no-regex` (66.9%), 44.2% `line256` (28.9%) and 13.5% `regex` (4.2%). The mean gap on the training
+batch, which this run logs but does not pay, was 0.044 BPB (0.053).
+
+The model has not been scored on held-out tokenizers yet. The numbers for the last 2,000 updates, the fields of
+the record files and the full description are in the folder's README on Hugging Face.
 
 ## The files
 
@@ -114,11 +151,21 @@ pilot's values exactly and passed the run checker.
     bash $H/submit_tuning_regret.sh check|submit FOLDER fresh|resume|recover STOP QOS LIMIT [AFTER_JOB] [--guard-test SECONDS]
 
 FOLDER is `smoke`, `rehearsal` or `run` (output folder `$W/tuning-regret-FOLDER`). `check` runs every gate and
-asks Slurm with `sbatch --test-only`; `submit` runs the same gates and submits. The run's three jobs, as submitted:
+asks Slurm with `sbatch --test-only`; `submit` runs the same gates and submits.
+
+The run's four jobs, as submitted:
 
     bash $H/submit_tuning_regret.sh submit run fresh 6000 normal 24:00:00
     bash $H/submit_tuning_regret.sh submit run resume 14000 normal 24:00:00 627810
     bash $H/submit_tuning_regret.sh submit run resume 20000 normal 20:25:00 627811
+    SCRATCH_S=/gpfs/projects/stf/$USER/anytok-scratch-overflow bash $H/submit_tuning_regret.sh submit run recover 20000 normal 15:45:00
+
+The fourth job redid the third's last updates, on another disk. Before it, the run's four record files and
+`step-016000/` were copied into the same layout under
+`/gpfs/projects/stf/$USER/anytok-scratch-overflow/anytok-online-20k`, and the run's older saves and the folders
+`uniform-init` (Uniform's update-20,000 save) and `regret-run` (Online-RL's run folder) were linked there.
+`SCRATCH_S` is the root that `submit_tuning_regret.sh` and `start_upload_tuning_regret.sh` read for the run
+folder and the logs, so from the fourth job on, `W` is that folder.
 
 A job that has not reached STOP 1,500 s before its limit stops itself with a full save there, and the next job
 resumes from it. Check a folder (`--replay` and `--weights` need torch):
